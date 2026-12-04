@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ОкнаТехник — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для «ОкнаТехник» — пластиковые окна REHAU и ULTRA, остекление балконов и рольставни в Зеленограде. Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#f4f7fd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fd;
+  --paper:#ffffff;
+  --ink:#152138;
+  --ink-2:#46536b;
+  --mute:#7a8599;
+  --line:rgba(21,33,56,.10);
+  --sky:#d9e8ff;
+  --sky-2:#bcd5ff;
+  --peach:#ffe4d6;
+  --mint:#d8f2e8;
+  --lilac:#e7e2ff;
+  --butter:#fff1c9;
+  --blue:#2f5fe0;
+  --blue-d:#2249b8;
+  --wa:#1fa855;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:26px;
+  --rs:18px;
+  --rib:40px;
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.serif{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+
+/* ribbon */
+.tw{position:fixed;top:0;left:0;right:0;z-index:100;background:#06101c;color:#cfe0ea;font-size:12.5px;line-height:1.3;min-height:var(--rib);display:flex;align-items:center}
+.tw .in{max-width:var(--wrap);margin:0 auto;padding:7px 24px;display:flex;align-items:center;gap:14px;width:100%}
+.tw p{flex:1;min-width:0}
+.tw b{color:#fff;font-weight:600}
+.tw a.tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(207,224,234,.35);text-underline-offset:2px}
+.tw a.l{color:#22e0c8;white-space:nowrap}
+.tw a.l:hover{text-decoration:underline}
+.tw a.btn{background:#22e0c8;color:#06101c;font-weight:600;border-radius:999px;padding:5px 13px;white-space:nowrap;transition:transform .5s var(--ease)}
+.tw a.btn:hover{transform:translateY(-1px)}
+
+/* header */
+.hd{position:sticky;top:var(--rib);z-index:50;background:rgba(244,247,253,0);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease),background .6s var(--ease)}
+.hd.sc{border-color:var(--line);background:rgba(244,247,253,.92)}
+.hd .in{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--sky-2),var(--lilac) 60%,var(--peach));display:grid;grid-template-columns:1fr 1fr;gap:2.5px;padding:6px;box-shadow:inset 0 0 0 1px rgba(21,33,56,.08)}
+.logo i s{background:#fff;border-radius:2.5px;opacity:.95}
+.logo span em{font-style:normal;color:var(--blue)}
+.nav{display:flex;gap:24px;font-size:15px;color:var(--ink-2);margin-left:auto}
+.nav a{position:relative;padding:4px 0;transition:color .4s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.hd .ph{font-weight:600;font-size:15px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:600;font-size:15.5px;padding:15px 24px;border:0;cursor:pointer;transition:transform .7s var(--ease),box-shadow .7s var(--ease),background .4s var(--ease);white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.pri{background:var(--ink);color:#fff;box-shadow:0 10px 26px -12px rgba(21,33,56,.55)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(21,33,56,.6)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -12px rgba(31,168,85,.7)}
+.btn.wa:hover{transform:translateY(-2px)}
+.btn.gh{background:rgba(255,255,255,.75);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.gh:hover{background:#fff;transform:translateY(-2px)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px}
+.bgx{position:absolute;left:0;right:0;top:-120px;bottom:-160px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85;pointer-events:none}
+.b1{width:520px;height:520px;background:var(--sky-2);top:-40px;right:-80px}
+.b2{width:420px;height:420px;background:var(--peach);top:220px;right:280px;opacity:.7}
+.b3{width:380px;height:380px;background:var(--mint);top:60px;left:-160px;opacity:.75}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px 7px 8px;font-size:13.5px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.kick b{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px;letter-spacing:.02em}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:22px 0 22px}
+h1 .serif{color:var(--blue);font-weight:500}
+.lead{font-size:18.5px;color:var(--ink-2);max-width:540px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.mini{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--ink-2)}
+.mini span{display:flex;align-items:center;gap:8px}
+.mini span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.55}
+
+.pic{position:relative;justify-self:end;width:100%;max-width:520px}
+.frame{position:relative;border-radius:240px 240px 30px 30px;padding:12px;background:linear-gradient(160deg,#fff,rgba(255,255,255,.55));box-shadow:0 40px 80px -40px rgba(30,60,140,.45),inset 0 0 0 1px rgba(255,255,255,.9)}
+.frame .ph{position:relative;border-radius:230px 230px 22px 22px;overflow:hidden;aspect-ratio:4/4.6;background:var(--sky)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;transform:scale(1.04);transition:transform 1.4s var(--ease)}
+.frame:hover img{transform:scale(1.07)}
+.frame .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(188,213,255,.18),transparent 40%,rgba(21,33,56,.18))}
+.chip{position:absolute;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:14px 16px;box-shadow:0 20px 40px -22px rgba(21,33,56,.4);display:flex;align-items:center;gap:12px}
+.chip.r{left:-34px;bottom:58px}
+.chip.g{right:-22px;top:120px}
+.chip .n{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.chip .cb{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.chip small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.stars{color:#f5b82e;font-size:13px;letter-spacing:1px}
+.chip .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.chip .ic svg{width:22px;height:22px}
+
+/* facts */
+.facts{padding:24px 0 30px}
+.facts .in{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fact{background:var(--paper);border-radius:var(--rs);padding:22px 22px 20px;box-shadow:0 1px 0 rgba(21,33,56,.04),0 14px 30px -26px rgba(21,33,56,.35)}
+.fact .n{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.fact .n sup{font-size:15px;font-weight:600;color:var(--mute);vertical-align:top;margin-left:3px}
+.fact p{font-size:14px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+
+/* sections */
+section{scroll-margin-top:120px}
+.sec{padding:88px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h2{font-size:clamp(32px,3.8vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:600;margin-top:12px;max-width:760px}
+h2 .serif{color:var(--blue)}
+.sub{color:var(--ink-2);font-size:17px;max-width:600px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:40px;flex-wrap:wrap}
+.head > div{flex:1 1 520px}
+.head > .sub{flex:0 1 430px;margin-top:0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{position:relative;border-radius:var(--r);padding:28px;overflow:hidden;background:var(--paper);box-shadow:0 18px 40px -34px rgba(21,33,56,.45);transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -34px rgba(21,33,56,.5)}
+.card h3{font-size:22px;letter-spacing:-.02em;font-weight:600;line-height:1.15}
+.card p{color:var(--ink-2);font-size:15px;margin-top:10px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.card .tags span{font-size:12.5px;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 11px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.card .ico{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.75);display:grid;place-items:center;margin-bottom:22px}
+.card .ico svg{width:26px;height:26px}
+.c-big{grid-column:span 7;background:linear-gradient(150deg,var(--sky) 0%,#eef4ff 55%,var(--lilac) 100%);min-height:320px;display:flex;flex-direction:column}
+.c-big h3{font-size:30px}
+.c-big .pane{position:absolute;right:28px;bottom:28px;width:150px;height:170px;border-radius:80px 80px 14px 14px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 7px #fff,0 20px 40px -24px rgba(47,95,224,.5);opacity:.95}
+.c-big .pane:before{content:"";position:absolute;left:50%;top:7px;bottom:7px;width:6px;background:#fff;transform:translateX(-50%)}
+.c-big .pane:after{content:"";position:absolute;left:7px;right:7px;top:46%;height:6px;background:#fff}
+.c-big .body{max-width:62%}
+.c-ultra{grid-column:span 5;background:linear-gradient(160deg,var(--peach),#fff6f0)}
+.c-balc{grid-column:span 5;background:linear-gradient(160deg,var(--mint),#f2fbf7)}
+.c-roll{grid-column:span 7;background:linear-gradient(150deg,#eef0f6,#fff)}
+.c-roll .slats{position:absolute;right:26px;top:26px;width:110px;display:grid;gap:5px}
+.c-roll .slats i{height:9px;border-radius:5px;background:linear-gradient(90deg,#d5dbe8,#eef1f7)}
+.c-sm{grid-column:span 3;padding:24px}
+.c-sm h3{font-size:18px}
+.c-sm p{font-size:14px}
+.c-sm .ico{margin-bottom:16px;width:42px;height:42px;border-radius:13px;background:var(--bg)}
+.c-sm .ico svg{width:22px;height:22px}
+
+/* prices */
+.prices{background:linear-gradient(180deg,transparent,#eaf1ff 30%,#eaf1ff 70%,transparent)}
+.pbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+.pside{position:sticky;top:140px}
+.note{margin-top:22px;background:rgba(255,255,255,.75);border-radius:var(--rs);padding:18px 20px;font-size:14px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.note b{color:var(--ink)}
+.tabs{display:inline-flex;gap:4px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 10px 30px -22px rgba(21,33,56,.4);margin-bottom:16px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:background .5s var(--ease),color .5s var(--ease)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.plist{background:#fff;border-radius:var(--r);padding:8px 26px;box-shadow:0 24px 50px -38px rgba(21,33,56,.5)}
+.plist[hidden]{display:none}
+.row{display:flex;align-items:baseline;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:500;flex:1;min-width:0}
+.row .t small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:2px}
+.row .p{font-weight:700;white-space:nowrap;letter-spacing:-.01em;font-size:17px}
+.row .p em{font-style:normal;font-weight:500;color:var(--mute);font-size:13.5px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.w{background:var(--paper);border-radius:var(--r);padding:28px;box-shadow:0 18px 40px -34px rgba(21,33,56,.45)}
+.w .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;margin-bottom:20px}
+.w:nth-child(6n+1) .num{background:var(--sky)}
+.w:nth-child(6n+2) .num{background:var(--peach)}
+.w:nth-child(6n+3) .num{background:var(--mint)}
+.w:nth-child(6n+4) .num{background:var(--lilac)}
+.w:nth-child(6n+5) .num{background:var(--butter)}
+.w:nth-child(6n+6) .num{background:var(--sky)}
+.w h3{font-size:19px;letter-spacing:-.015em;font-weight:600;line-height:1.2}
+.w p{color:var(--ink-2);font-size:15px;margin-top:9px}
+.guar{margin-top:16px;border-radius:30px;padding:36px 40px;background:linear-gradient(120deg,#1a2a4a,#21386b 55%,#2d4f9a);color:#fff;display:grid;grid-template-columns:1.1fr 2fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.guar:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(188,213,255,.35),transparent 65%);right:-120px;top:-180px}
+.guar h3{font-size:26px;letter-spacing:-.02em;font-weight:600;line-height:1.15}
+.guar h3 .serif{color:#bcd5ff}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
+.gl div{background:rgba(255,255,255,.08);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.gl b{display:block;font-size:40px;letter-spacing:-.04em;line-height:1;font-weight:700}
+.gl b small{font-size:16px;font-weight:500;opacity:.75;margin-left:4px;letter-spacing:0}
+.gl span{display:block;font-size:14px;opacity:.82;margin-top:8px}
+
+/* steps + form */
+.how{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.steps{display:grid;gap:12px;counter-reset:s}
+.st{display:grid;grid-template-columns:56px 1fr;gap:18px;background:var(--paper);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px -30px rgba(21,33,56,.45)}
+.st .k{width:56px;height:56px;border-radius:18px;background:linear-gradient(150deg,var(--sky),var(--lilac));display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--blue-d)}
+.st h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.st p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.form{position:sticky;top:140px;background:linear-gradient(165deg,#fff,#f6f9ff);border-radius:30px;padding:30px;box-shadow:0 30px 60px -40px rgba(21,33,56,.5),inset 0 0 0 1px rgba(255,255,255,.9)}
+.form h3{font-size:24px;letter-spacing:-.02em;font-weight:600;line-height:1.15}
+.form > p{color:var(--ink-2);font-size:14.5px;margin-top:8px}
+.fl{font-size:13px;font-weight:600;color:var(--ink-2);margin:20px 0 9px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);transition:background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
+.seg input:checked + span{background:var(--ink);color:#fff;box-shadow:none}
+.seg input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.inp{width:100%;border:0;background:var(--bg);border-radius:14px;padding:15px 16px;font-size:16px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s var(--ease)}
+.inp:focus{outline:0;box-shadow:inset 0 0 0 2px var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .btn{width:100%;margin-top:20px}
+.fmsg{display:none;margin-top:14px;background:var(--mint);border-radius:14px;padding:14px 16px;font-size:14.5px;font-weight:500;color:#14523a}
+.fmsg.on{display:block;animation:fade .8s var(--ease)}
+.small{font-size:12.5px;color:var(--mute);margin-top:12px;text-align:center}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* rating */
+.rate{border-radius:32px;background:linear-gradient(120deg,var(--butter),var(--peach) 50%,var(--lilac));padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center}
+.rate .big{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:.9}
+.rate .stars{font-size:22px;letter-spacing:3px;margin-top:8px}
+.rate h3{font-size:26px;letter-spacing:-.02em;font-weight:600;line-height:1.2}
+.rate p{color:var(--ink-2);margin-top:8px;max-width:520px}
+
+/* contacts */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cbox{background:var(--paper);border-radius:var(--r);padding:30px;box-shadow:0 18px 40px -34px rgba(21,33,56,.45)}
+.cbox h3{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.off{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.off:last-of-type{border-bottom:0}
+.off b{font-weight:600;display:block}
+.off small{color:var(--mute);font-size:13.5px}
+.off a{font-weight:600;white-space:nowrap;color:var(--blue-d)}
+.hours{display:grid;gap:10px;margin:14px 0 22px}
+.hours div{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.hours div > :last-child{font-weight:600}
+.hours a{color:var(--blue-d)}
+.cbox.hrs{display:flex;flex-direction:column}
+.cbox.hrs .cbtns{margin-top:auto}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard{grid-column:1/-1;position:relative;border-radius:var(--r);overflow:hidden;min-height:220px;background:
+  linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(0deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(135deg,var(--mint),var(--sky) 60%,var(--lilac));display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px 40px}
+.mapcard:before{content:"";position:absolute;left:-40px;right:-40px;top:58%;height:22px;background:rgba(255,255,255,.7);transform:rotate(-6deg)}
+.mapcard:after{content:"";position:absolute;left:38%;top:-40px;bottom:-40px;width:16px;background:rgba(255,255,255,.6);transform:rotate(14deg)}
+.mapcard .tx{position:relative;z-index:2}
+.mapcard h3{font-size:26px;letter-spacing:-.02em;font-weight:600}
+.mapcard p{color:var(--ink-2);margin-top:6px}
+.pin{position:absolute;z-index:2;left:58%;top:30%;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--blue);box-shadow:0 14px 30px -10px rgba(47,95,224,.7)}
+.pin:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+.mapcard .btn{position:relative;z-index:2}
+
+/* footer */
+.ft{padding:8px 0 56px;color:var(--mute);font-size:14px}
+.ft .in{position:relative;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-top:28px}
+.ft .in:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:var(--line)}
+.ft a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.ft .tw-line{width:100%}
+
+/* sticky mobile */
+.mbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in-view{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  *,*:before,*:after{transition-duration:.01ms!important;animation:none!important}
+}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero .in{grid-template-columns:1fr;gap:40px}
+  .pic{justify-self:center}
+  .facts .in{grid-template-columns:repeat(2,1fr)}
+  .c-big,.c-ultra,.c-balc,.c-roll{grid-column:span 12}
+  .c-sm{grid-column:span 6}
+  .pbox,.how{grid-template-columns:1fr}
+  .pside,.form{position:static}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .guar{grid-template-columns:1fr}
+  .rate{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:720px){
+  :root{--rib:52px}
+  .wrap{padding:0 16px}
+  .ft .in:before{left:16px;right:16px}
+  .tw{font-size:11.5px}
+  .tw .in{padding:6px 16px;gap:10px}
+  .tw a.l{display:none}
+  .tw a.btn{padding:6px 11px;font-size:12px}
+  .hd .in{height:60px;gap:12px}
+  .hd .ph{display:none}
+  .hd .btn.sm{margin-left:auto;padding:9px 14px;font-size:13.5px}
+  .logo{font-size:18px}
+  .hero{padding:30px 0 20px}
+  .b1{width:340px;height:340px;right:-160px;top:-120px}
+  .b2{width:280px;height:280px;right:-60px;top:520px}
+  .b3{width:260px;height:260px;left:-140px}
+  h1{font-size:40px;margin:18px 0 16px}
+  .lead{font-size:16.5px}
+  .cta{flex-direction:column;margin-top:24px}
+  .cta .btn{width:100%}
+  .mini{margin-top:20px;gap:8px 16px;font-size:13.5px}
+  .pic{max-width:360px}
+  .chip{padding:11px 13px;border-radius:16px}
+  .chip.r{left:-6px;bottom:30px}
+  .chip.g{right:-6px;top:84px}
+  .chip .n{font-size:22px}
+  .chip small{font-size:11.5px}
+  .chip .ic{width:34px;height:34px}
+  .facts .in{gap:10px}
+  .fact{padding:18px 16px}
+  .fact .n{font-size:28px}
+  .fact p{font-size:13px}
+  .sec{padding:64px 0}
+  .head{margin-bottom:28px}
+  .card{padding:22px}
+  .c-big{min-height:0}
+  .c-big h3{font-size:24px}
+  .c-big .body{max-width:100%}
+  .c-big .pane{position:absolute;right:22px;top:22px;bottom:auto;width:58px;height:68px;margin:0;border-radius:30px 30px 8px 8px;box-shadow:inset 0 0 0 5px #fff,0 16px 30px -20px rgba(47,95,224,.5)}
+  .c-big .pane:before{top:5px;bottom:5px;width:5px}
+  .c-big .pane:after{left:5px;right:5px;height:5px}
+  .c-roll .slats{width:70px;right:18px;top:20px}
+  .c-sm{grid-column:span 6;padding:18px 16px}
+  .c-sm h3{font-size:16px}
+  .c-sm p{font-size:13.5px}
+  .svc{gap:12px}
+  .plist{padding:4px 18px}
+  .row{flex-wrap:wrap;gap:4px 12px;padding:15px 0}
+  .row .p{font-size:16px}
+  .why{grid-template-columns:1fr}
+  .w{padding:22px}
+  .guar{padding:28px 22px;border-radius:24px}
+  .gl{grid-template-columns:1fr;gap:8px}
+  .gl div{display:flex;align-items:baseline;gap:14px;padding:16px 18px}
+  .gl b{font-size:32px;min-width:96px}
+  .gl span{margin-top:0}
+  .st{grid-template-columns:44px 1fr;gap:14px;padding:18px}
+  .st .k{width:44px;height:44px;border-radius:14px;font-size:16px}
+  .form{padding:22px;border-radius:24px}
+  .rate{padding:30px 24px;border-radius:24px}
+  .rate .big{font-size:72px}
+  .rate h3{font-size:22px}
+  .ct{grid-template-columns:1fr}
+  .cbox{padding:22px}
+  .mapcard{flex-direction:column;align-items:flex-start;padding:26px 22px;min-height:260px}
+  .mapcard h3{font-size:22px}
+  .pin{left:auto;right:28px;top:auto;bottom:34px;width:40px;height:40px}
+  .pin:after{inset:12px}
+  .cbtns .btn{flex:1 1 100%}
+  .ft{padding-bottom:110px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(21,33,56,.45),inset 0 0 0 1px var(--line);transform:translateY(140%);transition:transform 1s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;padding:13px 10px;font-size:15px}
+  .mbar a.call{flex:0 0 auto;padding:13px 18px}
+}
+@media (max-width:380px){
+  h1{font-size:36px}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="tw" id="tw" role="note">
+  <div class="in">
+    <p>Концепт главной страницы для <b>«ОкнаТехник»</b> от агентства <a class="tl" href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a> · не официальный сайт</p>
+    <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+    <a class="btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+  </div>
+</div>
+
+<header class="hd" id="hd">
+  <div class="wrap in">
+    <a href="#top" class="logo" aria-label="ОкнаТехник — на главную"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span>Окна<em>Техник</em></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#why">Почему мы</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="ph" href="tel:+74955329997">+7 (495) 532-99-97</a>
+    <a class="btn wa sm" href="https://wa.me/79255329997" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.5.1 1.1.5 2.1 1.2 3 1.3 1.9 3 3.4 5.1 4.2.6.2 1.1.4 1.7.5.6.1 1.3 0 1.9-.3.4-.3.8-.7.9-1.2.1-.3.1-.6 0-.9l-.5-.3Z"/></svg>Замерщик</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="bgx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="wrap in">
+    <div>
+      <span class="kick rv"><b>Зеленоград</b> Производство и монтаж окон ПВХ</span>
+      <h1 class="rv d1">Окна, в которых <span class="serif">тепло и тихо</span></h1>
+      <p class="lead rv d2">Делаем пластиковые окна на профилях <b>REHAU</b> и <b>ULTRA</b> на собственном производстве. Остекляем балконы, ставим двери и рольставни. Работаем под ключ: замер, изготовление, доставка, монтаж и отделка.</p>
+      <div class="cta rv d3">
+        <a class="btn wa" href="https://wa.me/79255329997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%8B%D0%B7%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%D1%89%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.5.1 1.1.5 2.1 1.2 3 1.3 1.9 3 3.4 5.1 4.2.6.2 1.1.4 1.7.5.6.1 1.3 0 1.9-.3.4-.3.8-.7.9-1.2.1-.3.1-.6 0-.9l-.5-.3Z"/></svg>Вызвать замерщика в WhatsApp</a>
+        <a class="btn gh" href="tel:+79255329997"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+7 (925) 532-99-97</a>
+      </div>
+      <div class="mini rv d4">
+        <span>Официальный партнёр REHAU и ULTRA</span>
+        <span>Гарантия на профиль 50 лет</span>
+        <span>Москва и область</span>
+      </div>
+    </div>
+    <div class="pic rv d2">
+      <div class="frame">
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=70&auto=format" alt="Светлая комната с белыми пластиковыми окнами" width="1600" height="1840" fetchpriority="high">
+        </div>
+      </div>
+      <a class="chip r" href="https://yandex.ru/maps/org/oknatekhnik/1675535703/reviews/" target="_blank" rel="noopener">
+        <span class="n">5,0</span>
+        <span><span class="stars" aria-hidden="true">★★★★★</span><small>178 оценок<br>на Яндекс Картах</small></span>
+      </a>
+      <div class="chip g">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14523a" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+        <span><b class="cb">5 лет</b><small>гарантия на изделие</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Коротко о компании">
+  <div class="wrap in">
+    <div class="fact rv"><div class="n">5,0<sup>★</sup></div><p>рейтинг на Яндекс Картах — 178 оценок и 146 отзывов</p></div>
+    <div class="fact rv d1"><div class="n">2</div><p>профиля на выбор: REHAU и ULTRA, мы их официальный партнёр</p></div>
+    <div class="fact rv d2"><div class="n">3</div><p>офиса в Зеленограде: корпуса 125, 1624 и 1106</p></div>
+    <div class="fact rv d3"><div class="n">50<sup>лет</sup></div><p>гарантия на профиль, 5 лет на изделие, 1 год на монтаж</p></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow rv">Что мы делаем</div>
+        <h2 class="rv d1">От одного окна <span class="serif">до коттеджа</span></h2>
+      </div>
+      <p class="sub rv d2">Изготавливаем конструкции сами, поэтому подберём профиль, стеклопакет и фурнитуру под вашу задачу и бюджет.</p>
+    </div>
+    <div class="svc">
+      <article class="card c-big rv">
+        <div class="body">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2249b8" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 11h16"/></svg></div>
+          <h3>Пластиковые окна REHAU</h3>
+          <p>Пять линеек профиля на выбор. Поможем выбрать по теплу, шумоизоляции и цене, а замерщик подскажет форму и комплектацию.</p>
+          <div class="tags"><span>Constanta</span><span>Grazio</span><span>Delight</span><span>Brillant</span><span>Intelio</span></div>
+        </div>
+        <div class="pane" aria-hidden="true"></div>
+      </article>
+      <article class="card c-ultra rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#b5532a" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M9 14h2"/></svg></div>
+        <h3>Окна ULTRA</h3>
+        <p>Надёжный профиль для квартиры, дачи или офиса, когда важен разумный бюджет.</p>
+        <div class="tags"><span>ULTRA 62</span><span>ULTRA 70</span><span>Цветная ламинация</span></div>
+      </article>
+      <article class="card c-balc rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#14523a" stroke-width="1.7" aria-hidden="true"><path d="M3 10h18M3 10v10h18V10M7 10V4h10v6M9 14v6M15 14v6"/></svg></div>
+        <h3>Балконы и лоджии</h3>
+        <p>Холодное остекление на лёгком алюминии или тёплое на ПВХ с утеплением стен, пола и потолка. Распашные и раздвижные створки, отделка панелями.</p>
+        <div class="tags"><span>Холодное</span><span>Тёплое</span><span>Отделка</span></div>
+      </article>
+      <article class="card c-roll rv d1">
+        <div class="slats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#46536b" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v12M19 8v12M5 11h14M5 14h14M5 17h14"/></svg></div>
+        <h3>Рольставни и роллетные ворота</h3>
+        <p>Для окон, дверей, гаражей, магазинов и дач. Есть усиленные экструдированные профили с защитой от взлома.</p>
+        <div class="tags"><span>Оконные</span><span>Гаражные</span><span>Антивандальные</span></div>
+      </article>
+      <article class="card c-sm rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2249b8" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><circle cx="15" cy="12" r=".9" fill="#2249b8"/></svg></div>
+        <h3>Пластиковые двери</h3>
+        <p>Двери из ПВХ под ваш проём — вместе с окнами или отдельно.</p>
+      </article>
+      <article class="card c-sm rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2249b8" stroke-width="1.7" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6"/></svg></div>
+        <h3>Коттеджи и веранды</h3>
+        <p>Остекление частных домов, веранд и террас по индивидуальному проекту.</p>
+      </article>
+      <article class="card c-sm rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2249b8" stroke-width="1.7" aria-hidden="true"><path d="M3 20V4h18v16M9 4v16M15 4v16"/></svg></div>
+        <h3>Офисные перегородки</h3>
+        <p>Алюминиевые перегородки для офисов и нежилых помещений.</p>
+      </article>
+      <article class="card c-sm rv d3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2249b8" stroke-width="1.7" aria-hidden="true"><path d="M3 14h18v3H3zM6 14V7h12v7"/></svg></div>
+        <h3>Подоконники Danke</h3>
+        <p>Цветные подоконники, откосы и отливы с аккуратным монтажом.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec prices" id="prices">
+  <div class="wrap pbox">
+    <div class="pside">
+      <div class="eyebrow rv">Цены</div>
+      <h2 class="rv d1">Открытые цены <span class="serif">без звёздочек</span></h2>
+      <p class="sub rv d2">Стартовая стоимость основных работ. Итог зависит от размеров, профиля и комплектации — точную сумму назовёт замерщик после выезда.</p>
+      <div class="note rv d3"><b>Откуда цифры.</b> Это минимальные цены из прайса компании в карточке на Яндекс Картах. Итоговая стоимость зависит от размеров проёма, профиля, стеклопакета и фурнитуры.</div>
+    </div>
+    <div class="rv d1">
+      <div class="tabs" role="tablist" aria-label="Категории цен">
+        <button role="tab" aria-selected="true" aria-controls="p-win" id="t-win">Окна</button>
+        <button role="tab" aria-selected="false" aria-controls="p-bal" id="t-bal">Балконы</button>
+        <button role="tab" aria-selected="false" aria-controls="p-det" id="t-det">Отделка и мелочи</button>
+      </div>
+      <div class="plist" id="p-win" role="tabpanel" aria-labelledby="t-win">
+        <div class="row"><span class="t">Изготовление окон ULTRA<small>ПВХ, по размерам проёма</small></span><span class="p">от 3 000 ₽</span></div>
+        <div class="row"><span class="t">Изготовление окон REHAU<small>пять линеек профиля</small></span><span class="p">от 4 000 ₽</span></div>
+        <div class="row"><span class="t">Установка пластиковых окон в квартиру</span><span class="p">от 2 500 ₽ <em>/ м²</em></span></div>
+        <div class="row"><span class="t">Монтаж окон ПВХ<small>с демонтажом старых рам</small></span><span class="p">от 1 000 ₽ <em>/ м²</em></span></div>
+        <div class="row"><span class="t">Цветные окна — ламинация</span><span class="p">от 1 000 ₽</span></div>
+        <div class="row"><span class="t">Окна с раскладкой (шпросами)</span><span class="p">от 400 ₽</span></div>
+        <div class="row"><span class="t">Замена стеклопакета</span><span class="p">от 4 000 ₽</span></div>
+      </div>
+      <div class="plist" id="p-bal" role="tabpanel" aria-labelledby="t-bal" hidden>
+        <div class="row"><span class="t">Остекление балконов и лоджий</span><span class="p">от 600 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Утепление балконов и лоджий</span><span class="p">от 2 000 ₽ <em>/ м²</em></span></div>
+        <div class="row"><span class="t">Отделка балкона ПВХ-панелями</span><span class="p">от 300 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Отделка балконов и лоджий</span><span class="p">от 2 000 ₽</span></div>
+        <div class="row"><span class="t">Остекление веранд и террас</span><span class="p">от 1 000 ₽</span></div>
+        <div class="row"><span class="t">Установка балконной двери</span><span class="p">от 1 500 ₽</span></div>
+      </div>
+      <div class="plist" id="p-det" role="tabpanel" aria-labelledby="t-det" hidden>
+        <div class="row"><span class="t">Монтаж оконных откосов</span><span class="p">от 400 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Монтаж оконных отливов</span><span class="p">от 300 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Монтаж подоконников</span><span class="p">от 300 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Подоконники Danke с монтажом</span><span class="p">от 500 ₽ <em>/ м</em></span></div>
+        <div class="row"><span class="t">Ремонт окон</span><span class="p">от 500 ₽</span></div>
+        <div class="row"><span class="t">Установка или замена оконных ручек</span><span class="p">от 100 ₽</span></div>
+        <div class="row"><span class="t">Замок от детей на окно</span><span class="p">от 500 ₽</span></div>
+        <div class="row"><span class="t">Офисные перегородки, установка</span><span class="p">от 2 000 ₽ <em>/ м</em></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow rv">Почему ОкнаТехник</div>
+        <h2 class="rv d1">Сами делаем, <span class="serif">сами отвечаем</span></h2>
+      </div>
+      <p class="sub rv d2">Весь путь окна — от профиля до последнего откоса — проходит через одну компанию. Поэтому за результат отвечает тоже одна компания.</p>
+    </div>
+    <div class="why">
+      <div class="w rv"><div class="num">01</div><h3>Собственное производство</h3><p>Изготавливаем окна, двери и перегородки сами, а продукцию регулярно проверяем на соответствие ГОСТам.</p></div>
+      <div class="w rv d1"><div class="num">02</div><h3>Партнёр REHAU и ULTRA</h3><p>Работаем только с проверенными профильными системами. На все изделия есть сертификаты.</p></div>
+      <div class="w rv d2"><div class="num">03</div><h3>Тепло не уходит из дома</h3><p>Старые окна снимаем максимум за полчаса до монтажа новых, чтобы комната не успела остыть.</p></div>
+      <div class="w rv"><div class="num">04</div><h3>Своя доставка</h3><p>Везём окна своим транспортом, упакованными в защитную плёнку, — по Москве, Зеленограду и всей области.</p></div>
+      <div class="w rv d1"><div class="num">05</div><h3>Работы под ключ</h3><p>Консультация, замер, изготовление, установка и отделка: подоконники, откосы, отливы.</p></div>
+      <div class="w rv d2"><div class="num">06</div><h3>Сервис после монтажа</h3><p>Делаем гарантийное и постгарантийное обслуживание и подскажем, как ухаживать за окнами, чтобы они служили дольше.</p></div>
+    </div>
+    <div class="guar rv">
+      <h3>Гарантии <span class="serif">в цифрах</span></h3>
+      <div class="gl">
+        <div><b>50<small>лет</small></b><span>на профиль</span></div>
+        <div><b>5<small>лет</small></b><span>на изделие</span></div>
+        <div><b>1<small>год</small></b><span>на монтаж и отделку</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow rv">Как заказать</div>
+        <h2 class="rv d1">Пять шагов <span class="serif">до новых окон</span></h2>
+      </div>
+    </div>
+    <div class="how">
+      <div class="steps">
+        <div class="st rv"><div class="k">1</div><div><h3>Заявка</h3><p>Напишите в WhatsApp или позвоните. Расскажите, что нужно: окна, балкон, двери или рольставни.</p></div></div>
+        <div class="st rv d1"><div class="k">2</div><div><h3>Замер</h3><p>Замерщик приедет на объект, точно измерит проём и поможет выбрать форму и комплектацию окна.</p></div></div>
+        <div class="st rv d2"><div class="k">3</div><div><h3>Изготовление</h3><p>Собираем конструкции на своём производстве из профилей REHAU или ULTRA.</p></div></div>
+        <div class="st rv d3"><div class="k">4</div><div><h3>Доставка и монтаж</h3><p>Привозим своим транспортом, поднимаем на этаж, демонтируем старые рамы и ставим новые.</p></div></div>
+        <div class="st rv d4"><div class="k">5</div><div><h3>Отделка и гарантия</h3><p>Делаем откосы, подоконники и отливы, а потом остаёмся на связи на весь гарантийный срок.</p></div></div>
+      </div>
+      <form class="form rv d1" id="form" novalidate>
+        <h3>Вызвать замерщика</h3>
+        <p>Оставьте телефон — перезвоним и согласуем удобное время.</p>
+        <span class="fl">Что нужно</span>
+        <div class="seg">
+          <label><input type="radio" name="what" value="okna" checked><span>Окна</span></label>
+          <label><input type="radio" name="what" value="balkon"><span>Балкон</span></label>
+          <label><input type="radio" name="what" value="dver"><span>Дверь</span></label>
+          <label><input type="radio" name="what" value="roll"><span>Рольставни</span></label>
+        </div>
+        <span class="fl">Профиль</span>
+        <div class="seg">
+          <label><input type="radio" name="prof" value="rehau"><span>REHAU</span></label>
+          <label><input type="radio" name="prof" value="ultra"><span>ULTRA</span></label>
+          <label><input type="radio" name="prof" value="help" checked><span>Посоветуйте</span></label>
+        </div>
+        <div class="two" style="margin-top:20px">
+          <input class="inp" type="text" placeholder="Имя" aria-label="Имя" autocomplete="off">
+          <input class="inp" type="tel" placeholder="Телефон" aria-label="Телефон" autocomplete="off">
+        </div>
+        <button class="btn pri" type="submit">Отправить заявку</button>
+        <div class="fmsg" id="fmsg" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp</div>
+        <p class="small">Или сразу напишите в <a href="https://wa.me/79255329997" target="_blank" rel="noopener" style="color:var(--wa);font-weight:600">WhatsApp</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rate rv">
+      <div>
+        <div class="big">5,0</div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+      </div>
+      <div>
+        <h3>146 отзывов на Яндекс Картах</h3>
+        <p>178 оценок и средний балл 5,0. Новые отзывы приходят и в 2026 году. Почитайте, что пишут клиенты, прежде чем звонить.</p>
+      </div>
+      <a class="btn pri" href="https://yandex.ru/maps/org/oknatekhnik/1675535703/reviews/" target="_blank" rel="noopener">Читать отзывы</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow rv">Контакты</div>
+        <h2 class="rv d1">Три офиса <span class="serif">в Зеленограде</span></h2>
+      </div>
+      <p class="sub rv d2">Приезжайте в офис или вызовите замерщика на объект — работаем по Москве и Московской области.</p>
+    </div>
+    <div class="ct">
+      <div class="cbox rv">
+        <h3>Офисы</h3>
+        <div class="off"><div><b>Зеленоград, корпус 125</b><small>главный офис · тел. и WhatsApp</small></div><a href="tel:+79255329997">+7 (925) 532-99-97</a></div>
+        <div class="off"><div><b>Зеленоград, корпус 1624</b><small>тел. и WhatsApp</small></div><a href="tel:+79295320549">+7 (929) 532-05-49</a></div>
+        <div class="off"><div><b>Зеленоград, корпус 1106</b><small>тел. и WhatsApp</small></div><a href="tel:+79295320547">+7 (929) 532-05-47</a></div>
+        <div class="off"><div><b>Городской телефон</b><small>офис в корпусе 125</small></div><a href="tel:+74955329997">+7 (495) 532-99-97</a></div>
+      </div>
+      <div class="cbox hrs rv d1">
+        <h3>Часы работы</h3>
+        <div class="hours">
+          <div><span>Понедельник — пятница</span><span>11:00 – 20:00</span></div>
+          <div><span>Суббота</span><span>11:00 – 15:00</span></div>
+          <div><span>Воскресенье</span><span>выходной</span></div>
+          <div><span>Почта</span><a href="mailto:oknatehnik@mail.ru">oknatehnik@mail.ru</a></div>
+        </div>
+        <div class="cbtns">
+          <a class="btn wa" href="https://wa.me/79255329997" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.5.1 1.1.5 2.1 1.2 3 1.3 1.9 3 3.4 5.1 4.2.6.2 1.1.4 1.7.5.6.1 1.3 0 1.9-.3.4-.3.8-.7.9-1.2.1-.3.1-.6 0-.9l-.5-.3Z"/></svg>Написать в WhatsApp</a>
+          <a class="btn gh" href="tel:+74955329997">Позвонить</a>
+        </div>
+      </div>
+      <div class="mapcard rv">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="tx">
+          <h3>Москва, Зеленоград, корпус 125</h3>
+          <p>124482 · главный офис «ОкнаТехник»</p>
+        </div>
+        <a class="btn pri" href="https://yandex.ru/maps/org/oknatekhnik/1675535703/" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap in">
+    <span>© ОкнаТехник · пластиковые окна REHAU и ULTRA в Зеленограде</span>
+    <span class="tw-line">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn gh call" href="tel:+79255329997" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Звонок</a>
+  <a class="btn wa" href="https://wa.me/79255329997" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.5.1 1.1.5 2.1 1.2 3 1.3 1.9 3 3.4 5.1 4.2.6.2 1.1.4 1.7.5.6.1 1.3 0 1.9-.3.4-.3.8-.7.9-1.2.1-.3.1-.6 0-.9l-.5-.3Z"/></svg>Вызвать замерщика</a>
+</div>
+
+<script>
+(function(){
+  var tw=document.getElementById('tw'),root=document.documentElement;
+  function setRib(){root.style.setProperty('--rib',tw.offsetHeight+'px')}
+  setRib();window.addEventListener('resize',setRib);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setRib);
+
+  var hd=document.getElementById('hd'),mbar=document.getElementById('mbar');
+  function onScroll(){var y=window.scrollY;hd.classList.toggle('sc',y>8);mbar.classList.toggle('on',y>360)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in-view')})}
+
+  var tabs=document.querySelectorAll('[role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false;
+  })});
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('fmsg').classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>

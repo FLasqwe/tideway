@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Берлин (стоматологическая клиника) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для стоматологической клиники «Берлин» в Бирюлёве Западном. Подготовлен агентством TIDEWAY, не официальный сайт клиники.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --mist:#f4f9f8;
+  --mint:#e3f2ef;
+  --mint-2:#cfe9e4;
+  --teal:#3fa89b;
+  --teal-d:#1c7167;
+  --deep:#0e4a45;
+  --ink:#10292a;
+  --ink-2:#36504f;
+  --mute:#5b7371;
+  --hair:rgba(16,41,42,.10);
+  --hair-2:rgba(16,41,42,.16);
+  --sans:"Onest", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:34px;
+  --hdr:72px;
+  --pad:clamp(16px, 4.2vw, 64px);
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--rib) + var(--hdr) + 12px)}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;padding-top:var(--rib);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--mint-2);color:var(--deep)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.rib{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--rib);background:#06101c;color:#cfe9e5;display:flex;align-items:center;gap:14px;padding:0 12px 0 16px;font:500 12px/1.2 var(--sans);letter-spacing:.01em}
+.rib__dot{width:6px;height:6px;border-radius:50%;background:#22e0c8;flex:none;box-shadow:0 0 0 3px rgba(34,224,200,.18)}
+.rib__txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rib__txt b{color:#fff;font-weight:600}
+.rib__link{color:#22e0c8;flex:none}
+.rib__link:hover{color:#fff}
+.rib__btn{flex:none;background:#22e0c8;color:#06101c;font-weight:600;padding:5px 13px;border-radius:999px;transition:background .8s var(--ease)}
+.rib__btn:hover{background:#fff}
+@media (max-width:760px){.rib__link{display:none}.rib{font-size:11px;gap:10px}}
+.rib__txt a{color:inherit}
+@media (max-width:560px){:root{--rib:54px}.rib{padding:0 10px 0 14px;font-size:10.5px}.rib__dot{display:none}.rib__txt{white-space:normal;line-height:1.35}.rib__txt a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:2px}.rib__btn{padding:6px 12px}}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:var(--rib);z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .8s var(--ease)}
+.hdr.is-scrolled{border-color:var(--hair)}
+.hdr__in{display:flex;align-items:center;gap:28px;height:var(--hdr)}
+.mark{display:flex;align-items:center;gap:12px;line-height:1}
+.mark__sign{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--teal-d);flex:none}
+.mark__sign svg{width:22px;height:22px}
+.mark__name{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.mark__sub{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:15px;color:var(--ink-2)}
+.nav a{position:relative;padding:6px 0;transition:color .8s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr__tel{font-weight:600;font-size:15px;white-space:nowrap;letter-spacing:-.01em}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--teal-d);background:var(--mint);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--teal);position:relative}
+.status i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--teal);opacity:0;animation:pulse 2.4s var(--ease) infinite}
+.status.is-closed{color:var(--ink-2);background:var(--mist)}
+.status.is-closed i{background:var(--mute)}
+.status.is-closed i::after{display:none}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .9s var(--ease),color .9s var(--ease),border-color .9s var(--ease),transform .9s var(--ease),box-shadow .9s var(--ease)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--teal{background:var(--deep);color:#fff;box-shadow:0 10px 30px -12px rgba(14,74,69,.55)}
+.btn--teal:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn--line{border-color:var(--hair-2);border-color:rgba(16,41,42,.16);background:#fff;color:var(--ink)}
+.btn--line:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn--sm{height:44px;padding:0 20px;font-size:15px}
+@media (max-width:1140px){.nav{display:none}.hdr__tel{margin-left:auto}}
+@media (max-width:720px){:root{--hdr:62px}.hdr__tel,.hdr .btn{display:none}.status{margin-left:auto;font-size:12px;padding:6px 10px}.mark__sign{width:34px;height:34px;border-radius:11px}.mark__name{font-size:20px}}
+@media (max-width:480px){.mark__sub{font-size:0;letter-spacing:0}.mark__sub::after{content:"Стоматология";font-size:10.5px;letter-spacing:.08em}}
+
+/* ---------- eyebrow / titles ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--teal)}
+.h2{font-weight:500;font-size:clamp(32px,4.4vw,58px);line-height:1.05;letter-spacing:-.035em;margin-top:18px;max-width:16ch}
+.h2 em,.h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--teal-d)}
+.lead{font-size:clamp(16px,1.35vw,19px);color:var(--ink-2);max-width:46ch}
+.sec{padding:clamp(80px,10vw,150px) 0;position:relative}
+.sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.sec__head .lead{justify-self:end}
+@media (max-width:860px){.sec__head{grid-template-columns:1fr}.sec__head .lead{justify-self:start}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(20px,2.6vw,40px) 0 clamp(64px,7vw,110px);overflow:hidden}
+.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,rgba(63,168,155,.07) 0 1px,transparent 1px calc(100%/12));mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 60%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 60%,transparent 100%)}
+.hero__in{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero__copy{padding-top:0}
+.hero .lead{max-width:50ch}
+.h1{font-weight:500;font-size:clamp(42px,5.1vw,74px);line-height:1;letter-spacing:-.045em;margin:18px 0 22px}
+.h1 em{display:inline;color:var(--teal-d)}
+.hero .lead{margin-bottom:28px}
+.offer{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--mist);border:1px solid var(--hair);font-size:14px;color:var(--ink-2)}
+.offer b{font-weight:600;color:var(--ink)}
+.offer span{background:#fff;border-radius:999px;padding:5px 12px;font-weight:600;color:var(--teal-d);box-shadow:0 1px 0 rgba(16,41,42,.06)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,3.4vw,48px);border-top:1px solid var(--hair)}
+.facts div{padding:18px 18px 0 0}
+.facts div+div{padding-left:18px;border-left:1px solid var(--hair)}
+.facts b{display:block;font-weight:500;font-size:clamp(24px,2.3vw,32px);letter-spacing:-.03em;line-height:1.1}
+.facts span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+
+.hero__media{position:relative}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.5;background:var(--mint)}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.is-in .frame img,.frame.is-in img{transform:scale(1)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,74,69,0) 55%,rgba(14,74,69,.22) 100%)}
+.float{position:absolute;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;box-shadow:0 24px 60px -24px rgba(14,74,69,.35);z-index:2}
+.rate{left:-28px;bottom:36px;padding:18px 22px 18px 18px;display:flex;align-items:center;gap:16px}
+.rate__num{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--deep)}
+.stars{display:flex;gap:2px;color:#e8b04a}
+.stars svg{width:15px;height:15px}
+.rate small{display:block;font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.35}
+.kid{top:24px;right:24px;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.kid i{width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal-d)}
+.kid svg{width:16px;height:16px}
+@media (max-width:980px){
+  .hero__in{grid-template-columns:1fr}
+  .frame{aspect-ratio:16/11}
+  .rate{left:16px;bottom:16px}
+}
+@media (max-width:560px){
+  .h1{font-size:clamp(38px,11vw,48px);margin:16px 0 18px}
+  .hero .lead{margin-bottom:26px;font-size:16px}
+  .offer{font-size:13px;margin-bottom:20px}
+  .cta .btn{flex:1 1 100%}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .facts div{padding:14px 10px 0 0}
+  .facts div+div{padding-left:10px}
+  .facts b{font-size:20px}
+  .facts span{font-size:11.5px}
+  .frame{aspect-ratio:4/3.4;border-radius:22px}
+  .rate{padding:12px 16px 12px 14px;gap:12px;border-radius:16px}
+  .rate__num{font-size:34px}
+  .kid{top:14px;right:14px;font-size:13px}
+}
+
+/* ---------- services ---------- */
+.svc{background:var(--mist)}
+.svc__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,3vw,48px);align-items:start}
+.price-card{position:sticky;top:calc(var(--rib) + var(--hdr) + 24px);background:var(--deep);color:#e6f3f1;border-radius:var(--r);padding:clamp(28px,3vw,40px);overflow:hidden}
+.price-card::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.02)}
+.price-card .eyebrow{color:#9fdcd2}
+.price-card .eyebrow::before{background:#9fdcd2}
+.price-card h3{font-weight:500;font-size:clamp(26px,2.4vw,32px);letter-spacing:-.03em;line-height:1.15;margin:20px 0 12px;color:#fff}
+.price-card p{color:#b9d9d4;font-size:15px;max-width:34ch}
+.price-card__sum{display:flex;align-items:baseline;gap:10px;margin:28px 0 28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.price-card__sum b{font-size:clamp(56px,6vw,80px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:#fff}
+.price-card__sum span{font-size:24px;color:#9fdcd2}
+.price-card .btn--teal{background:#fff;color:var(--deep);box-shadow:none;width:100%}
+.price-card .btn--teal:hover{background:var(--mint)}
+.price-card__img{margin-top:26px;border-radius:18px;overflow:hidden;aspect-ratio:16/10}
+.price-card__img img{width:100%;height:100%;object-fit:cover;opacity:.92}
+
+.list{background:#fff;border-radius:var(--r);padding:8px clamp(18px,2.4vw,32px)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:start;padding:24px 0;border-bottom:1px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.row__ic{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;transition:background .9s var(--ease),color .9s var(--ease)}
+.row__ic svg{width:22px;height:22px}
+.row:hover .row__ic{background:var(--deep);color:#fff}
+.row h3{font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;color:var(--ink-2);padding:4px 10px;border-radius:999px;background:var(--mist);border:1px solid var(--hair)}
+.row__p{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.note{font-size:13px;color:var(--mute);margin-top:18px;padding-left:4px}
+@media (max-width:980px){.svc__grid{grid-template-columns:1fr}.price-card{position:relative;top:0}}
+@media (max-width:560px){.row{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:20px 0}.row__ic{width:40px;height:40px;border-radius:12px}.row__p{display:none}.row h3{font-size:18px}}
+
+/* ---------- why ---------- */
+.why__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.score{grid-column:span 5;grid-row:span 2;border-radius:var(--r);background:linear-gradient(160deg,var(--mint) 0%,#f7fbfa 70%);border:1px solid var(--hair);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;min-height:420px;position:relative;overflow:hidden}
+.score__num{font-size:clamp(120px,13vw,190px);font-weight:500;letter-spacing:-.07em;line-height:.8;color:var(--deep);margin-left:-.04em}
+.score .stars svg{width:22px;height:22px}
+.score p{font-size:17px;color:var(--ink-2);max-width:26ch;margin-top:16px}
+.score small{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:18px}
+.score small i{width:18px;height:18px;border-radius:50%;background:#fc3f1d;color:#fff;font:700 11px/18px var(--sans);text-align:center;font-style:normal}
+.score__ring{position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(63,168,155,.25)}
+.score__ring::after{content:"";position:absolute;inset:36px;border-radius:50%;border:1px solid rgba(63,168,155,.18)}
+.card{grid-column:span 7;border-radius:var(--r);border:1px solid var(--hair);padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;align-content:center;background:#fff;transition:border-color .9s var(--ease),transform .9s var(--ease),box-shadow .9s var(--ease)}
+.card:hover{border-color:var(--mint-2);transform:translateY(-2px);box-shadow:0 20px 50px -30px rgba(14,74,69,.3)}
+.card--half{grid-column:span 4}
+.card__ic{width:48px;height:48px;border-radius:16px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center}
+.card__ic svg{width:24px;height:24px}
+.card h3{font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.card p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.photo{grid-column:span 4;border-radius:var(--r);overflow:hidden;min-height:220px;position:relative;background:var(--mint)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why__grid .card--half:nth-of-type(n){grid-column:span 4}
+@media (max-width:1100px){.score{grid-column:span 12;grid-row:auto;min-height:0}.card,.card--half,.why__grid .card--half:nth-of-type(n){grid-column:span 6}.photo{grid-column:span 12;min-height:280px}}
+@media (max-width:680px){.card,.card--half,.why__grid .card--half:nth-of-type(n){grid-column:span 12}.card{padding:22px;gap:16px}.score__num{font-size:120px}.photo{min-height:220px}}
+
+/* ---------- booking ---------- */
+.book{background:linear-gradient(180deg,#fff 0%,var(--mist) 100%)}
+.book__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.steps{list-style:none;margin-top:44px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--hair);counter-increment:s}
+.steps li::before{content:"0" counter(s);font-size:14px;font-weight:600;color:var(--teal-d);padding-top:3px;letter-spacing:.04em}
+.steps h3{font-weight:500;font-size:20px;letter-spacing:-.02em}
+.steps p{font-size:15px;color:var(--ink-2);margin-top:4px}
+.form{background:#fff;border-radius:var(--r);padding:clamp(24px,3vw,40px);box-shadow:0 40px 90px -50px rgba(14,74,69,.45);border:1px solid var(--hair);position:relative}
+.form h3{font-weight:500;font-size:26px;letter-spacing:-.03em}
+.form > p{font-size:14px;color:var(--mute);margin-top:6px;margin-bottom:24px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:7px}
+.fld input,.fld select{width:100%;height:52px;border-radius:14px;border:1px solid rgba(16,41,42,.14);background:var(--mist);padding:0 16px;font-size:16px;outline:none;transition:border-color .8s var(--ease),background .8s var(--ease),box-shadow .8s var(--ease);-webkit-appearance:none;appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231f7a70' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.fld input:focus,.fld select:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(63,168,155,.14)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;text-align:center;padding:11px 6px;border-radius:14px;border:1px solid rgba(16,41,42,.14);font-size:14px;font-weight:500;line-height:1.25;transition:all .8s var(--ease)}
+.chips span small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.chips input:checked + span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips input:checked + span small{color:#9fdcd2}
+.chips input:focus-visible + span{box-shadow:0 0 0 4px rgba(63,168,155,.25)}
+.form .btn{width:100%}
+.form__alt{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.form__alt a{color:var(--teal-d);font-weight:600;border-bottom:1px solid var(--mint-2)}
+.done{position:absolute;inset:0;border-radius:var(--r);background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.done.is-on{opacity:1;visibility:visible}
+.done i{width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;margin-bottom:18px}
+.done i svg{width:28px;height:28px}
+.done b{font-weight:500;font-size:22px;letter-spacing:-.02em;max-width:22ch;line-height:1.3}
+.done button{margin-top:20px;background:none;border:0;color:var(--teal-d);font-weight:600;cursor:pointer;font-size:15px}
+@media (max-width:980px){.book__grid{grid-template-columns:1fr}}
+@media (max-width:560px){.steps{margin-top:32px}.steps li{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:20px 0}.steps h3{font-size:18px}}
+@media (max-width:420px){.chips span{font-size:13px;padding:10px 4px}}
+
+/* ---------- contacts ---------- */
+.ct__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.ct__card{border-radius:var(--r);border:1px solid var(--hair);padding:clamp(26px,3vw,44px);display:flex;flex-direction:column}
+.ct__row{padding:20px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
+.ct__row:first-of-type{padding-top:0}
+.ct__row dt{font-size:13px;color:var(--mute);padding-top:3px}
+.ct__row dd{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.ct__row dd small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px;letter-spacing:0}
+.ct__row a:hover{color:var(--teal-d)}
+.ct__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.map{border-radius:var(--r);overflow:hidden;position:relative;background:var(--mist);min-height:420px;border:1px solid var(--hair)}
+.map svg.map__art{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin__card{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 50px -20px rgba(14,74,69,.45);white-space:nowrap;text-align:center}
+.pin__card b{display:block;font-weight:600;font-size:15px}
+.pin__card span{font-size:12px;color:var(--mute)}
+.pin__dot{width:18px;height:18px;border-radius:50%;background:var(--deep);border:4px solid #fff;box-shadow:0 0 0 8px rgba(31,122,112,.18);margin-top:10px}
+.map__link{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:16px;padding:14px 18px;font-size:14px;font-weight:500;transition:background .8s var(--ease)}
+.map__link:hover{background:#fff;color:var(--teal-d)}
+.map__link svg{width:18px;height:18px;flex:none}
+.map__stop{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.map__stop i{width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font:600 11px/20px var(--sans);text-align:center;font-style:normal}
+@media (max-width:980px){.ct__grid{grid-template-columns:1fr}.map{min-height:360px}}
+@media (max-width:560px){.ct__row{grid-template-columns:1fr;gap:4px}.ct__btns .btn{flex:1 1 100%}.map{min-height:360px}.pin{left:50%;top:60%}.map__link .ml-long{display:none}}
+.map__link .ml-short{display:none}
+.map__note{position:absolute;right:16px;top:20px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:560px){.map__note{top:auto;bottom:84px;right:20px}}
+@media (max-width:560px){.map__link .ml-short{display:inline}}
+.ftr a[href^="tel"]{white-space:nowrap}
+
+/* ---------- footer ---------- */
+.ftr{border-top:1px solid var(--hair);padding:40px 0 48px}
+.ftr__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ftr p{font-size:13px;color:var(--mute)}
+.ftr__tw{margin-top:28px;padding-top:20px;border-top:1px dashed var(--hair);font-size:13px;color:var(--mute)}
+.ftr__tw a{color:var(--teal-d);font-weight:500}
+
+/* ---------- sticky mobile CTA ---------- */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;border-radius:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px -18px rgba(14,74,69,.45);border:1px solid var(--hair);transform:translateY(140%);transition:transform 1s var(--ease)}
+.dock.is-on{transform:none}
+.dock .btn{height:50px;font-size:15px}
+.dock .btn--teal{flex:1}
+.dock .btn--line{width:50px;padding:0}
+@media (max-width:720px){.dock{display:flex}body{padding-bottom:84px}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.is-in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}.rv[data-d="2"]{transition-delay:.16s}.rv[data-d="3"]{transition-delay:.24s}.rv[data-d="4"]{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .frame img{transform:none;transition:none}
+  .status i::after{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.130 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.740 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.240 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.470-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 5.1 5.1l1.4-2.3L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <!-- tooth outline -->
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M7.5 3.2c-2.6 0-4.3 2.1-4.3 4.8 0 2.4 1.1 3.8 1.6 6.1.5 2.3.7 6.7 2.6 6.7 1.6 0 1.7-3.4 2.3-5.2.4-1.2 1.2-1.6 2.3-1.6s1.9.4 2.3 1.6c.6 1.8.7 5.2 2.3 5.2 1.9 0 2.1-4.4 2.6-6.7.5-2.3 1.6-3.7 1.6-6.1 0-2.7-1.7-4.8-4.3-4.8-1.9 0-2.9 1.1-4.5 1.1S9.4 3.2 7.5 3.2z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></g></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9l3.5 2.5L12 5l4.5 6.5L20 9l-1.5 8h-13z"/><path d="M6 20h12"/></g></symbol>
+    <symbol id="i-brace" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="4" height="6" rx="1.2"/><rect x="10" y="9" width="4" height="6" rx="1.2"/><rect x="17" y="9" width="4" height="6" rx="1.2"/><path d="M2 12h20"/></g></symbol>
+    <symbol id="i-surg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-9.5 9.5H5v-6z"/><path d="M11.5 6.5l6 6"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3s6 6.4 6 10.8A6 6 0 0 1 6 13.8C6 9.4 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></g></symbol>
+    <symbol id="i-kid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2a4 4 0 0 0 6.8 0"/><path d="M9 9.8h.01M15 9.8h.01" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-xray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9.5c1.2-1.2 2.3-1.2 4 0s2.8 1.2 4 0M8 14.5c1.2-1.2 2.3-1.2 4 0s2.8 1.2 4 0"/></g></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- TIDEWAY concept ribbon -->
+<div class="rib" role="note">
+  <i class="rib__dot"></i>
+  <span class="rib__txt">Концепт главной страницы для <b>«Берлин (стоматологическая клиника)»</b> от агентства <a href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a>&nbsp;· не официальный сайт</span>
+  <a class="rib__link" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="rib__btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="#top" aria-label="Стоматологическая клиника «Берлин»">
+      <span class="mark__sign"><svg><use href="#i-tooth"/></svg></span>
+      <span><span class="mark__name">Берлин</span><span class="mark__sub">Стоматологическая клиника</span></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#why">О клинике</a>
+      <a href="#book">Запись</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <span class="status js-status"><i></i><span class="js-status-t">Ежедневно 10:00–20:00</span></span>
+    <a class="hdr__tel" href="tel:+79773813303">+7 (977) 381-33-03</a>
+    <a class="btn btn--teal btn--sm" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <span class="eyebrow rv">Медынская ул., 5Б&nbsp;· Бирюлёво Западное</span>
+      <h1 class="h1 rv" data-d="1">Стоматология <em>для&nbsp;всей семьи</em> рядом с&nbsp;домом</h1>
+      <p class="lead rv" data-d="2">Лечение, протезирование, брекеты, гигиена и&nbsp;удаление&nbsp;— в&nbsp;одной клинике. Для детей есть отдельный кабинет и&nbsp;детский стоматолог.</p>
+      <div class="offer rv" data-d="2"><b>Консультация стоматолога</b><span>200 ₽</span></div>
+      <div class="cta rv" data-d="3">
+        <a class="btn btn--teal" href="https://wa.me/79773813303?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Записаться в WhatsApp</a>
+        <a class="btn btn--line" href="tel:+79773813303"><svg><use href="#i-tel"/></svg>+7 (977) 381-33-03</a>
+      </div>
+      <div class="facts rv" data-d="4">
+        <div><b>8</b><span>направлений лечения</span></div>
+        <div><b>10–20</b><span>каждый день, без&nbsp;выходных</span></div>
+        <div><b>60&nbsp;м</b><span>до ближайшей остановки</span></div>
+      </div>
+    </div>
+
+    <div class="hero__media rv" data-d="2">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1600&q=70&auto=format" alt="Светлый стоматологический кабинет" fetchpriority="high">
+      </div>
+      <div class="float kid"><i><svg><use href="#i-kid"/></svg></i>Есть детский кабинет</div>
+      <div class="float rate">
+        <span class="rate__num">5,0</span>
+        <span>
+          <span class="stars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <small>148 оценок и 115 отзывов<br>на Яндекс Картах</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec svc" id="services">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <span class="eyebrow rv">01&nbsp;— Услуги</span>
+        <h2 class="h2 rv" data-d="1">От первого осмотра <em>до&nbsp;новой улыбки</em></h2>
+      </div>
+      <p class="lead rv" data-d="2">Терапия, хирургия, ортопедия и ортодонтия в одной клинике&nbsp;— не нужно искать разных врачей по всему городу.</p>
+    </div>
+
+    <div class="svc__grid">
+      <aside class="price-card rv">
+        <span class="eyebrow">С чего начать</span>
+        <h3>Консультация стоматолога</h3>
+        <p>Врач осмотрит, ответит на вопросы и расскажет, какое лечение понадобится и в каком порядке.</p>
+        <div class="price-card__sum"><b>200</b><span>₽</span></div>
+        <a class="btn btn--teal" href="#book">Выбрать время<svg><use href="#i-arrow"/></svg></a>
+        <div class="price-card__img"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1600&q=70&auto=format" alt="Врач объясняет пациенту план лечения" loading="lazy"></div>
+      </aside>
+
+      <div>
+        <div class="list">
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-tooth"/></svg></span>
+            <div><h3>Лечение зубов</h3><div class="tags"><span>Кариес</span><span>Пломбирование</span><span>Лечение каналов</span><span>Периодонтит</span><span>Реставрация</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-spark"/></svg></span>
+            <div><h3>Эстетика улыбки</h3><div class="tags"><span>Виниры и люминиры</span><span>Отбеливание</span><span>Эстетическая стоматология</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-crown"/></svg></span>
+            <div><h3>Протезирование</h3><div class="tags"><span>Коронки</span><span>Ортопедия</span><span>Работа зубного техника</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-brace"/></svg></span>
+            <div><h3>Исправление прикуса</h3><div class="tags"><span>Брекеты</span><span>Ортодонтия</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-surg"/></svg></span>
+            <div><h3>Хирургия</h3><div class="tags"><span>Удаление зубов</span><span>Хирургическое лечение</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-drop"/></svg></span>
+            <div><h3>Гигиена и дёсны</h3><div class="tags"><span>Профгигиена полости рта</span><span>Лечение дёсен</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-kid"/></svg></span>
+            <div><h3>Детская стоматология</h3><div class="tags"><span>Детский кабинет</span><span>Детский стоматолог</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+          <article class="row rv">
+            <span class="row__ic"><svg><use href="#i-xray"/></svg></span>
+            <div><h3>Диагностика</h3><div class="tags"><span>Рентгенография</span></div></div>
+            <span class="row__p">по записи</span>
+          </article>
+        </div>
+        <p class="note">Стоимость лечения врач рассчитает на консультации&nbsp;— после осмотра.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <span class="eyebrow rv">02&nbsp;— О клинике</span>
+        <h2 class="h2 rv" data-d="1">Почему пациенты <em>выбирают</em> «Берлин»</h2>
+      </div>
+      <p class="lead rv" data-d="2">Без громких обещаний&nbsp;— только то, что о клинике можно проверить самому.</p>
+    </div>
+
+    <div class="why__grid">
+      <div class="score rv">
+        <div>
+          <div class="score__num">5,0</div>
+          <div class="stars" aria-label="5 из 5" style="margin-top:18px"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        </div>
+        <div>
+          <p>Средняя оценка клиники по 148 оценкам и 115 отзывам пациентов.</p>
+          <small><i>Я</i>По данным Яндекс Карт</small>
+        </div>
+        <span class="score__ring" aria-hidden="true"></span>
+      </div>
+
+      <div class="card rv" data-d="1">
+        <span class="card__ic"><svg><use href="#i-team"/></svg></span>
+        <div><h3>Врачи разных профилей в одной клинике</h3><p>Стоматолог, хирург, ортопед, ортодонт и&nbsp;детский стоматолог, а&nbsp;также зубной техник.</p></div>
+      </div>
+      <div class="card rv" data-d="2">
+        <span class="card__ic"><svg><use href="#i-xray"/></svg></span>
+        <div><h3>Снимок&nbsp;— прямо в клинике</h3><p>Рентгенография на месте&nbsp;— снимок делают там же, где лечат.</p></div>
+      </div>
+
+      <div class="card card--half rv">
+        <span class="card__ic"><svg><use href="#i-clock"/></svg></span>
+        <div><h3>Без выходных</h3><p>Каждый день с 10:00 до 20:00&nbsp;— можно прийти до или после работы.</p></div>
+      </div>
+      <div class="card card--half rv" data-d="1">
+        <span class="card__ic"><svg><use href="#i-card"/></svg></span>
+        <div><h3>Оплата как удобно</h3><p>Картой, наличными или по безналичному расчёту.</p></div>
+      </div>
+      <div class="photo rv" data-d="2">
+        <img src="https://images.unsplash.com/photo-1667133295315-820bb6481730?w=1600&q=70&auto=format" alt="Эстетическая стоматология" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="sec book" id="book">
+  <div class="wrap book__grid">
+    <div>
+      <span class="eyebrow rv">03&nbsp;— Запись</span>
+      <h2 class="h2 rv" data-d="1">Записаться&nbsp;— <em>проще простого</em></h2>
+      <ol class="steps">
+        <li class="rv"><div><h3>Оставьте заявку</h3><p>Через форму, в WhatsApp или по телефону&nbsp;— как удобнее.</p></div></li>
+        <li class="rv" data-d="1"><div><h3>Подберём время</h3><p>Предложим удобный день и час: клиника работает ежедневно с 10:00 до 20:00.</p></div></li>
+        <li class="rv" data-d="2"><div><h3>Консультация за 200 ₽</h3><p>Осмотр, ответы на вопросы и понятный план лечения.</p></div></li>
+        <li class="rv" data-d="3"><div><h3>Лечение без спешки</h3><p>Начинаем лечение, когда вам понятны и&nbsp;сроки, и&nbsp;стоимость.</p></div></li>
+      </ol>
+    </div>
+
+    <form class="form rv" data-d="2" id="form" novalidate>
+      <h3>Заявка на приём</h3>
+      <p>Оставьте телефон&nbsp;— клиника перезвонит и&nbsp;подтвердит время.</p>
+      <label class="fld"><span>Ваше имя</span><input type="text" name="name" autocomplete="off" placeholder="Как к вам обращаться"></label>
+      <label class="fld"><span>Телефон</span><input type="tel" name="phone" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+      <label class="fld"><span>Что беспокоит</span>
+        <select name="svc">
+          <option>Консультация&nbsp;— 200 ₽</option>
+          <option>Лечение зубов</option>
+          <option>Эстетика: виниры, отбеливание</option>
+          <option>Коронки и протезирование</option>
+          <option>Брекеты и прикус</option>
+          <option>Удаление зуба</option>
+          <option>Гигиена и дёсны</option>
+          <option>Приём для ребёнка</option>
+        </select>
+      </label>
+      <span class="fld"><span>Удобное время</span></span>
+      <div class="chips" role="radiogroup" aria-label="Удобное время">
+        <label><input type="radio" name="t" checked><span>Утро<small>10–13</small></span></label>
+        <label><input type="radio" name="t"><span>День<small>13–17</small></span></label>
+        <label><input type="radio" name="t"><span>Вечер<small>17–20</small></span></label>
+      </div>
+      <button class="btn btn--teal" type="submit">Отправить заявку<svg><use href="#i-arrow"/></svg></button>
+      <div class="form__alt">или напишите <a href="https://wa.me/79773813303?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener">в WhatsApp</a></div>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <i><svg><use href="#i-check"/></svg></i>
+        <b>Это концепт&nbsp;— в рабочей версии заявка придёт вам в WhatsApp</b>
+        <button type="button" id="again">Понятно</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section class="sec ct" id="contacts">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <span class="eyebrow rv">04&nbsp;— Контакты</span>
+        <h2 class="h2 rv" data-d="1">Ждём вас <em>на Медынской</em></h2>
+      </div>
+      <p class="lead rv" data-d="2">В&nbsp;60&nbsp;метрах от&nbsp;остановки «Медынская улица,&nbsp;8». Принимаем ежедневно с&nbsp;10:00 до&nbsp;20:00.</p>
+    </div>
+
+    <div class="ct__grid">
+      <div class="ct__card rv">
+        <dl>
+          <div class="ct__row"><dt>Адрес</dt><dd>Москва, Медынская улица, 5Б<small>Бирюлёво Западное, ЮАО</small></dd></div>
+          <div class="ct__row"><dt>Часы работы</dt><dd>Ежедневно, 10:00–20:00<small class="js-status-t2">Без выходных</small></dd></div>
+          <div class="ct__row"><dt>Телефон</dt><dd><a href="tel:+79773813303">+7 (977) 381-33-03</a><small>Звонок или WhatsApp</small></dd></div>
+          <div class="ct__row"><dt>Оплата</dt><dd>Карта, наличные, безнал</dd></div>
+        </dl>
+        <div class="ct__btns">
+          <a class="btn btn--teal" href="https://wa.me/79773813303?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+          <a class="btn btn--line" href="tel:+79773813303"><svg><use href="#i-tel"/></svg>Позвонить</a>
+        </div>
+      </div>
+
+      <div class="map rv" data-d="1">
+        <svg class="map__art" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="440" fill="#f4f9f8"/>
+          <g fill="#e6f1ef">
+            <rect x="30" y="30" width="150" height="110" rx="14"/><rect x="210" y="30" width="120" height="70" rx="14"/><rect x="360" y="20" width="210" height="100" rx="14"/>
+            <rect x="30" y="180" width="110" height="130" rx="14"/><rect x="380" y="160" width="190" height="90" rx="14"/>
+            <rect x="30" y="350" width="200" height="80" rx="14"/><rect x="420" y="290" width="150" height="130" rx="14"/>
+          </g>
+          <rect x="180" y="150" width="170" height="120" rx="18" fill="#d7ece8"/>
+          <g fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M-20 160 C 150 150, 260 170, 360 150 S 560 130, 640 140" stroke-width="22"/>
+            <path d="M350 -20 C 360 120, 340 260, 380 460" stroke-width="18"/>
+            <path d="M-20 330 C 140 320, 260 300, 400 280 S 560 270, 640 262" stroke-width="14"/>
+            <path d="M170 -20 L 190 460" stroke-width="10"/>
+          </g>
+          <g fill="none" stroke="#cfe9e4" stroke-linecap="round" stroke-dasharray="2 10" stroke-width="3">
+            <path d="M-20 160 C 150 150, 260 170, 360 150 S 560 130, 640 140"/>
+          </g>
+          <circle cx="300" cy="198" r="70" fill="none" stroke="rgba(63,168,155,.22)"/>
+          <circle cx="300" cy="198" r="120" fill="none" stroke="rgba(63,168,155,.12)"/>
+          <circle cx="96" cy="157" r="7" fill="#3fa89b"/>
+        </svg>
+        <div class="map__stop"><i>A</i>Остановка «Медынская ул., 8»&nbsp;— 60 м</div>
+        <span class="map__note">Схема условная</span>
+        <div class="pin"><div class="pin__card"><b>«Берлин»</b><span>Медынская ул., 5Б</span></div><span class="pin__dot"></span></div>
+        <a class="map__link" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D0%B5%D0%B4%D1%8B%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%205%D0%91%2C%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD" target="_blank" rel="noopener"><span><svg style="display:inline;vertical-align:-4px;margin-right:8px"><use href="#i-pin"/></svg><span class="ml-long">Построить маршрут в Яндекс Картах</span><span class="ml-short">Маршрут в Яндекс Картах</span></span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__in">
+      <a class="mark" href="#top" aria-label="Наверх">
+        <span class="mark__sign"><svg><use href="#i-tooth"/></svg></span>
+        <span><span class="mark__name">Берлин</span><span class="mark__sub">Стоматологическая клиника</span></span>
+      </a>
+      <p>Москва, Медынская ул., 5Б&nbsp;· ежедневно 10:00–20:00&nbsp;· <a href="tel:+79773813303">+7 (977) 381-33-03</a></p>
+    </div>
+    <p class="ftr__tw">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств&nbsp;· <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn--teal" href="https://wa.me/79773813303?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Записаться в WhatsApp</a>
+  <a class="btn btn--line" href="tel:+79773813303" aria-label="Позвонить"><svg><use href="#i-tel"/></svg></a>
+</div>
+
+<script>
+(function(){
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')})}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // header border + mobile dock
+  var hdr=document.getElementById('hdr'),dock=document.getElementById('dock');
+  function onScroll(){var y=window.scrollY||0;hdr.classList.toggle('is-scrolled',y>8);dock.classList.toggle('is-on',y>360)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // open now (Moscow, UTC+3), daily 10–20
+  var now=new Date(),msk=new Date(now.getTime()+now.getTimezoneOffset()*60000+3*3600000);
+  var m=msk.getHours()*60+msk.getMinutes(),open=m>=600&&m<1200;
+  var st=document.querySelector('.js-status'),t=document.querySelector('.js-status-t'),t2=document.querySelector('.js-status-t2');
+  if(open){t.textContent='Открыто до 20:00';t2.textContent='Сейчас открыто · без выходных'}
+  else{st.classList.add('is-closed');t.textContent=(m<600?'Откроемся в 10:00':'Откроемся завтра в 10:00');t2.textContent='Сейчас закрыто · откроемся в 10:00'}
+
+  // concept form: never sends data
+  var f=document.getElementById('form'),done=document.getElementById('done');
+  f.addEventListener('submit',function(e){e.preventDefault();done.classList.add('is-on')});
+  document.getElementById('again').addEventListener('click',function(){done.classList.remove('is-on');f.reset()});
+})();
+</script>
+</body>
+</html>

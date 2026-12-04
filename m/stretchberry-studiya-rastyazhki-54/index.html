@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>StretchBerry (студия растяжки и шпагата) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для студии растяжки и шпагата StretchBerry на Ореховом бульваре. Подготовлен агентством TIDEWAY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f5f0e6;
+  --ivory-2:#ece4d4;
+  --paper:#fbf8f2;
+  --green:#1d3a2c;
+  --green-2:#2b4f3d;
+  --green-ink:#14271e;
+  --sage:#8fa695;
+  --berry:#8e2f4b;
+  --berry-soft:#c98aa0;
+  --ink:#1c211d;
+  --muted:#5d665f;
+  --line:rgba(29,58,44,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:36px;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+/* TIDEWAY ribbon */
+.tw{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--rib);background:#06101c;color:#cfe9e5;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;font:500 12px/1.2 var(--sans);letter-spacing:.01em}
+.tw .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tw a.l{color:#22e0c8;white-space:nowrap}
+.tw a.b{background:#22e0c8;color:#06101c;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.tw .short{display:none}
+@media(max-width:720px){.tw .full{display:none}.tw .short{display:inline}.tw a.l{display:none}.tw{justify-content:space-between}}
+
+/* header */
+header.top{position:sticky;top:var(--rib);z-index:50;background:rgba(245,240,230,.86);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+header.top.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mark{font-family:var(--serif);font-size:30px;line-height:1;color:var(--green);letter-spacing:-.01em;display:flex;align-items:baseline;gap:1px}
+.mark i{font-style:italic;color:var(--berry)}
+.mark .dot{width:6px;height:6px;border-radius:50%;background:var(--berry);display:inline-block;margin:0 2px 4px}
+.nav ul{display:none;list-style:none;gap:34px;font-size:14px;color:var(--muted)}
+.nav ul a{position:relative;transition:color .5s var(--ease)}
+.nav ul a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font:600 15px/1 var(--sans);padding:17px 26px;transition:transform .8s var(--ease),background .6s var(--ease),color .6s var(--ease),box-shadow .8s var(--ease);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-g{background:var(--green);color:var(--ivory);box-shadow:0 10px 30px -14px rgba(29,58,44,.7)}
+.btn-g:hover{background:var(--green-ink);transform:translateY(-2px)}
+.btn-o{border:1px solid var(--green);color:var(--green)}
+.btn-o:hover{background:var(--green);color:var(--ivory)}
+.nav .btn{padding:12px 20px;font-size:14px}
+.nav .btn .lg{display:none}
+@media(min-width:960px){.nav ul{display:flex}.nav .btn .lg{display:inline}.nav{height:78px}}
+
+/* hero */
+.hero{position:relative;padding:34px 0 64px;overflow:hidden}
+.hero-grid{display:grid;gap:36px}
+.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--green-2);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,11.5vw,96px);line-height:.98;letter-spacing:-.02em;color:var(--green);margin:20px 0 22px}
+h1 em{font-style:italic;color:var(--berry);font-weight:400}
+.lead{font-size:17px;color:var(--muted);max-width:520px}
+.lead b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta-row .btn{flex:1 1 auto}
+@media(min-width:560px){.cta-row .btn{flex:0 0 auto}}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:16px;height:16px;color:var(--green-2);flex:none}
+
+.hero-art{position:relative;max-width:520px;width:100%;justify-self:center}
+.arch{position:relative;border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--ivory-2);box-shadow:0 40px 80px -40px rgba(20,39,30,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.arch.in img{transform:scale(1)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,58,44,0) 55%,rgba(20,39,30,.35))}
+.ring{position:absolute;inset:-14px;border:1px solid var(--line);border-radius:999px 999px 26px 26px;pointer-events:none}
+.badge{position:absolute;left:-10px;bottom:34px;background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -24px rgba(20,39,30,.45);display:flex;gap:14px;align-items:center;max-width:260px}
+.badge .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--green);font-weight:500}
+.badge .stars{color:var(--berry);letter-spacing:2px;font-size:13px}
+.badge small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.tag{position:absolute;right:-6px;top:22%;background:var(--green);color:var(--ivory);border-radius:999px;padding:10px 16px;font:600 12.5px/1.2 var(--sans);letter-spacing:.02em;box-shadow:0 16px 36px -18px rgba(20,39,30,.6)}
+.swash{position:absolute;right:-120px;top:40px;width:520px;opacity:.5;pointer-events:none;color:var(--sage)}
+@media(max-width:959px){
+  .hero{padding:16px 0 56px}
+  .hero-grid{gap:22px}
+  .hero-art{order:-1}
+  .hero-art{max-width:440px}
+  .arch{aspect-ratio:auto;height:clamp(250px,72vw,420px);border-radius:999px 999px 18px 18px}
+  .arch img{object-position:42% 40%}
+  .ring,.tag,.swash{display:none}
+  .badge{left:12px;bottom:12px;padding:10px 14px;gap:10px;border-radius:14px}
+  .badge .n{font-size:28px}
+  .eyebrow .opt{display:none}
+  h1{margin:14px 0 16px}
+  .lead{font-size:16px}
+  .cta-row{margin-top:24px}
+  .badge small{font-size:11.5px}
+  .badge .stars{font-size:11px}
+}
+@media(max-width:559px){.cta-row .btn-o{display:none}}
+@media(min-width:960px){
+  .hero{padding:56px 0 96px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
+  .badge{left:-48px}
+  .tag{right:-30px}
+}
+
+/* band */
+.band{background:var(--green);color:var(--ivory);padding:30px 0}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.band .k{font-family:var(--serif);font-size:clamp(34px,8vw,52px);line-height:1;font-weight:500}
+.band .k em{font-style:italic;color:var(--berry-soft)}
+.band .v{font-size:13px;opacity:.78;margin-top:8px;line-height:1.4}
+@media(min-width:900px){.band{padding:40px 0}.band-grid{grid-template-columns:repeat(4,1fr)}.band-grid>div{border-left:1px solid rgba(245,240,230,.18);padding-left:26px}.band-grid>div:first-child{border:0;padding-left:0}}
+
+/* sections */
+section{position:relative}
+.sec{padding:84px 0}
+@media(min-width:900px){.sec{padding:120px 0}}
+.sec-head{display:grid;gap:18px;margin-bottom:44px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,8.4vw,64px);line-height:1.02;letter-spacing:-.015em;color:var(--green)}
+h2 em{font-style:italic;color:var(--berry);font-weight:400}
+.sec-head p{color:var(--muted);max-width:480px}
+@media(min-width:900px){.sec-head{grid-template-columns:1.2fr .8fr;align-items:end;margin-bottom:64px}}
+
+/* services */
+.svc{border-top:1px solid var(--line)}
+.svc-item{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:26px 0;border-bottom:1px solid var(--line);transition:background .8s var(--ease)}
+.svc-item .no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--berry);padding-top:6px}
+.svc-item h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,6.4vw,40px);line-height:1.08;color:var(--green)}
+.svc-item p{grid-column:2;color:var(--muted);font-size:15.5px;max-width:540px}
+.svc-item .price{grid-column:2;font-size:13px;font-weight:600;color:var(--green-2);letter-spacing:.02em;margin-top:6px;display:flex;align-items:center;gap:8px}
+.svc-item .price::before{content:"";width:18px;height:1px;background:currentColor}
+@media(min-width:900px){
+  .svc-item{grid-template-columns:90px 1.1fr 1.3fr 220px;align-items:baseline;padding:34px 0;gap:30px}
+  .svc-item p,.svc-item .price{grid-column:auto}
+  .svc-item .price{justify-content:flex-end;margin:0}
+  .svc-item:hover{background:linear-gradient(90deg,rgba(29,58,44,.04),transparent)}
+}
+.note{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-size:15px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note svg{width:22px;height:22px;color:var(--berry);flex:none;margin-top:2px}
+
+/* editorial split */
+.split{background:var(--paper)}
+.split-grid{display:grid;gap:40px}
+.pics{position:relative;display:grid;grid-template-columns:1fr .66fr;gap:14px;align-items:end}
+.pics .p{border-radius:14px;overflow:hidden;background:var(--ivory-2)}
+.pics .p img{width:100%;height:100%;object-fit:cover}
+.pics .p1{aspect-ratio:3/4;border-radius:999px 999px 14px 14px}
+.pics .p2{aspect-ratio:3/4;margin-bottom:56px}
+.why{display:grid;gap:0}
+.why-item{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.why-item:first-child{border-top:1px solid var(--line)}
+.why-item .ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green)}
+.why-item .ic svg{width:20px;height:20px}
+.why-item h3{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--green);line-height:1.15;margin-bottom:4px}
+.why-item p{color:var(--muted);font-size:15px}
+@media(min-width:960px){.split-grid{grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}.pics{grid-template-columns:1fr .62fr;gap:18px}.pics .p1{aspect-ratio:3/4.6}.pics .p2{aspect-ratio:3/4.2;margin-bottom:72px}}
+
+/* quote-like statement */
+.statement{padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.statement p{font-family:var(--serif);font-size:clamp(30px,6.6vw,58px);line-height:1.12;color:var(--green);max-width:980px;margin:0 auto;letter-spacing:-.01em}
+.statement p em{font-style:italic;color:var(--berry)}
+.statement .sig{margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.statement svg.line{position:absolute;left:50%;top:50%;width:1400px;transform:translate(-50%,-50%);color:var(--sage);opacity:.35;pointer-events:none}
+
+/* steps + form */
+.book{background:var(--green);color:var(--ivory);overflow:hidden}
+.book h2{color:var(--ivory)}
+.book h2 em{color:var(--berry-soft)}
+.book .sec-head p{color:rgba(245,240,230,.72)}
+.book-grid{display:grid;gap:44px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid rgba(245,240,230,.16)}
+.steps li:last-child{border-bottom:1px solid rgba(245,240,230,.16)}
+.steps li::before{content:"0" counter(s);font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:var(--berry-soft)}
+.steps h3{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.15;margin-bottom:4px}
+.steps p{font-size:15px;color:rgba(245,240,230,.72)}
+.form{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px 22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.form h3{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--green);line-height:1.1}
+.form .sub{font-size:14px;color:var(--muted);margin:6px 0 20px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;font:500 16px/1.2 var(--sans);color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:15px 14px;outline:none;transition:border-color .5s var(--ease),box-shadow .5s var(--ease);-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d3a2c' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--green-2);box-shadow:0 0 0 4px rgba(43,79,61,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;transition:all .5s var(--ease)}
+.chips input:checked+span{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.chips input:focus-visible+span{outline:2px solid var(--berry);outline-offset:2px}
+.form .btn{width:100%;margin-top:4px}
+.form .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.done{display:none;margin-top:14px;background:rgba(142,47,75,.08);border:1px solid rgba(142,47,75,.25);color:var(--berry);border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:600;text-align:center}
+.done.show{display:block;animation:fade .9s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:960px){.book-grid{grid-template-columns:1fr 440px;gap:80px;align-items:start}.form{padding:38px 34px}}
+
+/* contacts */
+.contact-grid{display:grid;gap:36px}
+.c-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px 22px}
+.c-row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.c-row:first-child{padding-top:0}
+.c-row:last-of-type{border-bottom:0}
+.c-row dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.c-row dd a{border-bottom:1px solid var(--line);transition:border-color .5s var(--ease)}
+.c-row dd a:hover{border-color:var(--green)}
+.c-row dd .big{font-family:var(--serif);font-size:28px;line-height:1.1;color:var(--green);border:0}
+.c-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.c-btns .btn{padding:15px 8px;font-size:14px}
+.c-row dd .sm{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.c-btns .wide{grid-column:1/-1}
+.mapcard{position:relative;border-radius:26px;overflow:hidden;min-height:340px;background:var(--green);color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.mapcard svg.map{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .pin{position:absolute;left:58%;top:32%;transform:translate(-50%,-100%)}
+.mapcard .pin i{display:block;width:18px;height:18px;border-radius:50%;background:var(--berry);box-shadow:0 0 0 8px rgba(201,138,160,.25),0 0 0 18px rgba(201,138,160,.1)}
+.mapcard .inner{position:relative}
+.mapcard h3{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.05}
+.mapcard p{font-size:14.5px;opacity:.8;margin:6px 0 16px}
+.mapcard .links{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard .links a{background:rgba(245,240,230,.12);border:1px solid rgba(245,240,230,.25);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:600;transition:background .6s var(--ease)}
+.mapcard .links a:hover{background:rgba(245,240,230,.22)}
+@media(min-width:960px){.contact-grid{grid-template-columns:1fr 1fr;gap:28px}.c-card{padding:40px}.mapcard{padding:40px}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 120px;font-size:13.5px;color:var(--muted)}
+.f-grid{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
+footer .mark{font-size:26px}
+.tw-line{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-size:12.5px}
+.tw-line a{color:var(--green);border-bottom:1px solid var(--line)}
+@media(min-width:900px){footer{padding-bottom:48px}}
+
+/* sticky mobile CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr 56px;gap:8px;transform:translateY(150%);opacity:0;transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.mcta.show{transform:none;opacity:1}
+.mcta a{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--sans);box-shadow:0 14px 34px -14px rgba(20,39,30,.7)}
+.mcta .wa{background:var(--green);color:var(--ivory)}
+.mcta .ph{background:var(--paper);color:var(--green);border:1px solid var(--line)}
+.mcta svg{width:20px;height:20px}
+@media(min-width:900px){.mcta{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .arch img{transform:none;transition:none}
+  .mcta{transition:none}
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="tw" role="note">
+  <span class="t"><span class="full">Концепт главной страницы для «StretchBerry (студия растяжки и шпагата)» от агентства TIDEWAY · не официальный сайт</span><span class="short">Концепт от TIDEWAY · не официальный сайт</span></span>
+  <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a href="#" class="mark" aria-label="StretchBerry">Stretch<span class="dot"></span><i>berry</i></a>
+    <ul>
+      <li><a href="#napravleniya">Направления</a></li>
+      <li><a href="#studiya">О студии</a></li>
+      <li><a href="#zapis">Запись</a></li>
+      <li><a href="#kontakty">Контакты</a></li>
+    </ul>
+    <a class="btn btn-g" href="https://wa.me/79998349552" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Записаться<span class="lg"> на пробное</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="swash" viewBox="0 0 520 600" fill="none" aria-hidden="true"><path d="M40 560C120 420 60 300 180 230S420 200 430 90 360-10 300 30" stroke="currentColor" stroke-width="1.2"/><path d="M10 520C110 390 40 280 170 200S440 170 470 60" stroke="currentColor" stroke-width=".7"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rv"><span>Студия растяжки и шпагата<span class="opt"> · Ореховый бульвар</span></span></div>
+      <h1 class="rv d1">Гибкость,<br>в которой тренер <em>видит каждого</em></h1>
+      <p class="lead rv d2">StretchBerry — оздоровительная студия растяжки и шпагата. Занимаемся в <b>мини-группах по 4–6 человек</b>: тренер успевает поправить каждого, а вы — спокойно почувствовать своё тело.</p>
+      <div class="cta-row rv d3">
+        <a class="btn btn-g" href="https://wa.me/79998349552" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Записаться на пробное
+        </a>
+        <a class="btn btn-o" href="tel:+79998349552">+7 999 834-95-52</a>
+      </div>
+      <div class="facts rv d4">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ореховый бульвар, 15</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ежедневно 10:00–22:00</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 18 9 6l3 7 3-7 5 12"/></svg>м. Домодедовская</span>
+      </div>
+    </div>
+    <div class="hero-art rv d2">
+      <div class="ring"></div>
+      <div class="arch" id="arch">
+        <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=1600&q=70&auto=format" alt="Девушка выполняет растяжку на коврике в светлой студии" fetchpriority="high">
+      </div>
+      <div class="badge">
+        <div class="n">5,0</div>
+        <div><div class="stars" aria-label="5 звёзд">★★★★★</div><small>Яндекс Карты<br>198 отзывов</small></div>
+      </div>
+      <div class="tag">4–6 человек в группе</div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap band-grid">
+    <div class="rv"><div class="k">5,0</div><div class="v">на Яндекс Картах,<br>198 отзывов</div></div>
+    <div class="rv d1"><div class="k">4–6</div><div class="v">человек<br>в мини-группе</div></div>
+    <div class="rv d2"><div class="k"><em>7</em> дней</div><div class="v">в неделю,<br>с 10:00 до 22:00</div></div>
+    <div class="rv d3"><div class="k">2 <em>мин</em></div><div class="v">пешком<br>от м. Домодедовская</div></div>
+  </div>
+</div>
+
+<section class="sec" id="napravleniya">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Направления <em>студии</em></h2>
+      <p class="rv d1">Всё, ради чего приходят в StretchBerry: от мягкой растяжки после рабочего дня до упорной работы над шпагатом.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-item rv"><div class="no">01</div><h3>Растяжка и гибкость</h3><p>Основа студии. Мини-группа и тренер, который работает персонально с каждым участником.</p><div class="price">Стоимость — по запросу</div></div>
+      <div class="svc-item rv"><div class="no">02</div><h3>Шпагат</h3><p>Постепенная работа над продольным и поперечным шпагатом — без рывков и в своём темпе.</p><div class="price">Стоимость — по запросу</div></div>
+      <div class="svc-item rv"><div class="no">03</div><h3>Личный тренер</h3><p>Индивидуальные тренировки, когда хочется полного внимания тренера и своей программы.</p><div class="price">Стоимость — по запросу</div></div>
+      <div class="svc-item rv"><div class="no">04</div><h3>Женский зал</h3><p>Отдельный зал для женщин — камерное пространство, где можно заниматься спокойно и без лишних глаз.</p><div class="price">Стоимость — по запросу</div></div>
+    </div>
+    <div class="note rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <div><b>Абонементы и разовые занятия.</b> Напишите в WhatsApp — пришлём актуальные цены и подберём группу под ваше расписание. В рабочей версии сайта здесь будет таблица цен.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec split" id="studiya">
+  <div class="wrap split-grid">
+    <div class="pics">
+      <div class="p p1 rv"><img loading="lazy" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=1400&q=70&auto=format" alt="Девушка на коврике в светлом зале со скручиванием сидя" style="object-position:50% 62%"></div>
+      <div class="p p2 rv d2"><img loading="lazy" src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=1600&q=70&auto=format" alt="Коврики для занятий на полках студии"></div>
+    </div>
+    <div>
+      <div class="eyebrow rv">Почему StretchBerry</div>
+      <h2 class="rv d1" style="margin:16px 0 30px">В группе.<br><em>С вниманием</em><br>к каждому.</h2>
+      <div class="why">
+        <div class="why-item rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h3>Рядом с метро</h3><p>Две минуты пешком от «Домодедовской»: ТЦ «Галерея Водолей», 2&nbsp;этаж.</p></div></div>
+        <div class="why-item rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3 3-5 5.5-5s4.9 2 5.5 5M14 14.5c2.6-.6 5.6.8 6.5 4.5"/></svg></div><div><h3>Мини-группы по 4–6 человек</h3><p>Не поток, а небольшая группа: тренер видит технику каждого и подстраивает нагрузку.</p></div></div>
+        <div class="why-item rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20c4-1 6-4 8-8s4-7 8-8"/><circle cx="12" cy="12" r="1.6"/></svg></div><div><h3>Студия про гибкость</h3><p>Растяжка и шпагат — не «ещё одно направление», а то, чему посвящена студия.</p></div></div>
+        <div class="why-item rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Каждый день с 10 до 22</h3><p>Утром, в обед или после работы — время найдётся в любой день недели.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <svg class="line" viewBox="0 0 1400 300" fill="none" aria-hidden="true"><path d="M0 220C200 220 260 80 460 90s240 160 440 150 260-170 500-150" stroke="currentColor" stroke-width="1.2"/></svg>
+  <div class="wrap">
+    <p class="rv">Сильное и подвижное тело, <em>хорошее самочувствие</em> и энергия на каждый день.</p>
+    <div class="sig rv d1">Вот о чём тренировки в StretchBerry</div>
+  </div>
+</section>
+
+<section class="sec book" id="zapis">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Как попасть <em>на первое занятие</em></h2>
+      <p class="rv d1">Знакомство со студией начинается с пробного занятия. Записаться можно за минуту.</p>
+    </div>
+    <div class="book-grid">
+      <ol class="steps">
+        <li class="rv"><div><h3>Напишите или позвоните</h3><p>В WhatsApp, Telegram или по телефону +7 999 834-95-52 — как вам удобнее.</p></div></li>
+        <li class="rv d1"><div><h3>Подберём группу и время</h3><p>Расскажите о своей подготовке и цели — предложим подходящее направление и ближайшее окно.</p></div></li>
+        <li class="rv d2"><div><h3>Приходите на пробное</h3><p>Ореховый бульвар, 15, ТЦ «Галерея Водолей», 2 этаж. Возьмите удобную одежду — остальное на месте.</p></div></li>
+        <li class="rv d3"><div><h3>Выберите формат</h3><p>Понравилось — подберём абонемент или персональные тренировки.</p></div></li>
+      </ol>
+      <form class="form rv d2" id="form" novalidate>
+        <h3>Запись на пробное</h3>
+        <p class="sub">Оставьте контакты — мы напишем и подберём время.</p>
+        <div class="chips" role="radiogroup" aria-label="Направление">
+          <label><input type="radio" name="dir" value="Растяжка" checked><span>Растяжка</span></label>
+          <label><input type="radio" name="dir" value="Шпагат"><span>Шпагат</span></label>
+          <label><input type="radio" name="dir" value="Личный тренер"><span>Личный тренер</span></label>
+        </div>
+        <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 ___ ___-__-__"></label>
+        <label class="field"><span>Когда удобно</span>
+          <select name="time"><option>Утром, до 13:00</option><option>Днём, 13:00–18:00</option><option selected>Вечером, после 18:00</option><option>В выходные</option></select>
+        </label>
+        <button class="btn btn-g" type="submit">Отправить заявку</button>
+        <div class="done" id="done" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp</div>
+        <p class="fine">Ответим в WhatsApp в рабочее время студии</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakty">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Ждём вас <em>на Ореховом</em></h2>
+      <p class="rv d1">Орехово-Борисово Северное, ТЦ «Галерея Водолей», 2&nbsp;этаж — в двух минутах от метро Домодедовская.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card rv">
+        <dl>
+          <div class="c-row"><dt>Адрес</dt><dd>Москва, Ореховый бульвар, 15<br><span class="sm">ТЦ «Галерея Водолей», 2 этаж, справа от лестницы</span></dd></div>
+          <div class="c-row"><dt>Метро</dt><dd>Домодедовская</dd></div>
+          <div class="c-row"><dt>Часы</dt><dd>Ежедневно, 10:00–22:00</dd></div>
+          <div class="c-row"><dt>Телефон</dt><dd><a class="big" href="tel:+79998349552">+7 999 834-95-52</a></dd></div>
+        </dl>
+        <div class="c-btns">
+          <a class="btn btn-g wide" href="https://wa.me/79998349552" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Написать в WhatsApp</a>
+          <a class="btn btn-o" href="https://t.me/stretchberry" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-o" href="https://vk.com/stretchberry_msk" target="_blank" rel="noopener">ВКонтакте</a>
+          <a class="btn btn-o" href="tel:+79998349552">Позвонить</a>
+        </div>
+      </div>
+      <div class="mapcard rv d2">
+        <svg class="map" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <rect width="600" height="400" fill="#1d3a2c"/>
+          <g stroke="#f5f0e6" stroke-opacity=".09" stroke-width="1">
+            <path d="M0 60h600M0 130h600M0 210h600M0 300h600M0 360h600M70 0v400M170 0v400M260 0v400M380 0v400M470 0v400M550 0v400"/>
+          </g>
+          <path d="M-20 250C120 230 200 180 330 160S520 120 640 70" stroke="#f5f0e6" stroke-opacity=".28" stroke-width="10"/>
+          <path d="M-20 250C120 230 200 180 330 160S520 120 640 70" stroke="#c98aa0" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 8"/>
+          <path d="M300 -10C310 90 330 190 320 410" stroke="#f5f0e6" stroke-opacity=".16" stroke-width="5"/>
+          <ellipse cx="120" cy="110" rx="70" ry="38" fill="#8fa695" fill-opacity=".14"/>
+          <ellipse cx="480" cy="300" rx="90" ry="44" fill="#8fa695" fill-opacity=".12"/>
+        </svg>
+        <div class="pin"><i></i></div>
+        <div class="inner">
+          <h3>Ореховый бульвар, 15</h3>
+          <p>ТЦ «Галерея Водолей», 2 этаж · м. Домодедовская</p>
+          <div class="links">
+            <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9E%D1%80%D0%B5%D1%85%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2015%20StretchBerry" target="_blank" rel="noopener">Яндекс Карты</a>
+            <a href="https://2gis.ru/firm/70000001037255902" target="_blank" rel="noopener">2ГИС</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a href="#" class="mark" aria-label="StretchBerry">Stretch<span class="dot"></span><i>berry</i></a>
+      <span>Оздоровительная студия растяжки и шпагата · Москва, Ореховый бульвар, 15</span>
+      <a href="tel:+79998349552">+7 999 834-95-52</a>
+    </div>
+    <div class="tw-line">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta" aria-label="Быстрая запись">
+  <a class="wa" href="https://wa.me/79998349552" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    Записаться на пробное</a>
+  <a class="ph" href="tel:+79998349552" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  var arch = document.getElementById('arch');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){e.classList.add('in')}); if(arch) arch.classList.add('in');
+  } else {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+    requestAnimationFrame(function(){ setTimeout(function(){ if(arch) arch.classList.add('in'); }, 120); });
+  }
+  var hdr = document.getElementById('top'), m = document.getElementById('mcta');
+  var heroCta = document.querySelector('.hero .cta-row');
+  function onS(){
+    var y = window.scrollY; hdr.classList.toggle('scrolled', y > 8);
+    var past = heroCta ? heroCta.getBoundingClientRect().bottom < 60 : y > 400;
+    var nearForm = false, fz = document.getElementById('form');
+    if (fz) { var r = fz.getBoundingClientRect(); nearForm = r.top < window.innerHeight && r.bottom > 0; }
+    m.classList.toggle('show', past && !nearForm);
+  }
+  window.addEventListener('scroll', onS, {passive:true}); onS();
+  var f = document.getElementById('form'), d = document.getElementById('done');
+  f.addEventListener('submit', function(e){ e.preventDefault(); d.classList.add('show'); });
+})();
+</script>
+</body>
+</html>

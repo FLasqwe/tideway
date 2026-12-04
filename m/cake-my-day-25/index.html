@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cake My Day — торты на заказ в Москве · концепт TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для кондитерской «Cake My Day» у м. Менделеевская. Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6ee; --paper:#ffffff; --ink:#1e1430; --ink2:#4a3f5c; --mute:#7a6f88;
+  --pink:#ff5c8a; --pink-d:#e0336a; --pink-l:#ffd3df;
+  --butter:#ffd84d; --butter-l:#fff0b8;
+  --blue:#2d55ff; --blue-l:#dce4ff;
+  --mint:#8fe3c3; --mint-l:#d9f6ea;
+  --line:#1e1430;
+  --r:26px; --rib:38px; --hdr:72px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Unbounded",system-ui,sans-serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sh:5px 5px 0 var(--line);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--rib) + var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip;padding-top:var(--rib);font-feature-settings:"lnum" 1}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.nb{white-space:nowrap}
+
+/* ribbon */
+.rib{position:fixed;top:0;left:0;right:0;z-index:100;background:#06101c;color:#c9d6e2;font-size:12.5px;line-height:1.35;display:flex;align-items:center;justify-content:center;gap:14px;padding:7px 16px;min-height:38px}
+.rib b{color:#fff;font-weight:600}
+.rib a.l{color:#22e0c8;border-bottom:1px solid rgba(34,224,200,.35)}
+.rib a.btn{background:#22e0c8;color:#06101c;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.rib .t{text-align:center}
+
+/* header */
+.hdr{position:sticky;top:var(--rib);z-index:50;background:rgba(255,246,238,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1.5px solid transparent;transition:border-color .4s var(--ease)}
+.hdr.sc{border-bottom-color:rgba(30,20,48,.12)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:var(--hdr)}
+.logo{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.03em;display:flex;align-items:center;gap:6px;line-height:1}
+.logo .d{display:inline-block;background:var(--pink);color:#fff;padding:5px 9px 6px;border-radius:12px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--line)}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:16px;border-radius:16px;padding:15px 22px;border:2px solid var(--line);box-shadow:var(--sh);transition:transform .5s var(--ease),box-shadow .5s var(--ease);white-space:nowrap;cursor:pointer;line-height:1.2}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-pink{background:var(--pink);color:var(--ink)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--pink)}
+.b-ink:hover{box-shadow:7px 7px 0 var(--pink)}
+.b-white{background:#fff;color:var(--ink)}
+.b-sm{padding:11px 16px;font-size:15px;border-radius:14px;box-shadow:3px 3px 0 var(--line)}
+.hdr .b-sm{box-shadow:3px 3px 0 var(--pink)}
+
+/* hero */
+.hero{padding:56px 0 72px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px}
+.eyebrow i{width:22px;height:22px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-style:normal;font-size:12px;border:1.5px solid var(--line)}
+.hero h1{font-size:clamp(36px,4.3vw,62px);margin:22px 0 22px;font-weight:800}
+.hero h1 .hl{position:relative;display:inline-block;color:var(--ink);z-index:0}
+.hero h1 .hl::before{content:"";position:absolute;left:-6px;right:-8px;top:.12em;bottom:.02em;background:var(--butter);border-radius:14px;transform:rotate(-1.5deg);z-index:-1}
+.lead{font-size:18.5px;color:var(--ink2);max-width:560px}
+.lead b{color:var(--ink)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin:32px 0 36px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:12px;justify-content:start}
+.stat{border:2px solid var(--line);border-radius:18px;padding:12px 16px;background:#fff;min-width:0}
+.stat b{display:block;white-space:nowrap;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.stat span{white-space:nowrap;font-size:13px;color:var(--ink2);font-weight:600;line-height:1.35;display:block;margin-top:4px}
+.stat.s1{background:var(--pink-l)} .stat.s2{background:var(--mint-l)} .stat.s3{background:var(--butter-l)}
+.stars,.stat .stars{color:var(--pink-d);display:inline;font-size:15px;letter-spacing:1px;margin-left:4px;vertical-align:3px}
+
+.collage{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:end;width:100%}
+.c-main{position:absolute;inset:0 0 9% 10%;background:var(--pink);border:2px solid var(--line);border-radius:36px;box-shadow:8px 8px 0 var(--line);overflow:hidden}
+.c-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.c-side{position:absolute;left:0;bottom:0;width:42%;aspect-ratio:1/1.15;border:2px solid var(--line);border-radius:26px;overflow:hidden;background:var(--blue);box-shadow:6px 6px 0 var(--line)}
+.c-side img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;z-index:3;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);font-weight:800}
+.st-price{right:-14px;top:7%;width:128px;height:128px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;transform:rotate(9deg);line-height:1.1;font-size:13px}
+.st-price b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.03em;margin:3px 0 2px}
+.st-rate{left:4%;top:12%;background:#fff;border-radius:18px;padding:12px 16px;transform:rotate(-4deg);display:flex;gap:12px;align-items:center}
+.st-rate .n{font-family:var(--display);font-size:28px;line-height:1;white-space:nowrap}
+.st-rate .sk{display:block;font-family:var(--display);font-size:15px;line-height:1.1;font-weight:700}
+.st-rate small{display:block;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3}
+.st-hours{right:4%;bottom:2%;background:var(--mint);border-radius:16px;padding:10px 14px;font-size:13.5px;transform:rotate(-2deg);line-height:1.3}
+.st-hours small{display:block;font-weight:600;font-size:12px;color:var(--ink2)}
+.float{animation:fl 7s var(--ease) infinite alternate}
+.float.f2{animation-duration:8.5s;animation-delay:-3s}
+@keyframes fl{to{translate:0 -6px}}
+
+/* marquee */
+.mqw{overflow:hidden;padding:14px 0;margin:-14px 0}
+.mq{background:var(--ink);color:var(--butter);border-block:2px solid var(--line);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 46s linear infinite}
+.mq span{font-family:var(--display);font-weight:600;font-size:22px;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq span::after{content:"✦";color:var(--pink);font-size:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:110px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;margin-bottom:18px}
+.sec h2{font-size:clamp(28px,3.4vw,46px);max-width:780px}
+.sec-h>div{flex:1 1 560px;min-width:0}
+.sec-h p{max-width:420px;color:var(--ink2);font-size:16.5px}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{border:2px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--line)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--line);background:var(--pink-l)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.card .desc{font-size:14px;color:var(--ink2);line-height:1.5;margin-bottom:14px}
+.price{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.03em;margin-top:auto;line-height:1.15}
+.price small{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink2);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;background:#fff;white-space:nowrap}
+.card.c-pink .bd{background:var(--pink-l)} .card.c-butter .bd{background:var(--butter-l)}
+.card.c-blue .bd{background:var(--blue-l)} .card.c-mint .bd{background:var(--mint-l)}
+.note{margin-top:28px;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:flex-start}
+.note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-weight:800;font-size:12px;margin-top:1px}
+
+/* fillings */
+.fill{background:var(--pink);border-block:2px solid var(--line)}
+.fill-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.fill h2{color:var(--ink)}
+.fill .kicker{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.fill p.sub{font-size:17px;max-width:520px;margin:18px 0 30px;color:#3a1830;font-weight:500}
+.fchips{display:flex;flex-wrap:wrap;gap:10px}
+.fchip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--line);transition:transform .5s var(--ease),background .4s}
+.fchip:nth-child(4n+2){background:var(--butter)} .fchip:nth-child(4n+3){background:var(--mint)} .fchip:nth-child(4n+4){background:var(--blue-l)}
+.fchip:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.fill-side{display:grid;gap:18px}
+.fphoto{border:2px solid var(--line);border-radius:28px;overflow:hidden;aspect-ratio:5/4;box-shadow:8px 8px 0 var(--line);background:#fff}
+.fphoto img{width:100%;height:100%;object-fit:cover}
+.flav{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flav div{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;font-size:14px;line-height:1.5}
+.flav b{display:block;font-family:var(--display);font-size:15px;margin-bottom:6px;font-weight:700}
+.flav span{color:var(--ink2)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.calc-intro h2{font-size:clamp(28px,3vw,42px)}
+.calc-intro p{color:var(--ink2);font-size:17px;margin-top:18px;max-width:440px}
+.calc-intro ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.calc-intro li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px}
+.calc-intro li i{flex:none;width:26px;height:26px;border-radius:9px;background:var(--mint);border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.cbox{background:var(--blue);border:2px solid var(--line);border-radius:32px;padding:28px;box-shadow:8px 8px 0 var(--line);color:#fff}
+.cin{background:#fff;color:var(--ink);border-radius:22px;border:2px solid var(--line);padding:24px}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:block}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.types button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:background .4s var(--ease),transform .4s var(--ease);line-height:1.25}
+.types button[aria-pressed="true"]{background:var(--butter);box-shadow:3px 3px 0 var(--line);transform:translate(-1px,-1px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden;height:50px}
+.step button{width:48px;height:100%;border:0;background:var(--pink-l);font-size:22px;font-weight:700;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{flex:1;text-align:center;font-weight:800;font-size:17px}
+.fld{width:100%;height:50px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;font-weight:600;font-size:15.5px;appearance:none;-webkit-appearance:none}
+select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231e1430' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.fld:focus-visible,.types button:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.res{display:flex;justify-content:space-between;align-items:end;gap:16px;border-top:2px dashed rgba(30,20,48,.25);padding-top:18px;margin-top:6px;flex-wrap:wrap}
+.res .sum{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1}
+.res .sum small{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:0;margin-right:4px}
+.res p{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.45;max-width:300px}
+.cbox .cfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.cbox .cfoot p{font-size:14px;color:#e4e9ff;max-width:300px;line-height:1.45}
+.cbox .btn{box-shadow:4px 4px 0 var(--line)}
+
+/* why */
+.why{background:var(--butter);border-block:2px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.w{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:26px 24px;box-shadow:var(--sh);position:relative}
+.w .ic{width:50px;height:50px;border-radius:15px;border:2px solid var(--line);display:grid;place-items:center;margin-bottom:18px;font-size:22px;background:var(--pink-l)}
+.w:nth-child(2) .ic{background:var(--mint)} .w:nth-child(3) .ic{background:var(--blue-l)} .w:nth-child(4) .ic{background:var(--butter-l)} .w:nth-child(5) .ic{background:var(--pink-l)} .w:nth-child(6) .ic{background:var(--mint-l)}
+.w .ic svg{width:24px;height:24px}
+.w h3{font-size:19px;margin-bottom:8px}
+.w p{color:var(--ink2);font-size:15px;line-height:1.55}
+.w.big{background:var(--ink);color:#fff;grid-row:span 1}
+.w.big .num{font-family:var(--display);font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--butter)}
+.w.big .num span{font-size:26px;color:var(--pink);margin-left:6px;letter-spacing:2px;vertical-align:14px}
+.w.big p{color:#d9d2e6;margin-top:10px}
+.w.big a{display:inline-flex;margin-top:16px;font-weight:800;color:var(--ink);background:var(--butter);border-radius:12px;padding:9px 14px;border:2px solid #fff;font-size:14.5px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.s{border:2px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;background:#fff;position:relative}
+.s .n{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;margin-bottom:18px;box-shadow:3px 3px 0 var(--line)}
+.s:nth-child(1) .n{background:var(--pink)} .s:nth-child(2) .n{background:var(--butter)} .s:nth-child(3) .n{background:var(--mint)} .s:nth-child(4) .n{background:var(--blue);color:#fff}
+.s h3{font-size:18px;margin-bottom:8px}
+.s p{font-size:15px;color:var(--ink2);line-height:1.55}
+.s .t{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:3px 10px}
+.howbar{margin-top:28px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--mint-l);border:2px solid var(--line);border-radius:22px;padding:20px 24px}
+.howbar p{font-weight:700;font-size:16px}
+.howbar .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* delivery + contacts */
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:20px;align-items:stretch}
+.d{border:2px solid var(--line);border-radius:var(--r);padding:28px 26px;background:#fff;box-shadow:var(--sh)}
+.d.d1{background:var(--blue-l)} .d.d2{background:var(--pink-l)}
+.d .tag{display:inline-block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:4px 9px;margin-bottom:16px}
+.d h3{font-size:22px;margin-bottom:16px}
+.d dl{display:grid;gap:12px}
+.d dt{font-size:13px;color:var(--mute);font-weight:700}
+.d dd{font-weight:700;font-size:16px;line-height:1.4}
+.map{position:relative;border:2px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);min-height:300px;background:#f3ece4}
+.map .grid{position:absolute;inset:-20%;background:
+ linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%) 0 0/120px 120px,
+ linear-gradient(0deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%) 0 0/120px 120px,
+ linear-gradient(90deg,transparent 48.5%,#fff 48.5%,#fff 51.5%,transparent 51.5%) 60px 0/60px 60px,
+ linear-gradient(0deg,transparent 48.5%,#fff 48.5%,#fff 51.5%,transparent 51.5%) 0 60px/60px 60px;transform:rotate(-14deg)}
+.map .park{position:absolute;width:44%;height:34%;left:-4%;bottom:-6%;background:var(--mint-l);border-radius:40%;transform:rotate(-14deg)}
+.map .road{position:absolute;left:-10%;right:-10%;top:58%;height:16px;background:var(--butter);border-block:2px solid rgba(30,20,48,.15);transform:rotate(-14deg)}
+.pin{position:absolute;left:52%;top:40%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin .lab{background:var(--ink);color:#fff;border-radius:14px;padding:9px 13px;font-weight:700;font-size:13.5px;line-height:1.3;white-space:nowrap;box-shadow:3px 3px 0 var(--pink)}
+.pin .lab small{display:block;color:var(--butter);font-weight:600;font-size:12px}
+.pin .dot{width:22px;height:22px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);margin-top:8px;position:relative}
+.pin .dot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--pink);opacity:.5;animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{from{transform:scale(.5);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.map .go{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:center}
+
+.contact{margin-top:28px;background:var(--pink);border:2px solid var(--line);border-radius:32px;padding:44px;box-shadow:8px 8px 0 var(--line);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact h2{font-size:clamp(28px,3.4vw,44px)}
+.contact .tel{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin-top:18px;border-bottom:3px solid var(--ink);line-height:1.2}
+.contact .meta{margin-top:14px;font-weight:600;color:#3a1830}
+.contact .btns{display:grid;gap:12px}
+.contact .btns .btn{width:100%;justify-content:flex-start}
+.contact .btns .btn em{font-style:normal;margin-left:auto;font-weight:600;font-size:13.5px;opacity:.7}
+
+/* footer */
+.foot{padding:56px 0 40px}
+.foot .wrap{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.foot p{font-size:14px;color:var(--mute)}
+.foot .td{width:100%;border-top:1.5px solid rgba(30,20,48,.12);padding-top:22px;margin-top:6px;font-size:13.5px;color:var(--mute)}
+.foot .td a{color:var(--ink);font-weight:700;border-bottom:1px solid rgba(30,20,48,.3)}
+
+/* sticky mobile cta */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:10px;transform:translateY(140%);transition:transform .9s var(--ease)}
+.mcta.on{transform:none}
+.mcta .btn{box-shadow:4px 4px 0 var(--line)}
+.mcta .wa{flex:1}
+.mcta .ph{width:58px;padding:0;background:#fff}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:120;background:var(--ink);color:#fff;border:2px solid var(--line);box-shadow:5px 5px 0 var(--pink);border-radius:18px;padding:16px 20px;font-weight:700;font-size:15px;max-width:min(92vw,460px);text-align:center;transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:1100px){
+  .menu{grid-template-columns:repeat(2,1fr)}
+  .nav{display:none}
+  .hdr .b-sm{margin-left:auto}
+  .dgrid{grid-template-columns:1fr 1fr}
+  .dgrid .map{grid-column:1/-1}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .hero .wrap,.fill-grid,.calc,.contact{grid-template-columns:1fr}
+  .collage{justify-self:center;max-width:520px}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .sec{padding:84px 0}
+}
+@media (max-width:640px){
+  :root{--hdr:62px;--rib:58px}
+  .wrap{padding:0 16px}
+  .rib{font-size:11px;gap:8px;padding:6px 10px;justify-content:space-between;text-align:left}
+  .rib .t{text-align:left}
+  .rib .l{display:none}
+  .rib a.btn{padding:4px 10px}
+  .logo{font-size:18px}
+  .hdr .b-sm{padding:9px 12px;font-size:14px}
+  .hdr .b-sm span{display:none}
+  .hero{padding:28px 0 56px}
+  .hero .wrap{gap:40px}
+  .hero h1{font-size:clamp(31px,9vw,38px);margin:18px 0 16px}
+  .lead{font-size:16.5px}
+  .cta{margin:24px 0 26px;gap:12px}
+  .cta .btn{width:100%}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat.s3{grid-column:1/-1}
+  .stat b{font-size:21px}
+  .stat span{white-space:normal}
+  .collage{aspect-ratio:1/1.05;width:calc(100% - 8px);justify-self:start}
+  .st-price{width:100px;height:100px;font-size:11.5px;right:-4px}
+  .st-price b{font-size:19px}
+  .st-rate{padding:9px 12px;gap:9px;top:8%;left:0}
+  .st-rate .n{font-size:22px}
+  .st-hours{font-size:12.5px;right:2%}
+  .mq{padding:13px 0}
+  .mq span{font-size:17px;padding:0 14px;gap:28px}
+  .sec{padding:68px 0}
+  .sec-h{margin-bottom:30px}
+  .menu{grid-template-columns:1fr;gap:18px}
+  .card .ph{aspect-ratio:16/10}
+  .wgrid,.steps,.dgrid{grid-template-columns:1fr}
+  .flav{grid-template-columns:1fr}
+  .fchip{font-size:14px;padding:8px 13px}
+  .cbox{padding:14px;border-radius:26px}
+  .cin{padding:18px;border-radius:18px}
+  .types{grid-template-columns:1fr 1fr}
+  .row2{grid-template-columns:1fr}
+  .res .sum{font-size:30px}
+  .cbox .cfoot .btn{width:100%}
+  .w.big .num{font-size:54px}
+  .howbar .btns,.howbar .btns .btn{width:100%}
+  .contact{padding:26px 20px;border-radius:26px;gap:26px}
+  .contact .btns .btn em{display:none}
+  .map{min-height:260px}
+  .mcta{display:flex}
+  .foot{padding-bottom:110px}
+  .toast{bottom:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rib" id="rib">
+  <span class="t">Концепт главной страницы для <b>«Cake My Day»</b> от агентства TIDEWAY · не официальный сайт</span>
+  <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Cake My Day — на главную">cake my <span class="d">day</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#menu">Меню и цены</a>
+      <a href="#fillings">Начинки</a>
+      <a href="#calc">Расчёт</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Доставка и контакты</a>
+    </nav>
+    <a class="btn b-ink b-sm" href="https://wa.me/79774601199" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4Z"/></svg>
+      <span>Заказать торт</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv"><i>✦</i>Кондитерская у м. Менделеевская</span>
+      <h1 class="rv d1">Торт, который сделает <span class="hl">ваш&nbsp;день</span></h1>
+      <p class="lead rv d2">Свадебные, детские и тематические торты, бенто, капкейки и макарон на заказ. <b>Натуральные ингредиенты, без консервантов.</b> Доставим в пределах МКАД или заберите сами на Новолесной.</p>
+      <div class="cta rv d3">
+        <a class="btn b-pink" href="https://wa.me/79774601199" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4Z"/></svg>
+          Обсудить торт в WhatsApp
+        </a>
+        <a class="btn b-white" href="#menu">Смотреть цены</a>
+      </div>
+      <div class="stats rv d3">
+        <div class="stat s1"><b>5,0<span class="stars">★★★★★</span></b><span>235 оценок на Яндекс Картах</span></div>
+        <div class="stat s2"><b>1–3 дня</b><span>срок предзаказа</span></div>
+        <div class="stat s3"><b>10:00–18:30</b><span>самовывоз ежедневно</span></div>
+      </div>
+    </div>
+
+    <div class="collage rv d2" aria-hidden="true">
+      <div class="c-main"><img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=1600&q=70&auto=format" alt="" fetchpriority="high"></div>
+      <div class="c-side"><img src="https://images.unsplash.com/photo-1616690710400-a16d146927c5?w=900&q=70&auto=format" alt=""></div>
+      <div class="sticker st-rate float"><span class="n">11</span><span><b class="sk">начинок</b><small>от «Сникерса» до медовика</small></span></div>
+      <div class="sticker st-price float f2"><span>бенто<b>2 000 ₽</b>400–500 г</span></div>
+      <div class="sticker st-hours">Доставка по Москве<small>в пределах МКАД, 9:00–22:00</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="mqw"><div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <span>Свадебные торты</span><span>Тематические торты</span><span>Детские торты</span><span>Бенто</span><span>Бенто-наборы</span><span>Капкейки</span><span>Макарон</span><span>Десерты</span>
+    <span>Свадебные торты</span><span>Тематические торты</span><span>Детские торты</span><span>Бенто</span><span>Бенто-наборы</span><span>Капкейки</span><span>Макарон</span><span>Десерты</span>
+  </div>
+</div></div>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker rv">Меню и цены</span>
+        <h2 class="rv d1">Цены видно сразу&nbsp;— без переписки «а&nbsp;сколько стоит?»</h2>
+      </div>
+      <p class="rv d2">Минимальный вес и&nbsp;сроки предзаказа&nbsp;— прямо в&nbsp;карточке. Дизайн выбираете из нашего каталога или присылаете свою картинку.</p>
+    </div>
+
+    <div class="menu">
+      <article class="card c-butter rv">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=900&q=70&auto=format" alt="Небольшой торт в руке"></div>
+        <div class="bd">
+          <h3>Бенто-торт</h3>
+          <p class="desc">Маленький торт на 400–500 г для тех, кто хочет порадовать себя или близкого. Ложечка и свечка входят в стоимость.</p>
+          <div class="price">2 000–2 600 ₽</div>
+          <div class="chips"><span class="chip">400–500 г</span><span class="chip">6 начинок</span></div>
+        </div>
+      </article>
+      <article class="card c-pink rv d1">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=900&q=70&auto=format" alt="Капкейки с розовым кремом"></div>
+        <div class="bd">
+          <h3>Бенто-набор</h3>
+          <p class="desc">Бенто-торт 600–700 г и капкейки в одной коробке — готовый подарок к празднику.</p>
+          <div class="price">4 800–5 800 ₽</div>
+          <div class="chips"><span class="chip">торт 600–700 г</span><span class="chip">+ капкейки</span></div>
+        </div>
+      </article>
+      <article class="card c-mint rv d2">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=900&q=70&auto=format" alt="Радужный детский торт в разрезе"></div>
+        <div class="bd">
+          <h3>Детские торты</h3>
+          <p class="desc">Для девочек и мальчиков: любимые герои, единороги, игры и мультфильмы.</p>
+          <div class="price">от 3 200 ₽ <small>/ кг</small></div>
+          <div class="chips"><span class="chip">от 2 кг</span><span class="chip">предзаказ 2–3 дня</span></div>
+        </div>
+      </article>
+      <article class="card c-blue rv d3">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?w=900&q=70&auto=format" alt="Тематический торт с декором"></div>
+        <div class="bd">
+          <h3>Тематические торты</h3>
+          <p class="desc">Под хобби, профессию или шутку, понятную только вам. Сделаем по вашему референсу.</p>
+          <div class="price">от 4 000 ₽ <small>/ кг</small></div>
+          <div class="chips"><span class="chip">от 2 кг</span><span class="chip">по вашей идее</span></div>
+        </div>
+      </article>
+      <article class="card c-pink rv">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=900&q=70&auto=format" alt="Многоярусный свадебный торт с розами"></div>
+        <div class="bd">
+          <h3>Свадебные торты</h3>
+          <p class="desc">Ярусные торты с живым и кремовым декором. Кондитер может приехать и подготовить торт на месте.</p>
+          <div class="price">от 3 800 ₽ <small>/ кг</small></div>
+          <div class="chips"><span class="chip">от 3 кг</span><span class="chip">11 начинок</span></div>
+        </div>
+      </article>
+      <article class="card c-butter rv d1">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1607478900766-efe13248b125?w=900&q=70&auto=format" alt="Капкейки с ярким кремом"></div>
+        <div class="bd">
+          <h3>Капкейки</h3>
+          <p class="desc">Сливочные, шоколадные или красный бархат с начинкой — в оформлении под ваш повод.</p>
+          <div class="price">от 2 520 ₽ <small>за 6 шт.</small></div>
+          <div class="chips"><span class="chip">от 6 шт.</span><span class="chip">предзаказ 1–2 дня</span></div>
+        </div>
+      </article>
+      <article class="card c-blue rv d2">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=900&q=70&auto=format" alt="Пастельные макарон"></div>
+        <div class="bd">
+          <h3>Макарон</h3>
+          <p class="desc">Соберите коробку ассорти или закажите макарон в цвет вашего мероприятия.</p>
+          <div class="price">150 ₽ <small>/ шт.</small></div>
+          <div class="chips"><span class="chip">от 6 шт.</span><span class="chip">6 вкусов</span></div>
+        </div>
+      </article>
+      <article class="card c-mint rv d3">
+        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900&q=70&auto=format" alt="Десерты в стаканчиках с клубникой"></div>
+        <div class="bd">
+          <h3>Десерты</h3>
+          <p class="desc">Порционные десерты к праздничному столу. Состав и стоимость подскажет менеджер.</p>
+          <div class="price">по запросу</div>
+          <div class="chips"><span class="chip">к празднику</span><span class="chip">на заказ</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="note rv">Цены — из каталога кондитерской, без учёта доставки. Итоговую стоимость подтверждает менеджер: она зависит от дизайна и декора.</p>
+  </div>
+</section>
+
+<section class="sec fill" id="fillings">
+  <div class="wrap fill-grid">
+    <div>
+      <span class="kicker rv">Начинки</span>
+      <h2 class="rv d1">Одиннадцать начинок&nbsp;— от&nbsp;«Сникерса» до&nbsp;медовика</h2>
+      <p class="sub rv d2">Все начинки собраны на одном экране, чтобы не искать их по карточкам. Не можете выбрать — менеджер подскажет, что подойдёт под ваш дизайн и количество гостей.</p>
+      <div class="fchips rv d3">
+        <span class="fchip">Сникерс</span><span class="fchip">Вишня в шоколаде</span><span class="fchip">Красный бархат с малиной</span><span class="fchip">Фисташка и малина</span><span class="fchip">Клубника со сливками</span><span class="fchip">Мак, лимон, черника</span><span class="fchip">Эстерхази</span><span class="fchip">Медовик с малиной</span><span class="fchip">Морковный с клюквой</span><span class="fchip">Медовик классический</span><span class="fchip">Шоколадный ломтик</span>
+      </div>
+    </div>
+    <div class="fill-side">
+      <div class="fphoto rv d1"><img loading="lazy" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=70&auto=format" alt="Кусочек торта с малиной"></div>
+      <div class="flav rv d2">
+        <div><b>Капкейки</b><span>Основа: сливочная, шоколадная, красный бархат. Начинки: вишня, мягкий шоколад, малина, клубника, солёная карамель с арахисом.</span></div>
+        <div><b>Макарон</b><span>Манго-маракуйя, солёная карамель, фисташка-малина, чёрная смородина, черника, шоколад-вишня.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calc">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <span class="kicker rv">Расчёт за минуту</span>
+      <h2 class="rv d1">Прикиньте стоимость до&nbsp;того, как написать</h2>
+      <p class="rv d2">Выберите тип торта, вес и&nbsp;начинку&nbsp;— увидите ориентир по&nbsp;цене. Заявка уйдёт менеджеру уже с этими данными, и не придётся объяснять всё заново.</p>
+      <ul class="rv d3">
+        <li><i>✓</i>Минимальный вес подставляется сам</li>
+        <li><i>✓</i>Частичная предоплата — не нужно платить всю сумму заранее</li>
+        <li><i>✓</i>Доставка в&nbsp;пределах МКАД&nbsp;— 600–900&nbsp;₽, самовывоз с&nbsp;Новолесной</li>
+      </ul>
+    </div>
+
+    <form class="cbox rv d1" id="calcForm" novalidate>
+      <div class="cin">
+        <span class="lbl" id="tl">Что заказываем</span>
+        <div class="types" role="group" aria-labelledby="tl">
+          <button type="button" data-t="bento" aria-pressed="true">Бенто</button>
+          <button type="button" data-t="kids" aria-pressed="false">Детский</button>
+          <button type="button" data-t="theme" aria-pressed="false">Тематический</button>
+          <button type="button" data-t="wed" aria-pressed="false">Свадебный</button>
+        </div>
+        <div class="row2">
+          <div>
+            <span class="lbl">Вес</span>
+            <div class="step"><button type="button" id="wm" aria-label="Меньше">−</button><output id="wv">400–500 г</output><button type="button" id="wp" aria-label="Больше">+</button></div>
+          </div>
+          <div>
+            <label class="lbl" for="fs">Начинка</label>
+            <select class="fld" id="fs"></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label class="lbl" for="dt">Дата праздника</label><input class="fld" id="dt" type="date"></div>
+          <div><label class="lbl" for="nm">Как к вам обращаться</label><input class="fld" id="nm" type="text" placeholder="Имя" autocomplete="off"></div>
+        </div>
+        <div class="res">
+          <div>
+            <div class="sum" id="sum"><small>от</small>2 000 ₽</div>
+            <p id="sumNote">Бенто-торт 400–500 г. Ложечка и свечка входят в стоимость.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cfoot">
+        <p>Менеджер уточнит дизайн и подтвердит точную цену в WhatsApp.</p>
+        <button class="btn b-pink" type="submit">Отправить заявку</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker rv">Почему мы</span>
+        <h2 class="rv d1">За&nbsp;что нас выбирают на&nbsp;дни рождения и&nbsp;свадьбы</h2>
+      </div>
+    </div>
+    <div class="wgrid">
+      <div class="w big rv">
+        <div class="num">5,0<span>★★★★★</span></div>
+        <p>Средняя оценка на Яндекс Картах: 235 оценок и 192 отзыва от покупателей.</p>
+        <a href="https://yandex.ru/maps/org/cake_my_day/33336240524/reviews/" target="_blank" rel="noopener">Читать отзывы →</a>
+      </div>
+      <div class="w rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></div>
+        <h3>Натуральный состав</h3>
+        <p>Готовим из свежих продуктов, без консервантов и искусственных добавок. Каждый торт — под конкретный заказ.</p>
+      </div>
+      <div class="w rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <h3>Свои рецепты</h3>
+        <p>Наши фирменные рецепты разрабатывались больше восьми лет. Классика и необычные сочетания вкусов.</p>
+      </div>
+      <div class="w rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>Консультация при заказе</h3>
+        <p>Поможем с начинкой, оформлением и сроками: подскажем, что выбрать для детского праздника или свадьбы.</p>
+      </div>
+      <div class="w rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>Частичная предоплата</h3>
+        <p>Не нужно оплачивать весь заказ заранее: достаточно внести часть суммы, детали согласует менеджер.</p>
+      </div>
+      <div class="w rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M5 8h14l-1 4H6Z"/><path d="M6 12v8h12v-8"/><path d="M10 16h4"/></svg></div>
+        <h3>Кондитер на вашем празднике</h3>
+        <p>Кондитер может сопровождать доставку и подготовить десерт на месте. Услуга оплачивается отдельно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker rv">Как заказать</span>
+        <h2 class="rv d1">Четыре шага&nbsp;— и&nbsp;торт едет к&nbsp;вам</h2>
+      </div>
+      <p class="rv d2">Без корзины и регистрации: всё обсуждаем в мессенджере, где вам удобно.</p>
+    </div>
+    <div class="steps">
+      <div class="s rv"><div class="n">1</div><h3>Выберите дизайн</h3><p>В нашем каталоге, соцсетях или пришлите любую картинку из интернета.</p></div>
+      <div class="s rv d1"><div class="n">2</div><h3>Выберите начинку</h3><p>Одиннадцать начинок для тортов, отдельные вкусы — для капкейков и макарон.</p></div>
+      <div class="s rv d2"><div class="n">3</div><h3>Согласуйте детали</h3><p>Менеджер в WhatsApp или Telegram уточнит вес, дату и подтвердит цену.</p><span class="t">детские — за 2–3 дня</span></div>
+      <div class="s rv d3"><div class="n">4</div><h3>Получите торт</h3><p>Курьером в удобный четырёхчасовой интервал или самовывозом у&nbsp;м.&nbsp;Менделеевская.</p></div>
+    </div>
+    <div class="howbar rv">
+      <p>Есть идея торта? Пришлите картинку&nbsp;— обсудим за&nbsp;пару сообщений.</p>
+      <div class="btns">
+        <a class="btn b-ink b-sm" href="https://wa.me/79774601199" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn b-white b-sm" href="https://t.me/cakemydaymoscow" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker rv">Доставка и самовывоз</span>
+        <h2 class="rv d1">Привезём по Москве или заберите сами</h2>
+      </div>
+    </div>
+    <div class="dgrid">
+      <div class="d d1 rv">
+        <span class="tag">Курьер</span>
+        <h3>Доставка</h3>
+        <dl>
+          <div><dt>Зона</dt><dd>В пределах МКАД</dd></div>
+          <div><dt>Когда</dt><dd>Любой четырёхчасовой интервал с&nbsp;9:00 до&nbsp;22:00</dd></div>
+          <div><dt>Стоимость</dt><dd>600–900 ₽</dd></div>
+        </dl>
+      </div>
+      <div class="d d2 rv d1">
+        <span class="tag">Сами</span>
+        <h3>Самовывоз</h3>
+        <dl>
+          <div><dt>Адрес</dt><dd>ул. Новолесная, 18, к. 2</dd></div>
+          <div><dt>Метро</dt><dd>Менделеевская</dd></div>
+          <div><dt>Часы</dt><dd>Ежедневно, 10:00–18:30</dd></div>
+        </dl>
+      </div>
+      <div class="map rv d2">
+        <div class="grid"></div><div class="park"></div><div class="road"></div>
+        <div class="pin"><div class="lab">Cake My Day<small>Новолесная, 18к2</small></div><div class="dot"></div></div>
+        <div class="go"><a class="btn b-white b-sm" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%2C%2018%D0%BA2%2C%20Cake%20My%20Day" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
+      </div>
+    </div>
+
+    <div class="contact rv">
+      <div>
+        <h2>Закажите торт к&nbsp;своему дню</h2>
+        <a class="tel" href="tel:+79774601199">+7 (977) 460-11-99</a>
+        <p class="meta">Москва, ул.&nbsp;Новолесная, 18, к.&nbsp;2 · <span class="nb">м.&nbsp;Менделеевская</span><br>Ежедневно 10:00–18:30</p>
+      </div>
+      <div class="btns">
+        <a class="btn b-ink" href="https://wa.me/79774601199" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4Z"/></svg>
+          Написать в WhatsApp <em>ответит менеджер</em>
+        </a>
+        <a class="btn b-white" href="https://t.me/cakemydaymoscow" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1.2.5-1.2 1.6 0 2l4.7 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.7-2.2 4.7 3.5c.7.5 1.6.1 1.8-.7l3-15.1c.3-1.2-.5-1.8-1.6-1.1ZM9.6 14l8.2-7.4-6.9 8.6-.3 3.3Z"/></svg>
+          Написать в Telegram <em>@cakemydaymoscow</em>
+        </a>
+        <a class="btn b-white" href="tel:+79774601199">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+          Позвонить <em>10:00–18:30</em>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="#top" class="logo">cake my <span class="d">day</span></a>
+    <p>Кондитерская · Москва, ул. Новолесная, 18, к. 2</p>
+    <p class="td">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  </div>
+</footer>
+
+<div class="mcta">
+  <a class="btn b-pink wa" href="https://wa.me/79774601199" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.4Z"/></svg>
+    Заказать торт
+  </a>
+  <a class="btn ph" href="tel:+79774601199" aria-label="Позвонить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // ribbon height
+  var rib=document.getElementById('rib');
+  function setRib(){root.style.setProperty('--rib',rib.offsetHeight+'px')}
+  setRib(); window.addEventListener('resize',setRib);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setRib);
+
+  // header border on scroll
+  var hdr=document.getElementById('hdr');
+  function onS(){hdr.classList.toggle('sc',window.scrollY>8)}
+  onS(); window.addEventListener('scroll',onS,{passive:true});
+
+  // reveals
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // sticky mobile CTA appears after the hero buttons scroll away
+  var mc=document.querySelector('.mcta'),hc=document.querySelector('.hero .cta');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){mc.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(hc)}else mc.classList.add('on');
+
+  // toast
+  var t=document.getElementById('toast'),tt;
+  function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},4200)}
+
+  // calculator (prices from the bakery's catalogue)
+  var CAKE=['Сникерс','Вишня в шоколаде','Красный бархат с малиной','Фисташка и малина','Клубника со сливками','Мак, лимон, черника','Эстерхази','Медовик с малиной','Морковный с клюквой','Медовик классический','Шоколадный ломтик'];
+  var KIDS=CAKE.slice(0,9);
+  var BENTO=['Красный бархат','Вишня в шоколаде','Клубника со сливками','Сникерс','Фисташка и малина','Мак и черника'];
+  var T={
+    bento:{name:'Бенто-торт 400–500 г',fixed:2000,f:BENTO,note:'Бенто-торт 400–500 г. Ложечка и свечка входят в стоимость.'},
+    kids:{name:'Детский торт',kg:3200,min:2,max:8,stepv:.5,f:KIDS,note:'Детский торт: от 3 200 ₽ за кг, минимальный вес от 2 кг в зависимости от дизайна. Предзаказ за 2–3 дня.'},
+    theme:{name:'Тематический торт',kg:4000,min:2,max:8,stepv:.5,f:CAKE,note:'Тематический торт: от 4 000 ₽ за кг. Минимальный вес зависит от дизайна, чаще всего 2,5–3 кг.'},
+    wed:{name:'Свадебный торт',kg:3800,min:3,max:20,stepv:1,f:CAKE,note:'Свадебный торт: от 3 800 ₽ за кг, минимальный вес от 3 до 15 кг в зависимости от дизайна. Доставка рассчитывается индивидуально.'}
+  };
+  var cur='bento',w=0;
+  var wv=document.getElementById('wv'),wm=document.getElementById('wm'),wp=document.getElementById('wp'),fs=document.getElementById('fs'),sum=document.getElementById('sum'),note=document.getElementById('sumNote');
+  function fmt(n){return Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ')}
+  function kgs(x){return (x%1?String(x).replace('.',','):x)+' кг'}
+  function render(){
+    var c=T[cur];
+    if(c.fixed){wv.textContent='400–500 г';wm.disabled=wp.disabled=true;sum.innerHTML='<small>от</small>'+fmt(c.fixed)+' ₽'}
+    else{wv.textContent=kgs(w);wm.disabled=w<=c.min;wp.disabled=w>=c.max;sum.innerHTML='<small>от</small>'+fmt(c.kg*w)+' ₽'}
+    note.textContent=c.note;
+  }
+  function setType(k){
+    cur=k;var c=T[k];w=c.min||0;
+    fs.innerHTML=c.f.map(function(x){return '<option>'+x+'</option>'}).join('');
+    [].forEach.call(document.querySelectorAll('.types button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===k?'true':'false')});
+    render();
+  }
+  [].forEach.call(document.querySelectorAll('.types button'),function(b){b.addEventListener('click',function(){setType(b.dataset.t)})});
+  wm.addEventListener('click',function(){var c=T[cur];w=Math.max(c.min,+(w-c.stepv).toFixed(1));render()});
+  wp.addEventListener('click',function(){var c=T[cur];w=Math.min(c.max,+(w+c.stepv).toFixed(1));render()});
+  var dt=document.getElementById('dt');try{var d=new Date();d.setDate(d.getDate()+2);dt.min=new Date().toISOString().slice(0,10);dt.value=d.toISOString().slice(0,10)}catch(e){}
+  setType('bento');
+  document.getElementById('calcForm').addEventListener('submit',function(e){e.preventDefault();toast('Это концепт — в рабочей версии заявка придёт вам в WhatsApp')});
+})();
+</script>
+</body>
+</html>

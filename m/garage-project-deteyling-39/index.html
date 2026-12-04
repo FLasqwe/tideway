@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Garage Project (детейлинг, мойка, шиномонтаж) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для Garage Project — детейлинг, оклейка плёнкой, мойка и шиномонтаж на Льва Толстого, 16. Подготовлен агентством TIDEWAY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f4efe5;
+  --paper:#fbf8f1;
+  --sand:#e9e1d2;
+  --ink:#16201b;
+  --ink-2:#3a4640;
+  --muted:#66706a;
+  --green:#11301f;
+  --green-2:#1b4430;
+  --green-3:#285c43;
+  --brass:#a7814b;
+  --brass-2:#c9a46c;
+  --line:rgba(22,32,27,.14);
+  --line-l:rgba(244,239,229,.16);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:36px;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.serif{font-family:var(--serif)}
+.hero h1,.h2,.proof__v,.badge__n,.card h3,.card__p b,.row__n,.row__p,.score__n,.step h3,.form h3,.fact h3,.mark__n,.seal span,.promo__i b,.pin__l b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+em{font-style:italic}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.rib{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--rib);background:#06101c;color:#cfe3e6;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;font:500 12.5px/1.2 var(--sans);letter-spacing:.01em}
+.rib__t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rib a.rib__l{color:#22e0c8;white-space:nowrap}
+.rib a.rib__b{flex:none;background:#22e0c8;color:#06101c;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.rib .sm{display:none}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:var(--rib);z-index:50;background:rgba(244,239,229,.86);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease),background .6s var(--ease)}
+.hdr.is-s{border-bottom-color:var(--line)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.mark{display:flex;align-items:baseline;gap:10px;line-height:1}
+.mark__n{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.01em;color:var(--green)}
+.mark__n i{font-style:italic;font-weight:500;color:var(--brass)}
+.mark__s{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nav{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr__cta{display:flex;align-items:center;gap:18px}
+.hdr__tel{font-weight:600;font-size:15px;color:var(--green);white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;transition:transform .8s var(--ease),background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease);white-space:nowrap;cursor:pointer;border:1px solid transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--g{background:var(--green);color:var(--paper)}
+.btn--g:hover{background:var(--green-2);transform:translateY(-2px)}
+.btn--o{border-color:rgba(17,48,31,.3);color:var(--green)}
+.btn--o:hover{border-color:var(--green);transform:translateY(-2px)}
+.btn--b{background:var(--brass-2);color:var(--green)}
+.btn--b:hover{background:#d6b47f;transform:translateY(-2px)}
+.btn--ol{border-color:rgba(244,239,229,.35);color:var(--paper)}
+.btn--ol:hover{border-color:var(--paper);transform:translateY(-2px)}
+.btn--sm{height:42px;padding:0 18px;font-size:14px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 72px;position:relative}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.5vw,80px);line-height:1;letter-spacing:-.02em;color:var(--green);margin:22px 0 26px}
+.hero h1 em{color:var(--brass);font-weight:500}
+.hero__lead{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:520px}
+.hero__lead b{font-weight:600;color:var(--ink)}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 40px}
+.proof{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);padding-top:22px;max-width:560px}
+.proof__i{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
+.proof__i:last-child{border:0;margin:0;padding:0}
+.proof__v{font-family:var(--serif);font-size:34px;line-height:1;color:var(--green);font-weight:600;display:flex;align-items:center;gap:6px}
+.proof__v small{font-size:16px;color:var(--brass)}
+.proof__k{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.hero__art{position:relative}
+.hero__frame{position:relative;border-radius:280px 280px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--green)}
+.hero__frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
+.is-in .hero__frame img,.hero__frame.is-in img{transform:scale(1)}
+.hero__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,48,31,0) 55%,rgba(17,48,31,.55))}
+.hero__cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;color:var(--paper);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:13px}
+.hero__cap b{font-family:var(--serif);font-size:22px;font-weight:500;font-style:italic;display:block;line-height:1.1}
+.badge{position:absolute;left:-34px;top:64px;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 24px 50px -24px rgba(17,48,31,.35);min-width:208px}
+.badge__r{display:flex;align-items:center;gap:10px}
+.badge__n{font-family:var(--serif);font-size:40px;line-height:1;font-weight:600;color:var(--green)}
+.stars{display:flex;gap:2px;color:var(--brass)}
+.stars svg{width:13px;height:13px}
+.badge__t{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.seal{position:absolute;right:-18px;bottom:110px;z-index:3;width:128px;height:128px;border-radius:50%;background:var(--green);color:var(--brass-2);display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.seal span{font-family:var(--serif);font-size:15px;line-height:1.1;color:var(--paper);font-style:italic}
+.seal span b{display:block;font-style:normal;font-size:26px;color:var(--brass-2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- ticker ---------- */
+.tick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.tick__t{display:flex;width:max-content;animation:tick 70s linear infinite}
+.tick__t span{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--green);padding:18px 0;white-space:nowrap}
+.tick__t span::after{content:"✦";font-style:normal;font-size:12px;color:var(--brass);margin:0 28px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding:120px 0}
+.sec__head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.015em;color:var(--green);margin-top:16px}
+.h2 em{color:var(--brass)}
+.sec__intro{color:var(--ink-2);font-size:17px;max-width:470px;justify-self:end}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 32px 30px;display:flex;flex-direction:column;transition:transform 1s var(--ease),box-shadow 1s var(--ease);overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(17,48,31,.35)}
+.card__n{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--brass)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;color:var(--green);margin:10px 0 12px}
+.card p{color:var(--ink-2);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tags span{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--ivory);color:var(--ink-2);border:1px solid var(--line)}
+.card__p{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:26px;font-size:13px;color:var(--muted)}
+.card__p b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--green)}
+.card--big{grid-column:span 7;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.card--big .card__img{position:relative;min-height:100%}
+.card--big .card__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card--big .card__body{padding:34px 32px 30px;display:flex;flex-direction:column}
+.card--dark{grid-column:span 5;background:var(--green);color:var(--paper);border-color:var(--green)}
+.card--dark h3{color:var(--paper)}
+.card--dark p{color:rgba(244,239,229,.75)}
+.card--dark .tags span{background:rgba(255,255,255,.06);color:rgba(244,239,229,.85);border-color:var(--line-l)}
+.card--dark .card__p{border-color:var(--line-l);color:rgba(244,239,229,.6)}
+.card--dark .card__p b{color:var(--brass-2)}
+.card--c{grid-column:span 4}
+
+/* price menu */
+.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.menu__aside{position:sticky;top:150px}
+.menu__aside p{color:var(--ink-2);margin:22px 0 30px;max-width:380px}
+.menu__img{border-radius:18px;overflow:hidden;aspect-ratio:4/3;margin-top:36px}
+.menu__img img{width:100%;height:100%;object-fit:cover}
+.mcol h4{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.mcol+.mcol{margin-top:48px}
+.row{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row__n{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--green);font-weight:500}
+.row__n small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row__d{flex:1;border-bottom:1px dotted rgba(22,32,27,.3);transform:translateY(-6px);min-width:20px}
+.row__p{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);white-space:nowrap}
+.row__p span{font-size:17px;color:var(--muted);font-weight:500}
+.note{font-size:13px;color:var(--muted);margin-top:22px;line-height:1.55}
+.promo{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo__i{border:1px solid var(--brass);border-radius:18px;padding:22px 22px 20px;background:linear-gradient(160deg,rgba(201,164,108,.12),rgba(201,164,108,0))}
+.promo__i small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.promo__i b{display:block;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;color:var(--green);margin:8px 0 8px}
+.promo__i p{font-size:14px;color:var(--ink-2)}
+
+/* why */
+.why{background:var(--green);color:var(--paper);position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;right:-240px;top:-240px;width:620px;height:620px;border-radius:50%;border:1px solid var(--line-l)}
+.why::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;border:1px solid var(--line-l)}
+.why .h2{color:var(--paper)}
+.why .h2 em{color:var(--brass-2)}
+.why .eyebrow{color:var(--brass-2)}
+.why__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.score{display:flex;align-items:flex-end;gap:22px;margin:42px 0 18px}
+.score__n{font-family:var(--serif);font-size:clamp(120px,14vw,190px);line-height:.8;font-weight:500;color:var(--paper);letter-spacing:-.03em}
+.score__m{padding-bottom:12px}
+.score__m .stars{color:var(--brass-2)}
+.score__m .stars svg{width:18px;height:18px}
+.score__m p{font-size:14px;color:rgba(244,239,229,.7);margin-top:8px;line-height:1.45}
+.award{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(201,164,108,.5);border-radius:999px;padding:10px 22px 10px 12px;margin-top:10px;transition:border-color .6s var(--ease),background .6s var(--ease)}
+.award:hover{border-color:var(--brass-2);background:rgba(201,164,108,.08)}
+.award i{width:34px;height:34px;border-radius:50%;background:var(--brass-2);display:grid;place-items:center;color:var(--green)}
+.award i svg{width:18px;height:18px}
+.award b{font-family:var(--serif);font-size:20px;font-weight:600;font-style:italic;color:var(--brass-2)}
+.award span{display:block;font-size:12px;color:rgba(244,239,229,.65)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-l)}
+.fact{padding:30px 28px 30px 0;border-bottom:1px solid var(--line-l)}
+.fact:nth-child(odd){border-right:1px solid var(--line-l)}
+.fact:nth-child(even){padding-left:28px;padding-right:0}
+.fact__i{width:38px;height:38px;color:var(--brass-2);margin-bottom:16px}
+.fact h3{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.1;margin-bottom:8px}
+.fact p{font-size:14.5px;color:rgba(244,239,229,.7)}
+
+/* steps & form */
+.book__grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.steps{margin-top:44px;counter-reset:s}
+.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step__n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--brass);font-style:italic}
+.step h3{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--green);line-height:1.1;margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:15px}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:40px;box-shadow:0 40px 80px -50px rgba(17,48,31,.35)}
+.form h3{font-family:var(--serif);font-weight:500;font-size:36px;color:var(--green);line-height:1.05}
+.form>p{color:var(--muted);font-size:14.5px;margin:10px 0 26px}
+.fld{display:block;margin-bottom:16px}
+.fld span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;height:52px;border:1px solid var(--line);background:var(--ivory);border-radius:12px;padding:0 16px;font-size:16px;outline:none;transition:border-color .5s var(--ease),background .5s var(--ease);appearance:none;-webkit-appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2311301f' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.fld textarea{height:96px;padding:14px 16px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.chips label span{display:inline-block;font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-2);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ivory);margin:0;transition:all .5s var(--ease)}
+.chips input:checked+span{background:var(--green);color:var(--paper);border-color:var(--green)}
+.form .btn{width:100%;margin-top:8px}
+.form__ok{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;background:rgba(40,92,67,.1);border:1px solid rgba(40,92,67,.3);color:var(--green);font-size:14.5px;line-height:1.5}
+.form__ok.on{display:block;animation:fade .8s var(--ease)}
+.form small{display:block;margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* contacts */
+.cont{background:var(--sand)}
+.cont__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:0;border-radius:28px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.cont__info{padding:56px 52px}
+.cont__info .h2{font-size:clamp(36px,4vw,56px)}
+.cl{margin-top:34px;border-top:1px solid var(--line)}
+.cl__r{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.cl__r dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.cl__r dd b{font-weight:600}
+.cl__r dd a{border-bottom:1px solid rgba(17,48,31,.25)}
+.cl__r dd small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cont__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.map{position:relative;background:var(--green);min-height:520px;overflow:hidden}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:62%;top:62%;transform:translate(-50%,-100%);z-index:2;text-align:center}
+.pin__d{width:20px;height:20px;border-radius:50%;background:var(--brass-2);margin:0 auto;box-shadow:0 0 0 8px rgba(201,164,108,.25),0 0 0 18px rgba(201,164,108,.1)}
+.pin__l{margin-top:16px;background:var(--paper);color:var(--green);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.pin__l b{font-family:var(--serif);font-size:19px;font-weight:600;display:block}
+.map__a{position:absolute;left:24px;bottom:24px;z-index:2}
+.map__lbl{position:absolute;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,229,.5);font-weight:600}
+
+/* footer */
+.ftr{background:var(--green);color:rgba(244,239,229,.75);padding:56px 0 40px}
+.ftr__in{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.ftr .mark__n{color:var(--paper);font-size:34px}
+.ftr p{font-size:13.5px;margin-top:10px}
+.ftr__tw{margin-top:40px;padding-top:24px;border-top:1px solid var(--line-l);font-size:12.5px;color:rgba(244,239,229,.55);text-align:center}
+.ftr__tw a{color:#22e0c8}
+
+/* sticky mobile CTA */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.is-in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .wrap{padding:0 28px}
+  .nav{display:none}
+  .hero__grid{gap:40px}
+  .badge{left:-14px}
+  .seal{right:-8px}
+  .card--big,.card--dark{grid-column:span 12}
+  .card--c{grid-column:span 6}
+  .card--c:last-child{grid-column:span 12}
+  .menu__grid{grid-template-columns:1fr;gap:48px}
+  .menu__aside{position:static}
+  .menu__img{display:none}
+  .why__grid,.book__grid{grid-template-columns:1fr;gap:56px}
+  .cont__grid{grid-template-columns:1fr}
+  .map{min-height:380px}
+}
+@media (max-width:760px){
+  :root{--rib:34px}
+  .rib{font-size:11.5px;gap:8px;justify-content:space-between}
+  .rib .lg{display:none}
+  .rib a.rib__l{font-size:11px}
+  .rib .sm{display:inline}
+  .rib a.rib__b{padding:4px 10px;font-size:11.5px}
+  .wrap{padding:0 16px}
+  .hdr__in{height:62px}
+  .mark__n{font-size:24px}
+  .mark__s{display:none}
+  .hdr__tel{display:none}
+  .hero{padding:28px 0 56px}
+  .hero__grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:clamp(44px,12.4vw,60px);margin:16px 0 18px}
+  .hero__lead{font-size:16.5px}
+  .hero__ctas{margin:26px 0 30px}
+  .hero__ctas .btn{flex:1 1 100%}
+  .proof__i{padding-right:16px;margin-right:16px}
+  .proof__v{font-size:28px}
+  .proof__k{font-size:11.5px}
+  .hero__frame{border-radius:200px 200px 16px 16px;aspect-ratio:4/4.6}
+  .badge{left:12px;top:auto;bottom:86px;min-width:0;padding:12px 14px}
+  .badge__n{font-size:32px}
+  .seal{width:100px;height:100px;right:10px;bottom:auto;top:18px}
+  .seal span{font-size:12px}.seal span b{font-size:20px}
+  .tick__t span{font-size:20px;padding:14px 0}
+  .sec{padding:80px 0}
+  .sec__head{grid-template-columns:1fr;gap:18px;margin-bottom:40px}
+  .sec__intro{justify-self:start;font-size:16px}
+  .card--big{grid-template-columns:1fr}
+  .card--big .card__img{aspect-ratio:16/10}
+  .card--c,.card--c:last-child{grid-column:span 12}
+  .card{padding:28px 22px 24px}
+  .card--big{padding:0}
+  .card--big .card__body{padding:26px 22px 24px}
+  .card h3{font-size:30px}
+  .row{gap:10px;padding:16px 0}
+  .row__n{font-size:21px}
+  .row__p{font-size:21px}
+  .row__p span{font-size:14px}
+  .promo{grid-template-columns:1fr}
+  .score__n{font-size:120px}
+  .facts{grid-template-columns:1fr}
+  .fact,.fact:nth-child(even){padding:24px 0;border-right:0}
+  .fact:nth-child(odd){border-right:0}
+  .step{grid-template-columns:48px 1fr;gap:14px}
+  .step__n{font-size:36px}
+  .step h3{font-size:24px}
+  .form{padding:28px 20px;border-radius:22px}
+  .form h3{font-size:30px}
+  .cont__info{padding:36px 22px}
+  .cl__r{grid-template-columns:1fr;gap:4px}
+  .cont__btns .btn{flex:1 1 calc(50% - 10px);padding:0 14px}
+  .cont__btns .btn:first-child{flex-basis:100%}
+  .map{min-height:320px}
+  .map__lbl{display:none}
+  .ftr{padding:44px 0 110px}
+  .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,229,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .9s var(--ease)}
+  .mcta.on{transform:none}
+  .mcta .btn{flex:1;height:50px;padding:0 12px;font-size:14.5px}
+  .mcta .btn--o{flex:0 0 50px;padding:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero__frame img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rib" role="note">
+  <span class="rib__t"><span class="lg">Концепт главной страницы для «Garage Project (детейлинг, мойка, шиномонтаж)» от агентства TIDEWAY · не официальный сайт</span><span class="sm">Концепт · не официальный сайт</span></span>
+  <a class="rib__l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="rib__b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="mark" aria-label="Garage Project — на главную">
+      <span class="mark__n">Garage <i>Project</i></span>
+      <span class="mark__s">Хамовники</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#why">Почему мы</a>
+      <a href="#book">Запись</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr__cta">
+      <a class="hdr__tel" href="tel:+79851439393">+7 985 143-93-93</a>
+      <a class="btn btn--g btn--sm" href="https://wa.me/79851439393" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow rv">Детейлинг · мойка · шиномонтаж</span>
+      <h1 class="rv d1">Машина, к&nbsp;которой хочется <em>прикоснуться</em></h1>
+      <p class="hero__lead rv d2">Оклейка плёнкой, полировка, керамика, химчистка салона и бережная мойка — в&nbsp;одном гараже на&nbsp;<b>Льва Толстого,&nbsp;16</b>, в&nbsp;нескольких минутах пешком от&nbsp;метро «Парк культуры».</p>
+      <div class="hero__ctas rv d3">
+        <a class="btn btn--g" href="https://wa.me/79851439393" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+          Записаться в WhatsApp
+        </a>
+        <a class="btn btn--o" href="tel:+79851439393">+7 985 143-93-93</a>
+      </div>
+      <div class="proof rv d4">
+        <div class="proof__i"><div class="proof__v">4,9 <small>★</small></div><div class="proof__k">рейтинг на<br>Яндекс Картах</div></div>
+        <div class="proof__i"><div class="proof__v">207</div><div class="proof__k">оценок<br>и 123 отзыва</div></div>
+        <div class="proof__i"><div class="proof__v">3 в 1</div><div class="proof__k">детейлинг, мойка<br>и шиномонтаж</div></div>
+      </div>
+    </div>
+    <div class="hero__art rv d2">
+      <div class="hero__frame" id="heroFrame">
+        <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1600&q=70&auto=format" alt="Мойка тёмного автомобиля: струи воды на кузове" fetchpriority="high">
+        <div class="hero__cap"><div><b>Пять комплексов мойки</b>с&nbsp;двухфазной очисткой кузова</div></div>
+      </div>
+      <div class="badge">
+        <div class="badge__r"><span class="badge__n">4,9</span>
+          <span class="stars" aria-label="5 звёзд">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg>
+          </span></div>
+        <div class="badge__t">207 оценок на Яндекс Картах</div>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 128 128"><defs><path id="c" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Manrope,sans-serif" font-size="9.2" font-weight="700" letter-spacing="2.4" fill="#c9a46c"><textPath href="#c">МОЙКА · ДЕТЕЙЛИНГ · ШИНОМОНТАЖ · ХАМОВНИКИ ·</textPath></text></svg>
+        <span>Льва<br>Толстого<b>16</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true">
+  <div class="tick__t">
+    <span>Защитная плёнка</span><span>Цветная и матовая плёнка</span><span>Абразивная полировка</span><span>Керамика</span><span>Кварцевое покрытие</span><span>Твёрдый воск</span><span>Антидождь</span><span>Химчистка салона</span><span>Сухой туман</span><span>Озонация</span><span>Химчистка дисков</span><span>Детейлинг-комплекс</span>
+    <span>Защитная плёнка</span><span>Цветная и матовая плёнка</span><span>Абразивная полировка</span><span>Керамика</span><span>Кварцевое покрытие</span><span>Твёрдый воск</span><span>Антидождь</span><span>Химчистка салона</span><span>Сухой туман</span><span>Озонация</span><span>Химчистка дисков</span><span>Детейлинг-комплекс</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <span class="eyebrow rv">Услуги</span>
+        <h2 class="h2 rv d1">Всё, что нужно машине,&nbsp;— <em>под одной крышей</em></h2>
+      </div>
+      <p class="sec__intro rv d2">От&nbsp;мойки по&nbsp;дороге с&nbsp;работы до&nbsp;полной оклейки кузова. Не&nbsp;нужно ездить по&nbsp;разным сервисам: детейлинг, мойка и&nbsp;шиномонтаж работают в&nbsp;одном месте.</p>
+    </div>
+
+    <div class="svc">
+      <article class="card card--big rv">
+        <div class="card__img"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=1200&q=70&auto=format" alt="Мастер наносит защитную плёнку на фару автомобиля" loading="lazy"></div>
+        <div class="card__body">
+          <span class="card__n">01</span>
+          <h3>Оклейка плёнкой</h3>
+          <p>Защитные, цветные, матовые и глянцевые плёнки. Полная оклейка или только зоны риска — капот, бампер, крылья, оптика, пороги.</p>
+          <div class="tags"><span>Полная оклейка</span><span>Зоны риска</span><span>Оптика</span><span>Антихром</span></div>
+          <div class="card__p">Стоимость <b>после осмотра</b></div>
+        </div>
+      </article>
+
+      <article class="card card--dark rv d1">
+        <span class="card__n">02</span>
+        <h3>Полировка и защитные покрытия</h3>
+        <p>Абразивная полировка убирает царапины, а керамика, кварц или твёрдый воск сохраняют блеск надолго.</p>
+        <div class="tags"><span>Абразивная полировка</span><span>Керамика</span><span>Кварц</span><span>Твёрдый воск</span><span>Антидождь</span></div>
+        <div class="card__p">Твёрдый воск <b>от 5 000 ₽</b></div>
+      </article>
+
+      <article class="card card--c rv">
+        <span class="card__n">03</span>
+        <h3>Салон</h3>
+        <p>Химчистка сидений, руля, торпеды и карт дверей, сухой туман и озонация против запахов.</p>
+        <div class="tags"><span>Химчистка</span><span>Сухой туман</span><span>Озонация</span><span>Кондиционер кожи</span><span>Удаление шерсти</span></div>
+        <div class="card__p">Уборка салона <b>от 1 500 ₽</b></div>
+      </article>
+
+      <article class="card card--c rv d1">
+        <span class="card__n">04</span>
+        <h3>Мойка</h3>
+        <p>Пять комплексов мойки с&nbsp;двухфазной очисткой кузова. Отдельно&nbsp;— двигатель, днище, стёкла и&nbsp;колёсные арки.</p>
+        <div class="tags"><span>Комплексная</span><span>Двигатель</span><span>Днище</span><span>Стёкла</span><span>Бесконтактная сушка</span></div>
+        <div class="card__p">Комплексная мойка <b>от 3 300 ₽</b></div>
+      </article>
+
+      <article class="card card--c rv d2">
+        <span class="card__n">05</span>
+        <h3>Колёса и шиномонтаж</h3>
+        <p>Сезонная переобувка, химчистка дисков и&nbsp;чернение резины&nbsp;— пока машина на&nbsp;мойке или детейлинге.</p>
+        <div class="tags"><span>Шиномонтаж</span><span>Химчистка дисков</span><span>Чернение резины</span></div>
+        <div class="card__p">Химчистка дисков <b>400 ₽</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="sec menu" id="prices">
+  <div class="wrap menu__grid">
+    <aside class="menu__aside">
+      <span class="eyebrow rv">Прейскурант</span>
+      <h2 class="h2 rv d1">Цены <em>открыто</em>, без&nbsp;звонка и&nbsp;уточнений</h2>
+      <p class="rv d2">Основные услуги и&nbsp;их&nbsp;стоимость сразу, чтобы вы&nbsp;могли спланировать визит. Оклейку, полировку, керамику и&nbsp;химчистку салона считаем после осмотра автомобиля.</p>
+      <a class="btn btn--g rv d3" href="https://wa.me/79851439393" target="_blank" rel="noopener">Уточнить цену для своей машины</a>
+      <div class="menu__img rv d3"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1200&q=70&auto=format" alt="Ручная мойка автомобиля с пеной" loading="lazy"></div>
+    </aside>
+    <div>
+      <div class="mcol rv">
+        <h4>Мойка</h4>
+        <div class="row"><div class="row__n">Комплексная мойка<small>пять комплексов с двухфазной очисткой</small></div><div class="row__d"></div><div class="row__p">от 3 300 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Детейлинг-комплекс</div><div class="row__d"></div><div class="row__p">от 7 000 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Мойка кузова, ковриков и порогов</div><div class="row__d"></div><div class="row__p">от 2 200 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Мойка днища</div><div class="row__d"></div><div class="row__p">от 2 000 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Мойка двигателя</div><div class="row__d"></div><div class="row__p">от 5 000 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Ручная мойка одной арки</div><div class="row__d"></div><div class="row__p">300 <span>₽</span></div></div>
+      </div>
+      <div class="mcol rv">
+        <h4>Салон</h4>
+        <div class="row"><div class="row__n">Уборка салона</div><div class="row__d"></div><div class="row__p">от 1 500 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Сухой туман<small>или озонация салона — та же цена</small></div><div class="row__d"></div><div class="row__p">2 000 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Кондиционер кожи</div><div class="row__d"></div><div class="row__p">от 1 100 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Удаление шерсти</div><div class="row__d"></div><div class="row__p">500 <span>₽</span></div></div>
+      </div>
+      <div class="mcol rv">
+        <h4>Защитные покрытия</h4>
+        <div class="row"><div class="row__n">Покрытие твёрдым воском</div><div class="row__d"></div><div class="row__p">от 5 000 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Антидождь</div><div class="row__d"></div><div class="row__p">от 3 500 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Кварцевое покрытие</div><div class="row__d"></div><div class="row__p">от 800 <span>₽</span></div></div>
+        <div class="row"><div class="row__n">Химчистка дисков</div><div class="row__d"></div><div class="row__p">400 <span>₽</span></div></div>
+      </div>
+      <p class="note rv">Цены&nbsp;— по&nbsp;каталогу компании в&nbsp;Яндекс Бизнесе, «от»&nbsp;— для автомобилей 1&nbsp;класса. Итоговая стоимость зависит от&nbsp;класса автомобиля (1–4) и&nbsp;объёма работ.</p>
+
+      <div class="promo">
+        <div class="promo__i rv"><small>Акция</small><b>Абразивная полировка + керамика</b><p>В подарок — мойка днища и кондиционер для кожи салона.</p></div>
+        <div class="promo__i rv d1"><small>Акция</small><b>Оклейка зон риска</b><p>В подарок — мойка днища, мойка двигателя и кондиционер кожи.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap why__grid">
+    <div>
+      <span class="eyebrow rv">Почему Garage Project</span>
+      <h2 class="h2 rv d1">Рейтинг, который <em>заслужен</em> работой</h2>
+      <div class="score rv d2">
+        <div class="score__n">4,9</div>
+        <div class="score__m">
+          <span class="stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+          <p>207 оценок и 123 отзыва<br>на Яндекс Картах</p>
+        </div>
+      </div>
+      <a class="award rv d3" href="https://yandex.ru/maps/org/231876995894/" target="_blank" rel="noopener">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>
+        <div><b>Читать отзывы</b><span>на Яндекс Картах ↗</span></div>
+      </a>
+    </div>
+    <div class="facts">
+      <div class="fact rv">
+        <svg class="fact__i" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M5 16h30M13 9v22M27 9v22"/></svg>
+        <h3>Три сервиса в одном месте</h3>
+        <p>Детейлинг, мойка и&nbsp;шиномонтаж&nbsp;— машину можно оставить один раз и&nbsp;забрать готовой.</p>
+      </div>
+      <div class="fact rv d1">
+        <svg class="fact__i" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 35s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19Z"/><circle cx="20" cy="16" r="4"/></svg>
+        <h3>Рядом с «Парком культуры»</h3>
+        <p>Льва Толстого,&nbsp;16&nbsp;— удобно оставить машину и&nbsp;дойти до&nbsp;метро пешком.</p>
+      </div>
+      <div class="fact rv">
+        <svg class="fact__i" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 26v-5l4-8h22l4 8v5H5Z"/><path d="M5 21h30"/><circle cx="12" cy="29" r="3"/><circle cx="28" cy="29" r="3"/></svg>
+        <h3>Цены по классу авто</h3>
+        <p>В&nbsp;прейскуранте&nbsp;— отдельные цены для автомобилей 1–4&nbsp;класса, так что стоимость понятна заранее.</p>
+      </div>
+      <div class="fact rv d1">
+        <svg class="fact__i" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 5 8 10v9c0 8 5.5 13.5 12 16 6.5-2.5 12-8 12-16v-9L20 5Z"/><path d="m15 20 4 4 7-8"/></svg>
+        <h3>Подарки к&nbsp;комплексам</h3>
+        <p>К&nbsp;полировке с&nbsp;керамикой и&nbsp;к&nbsp;оклейке зон риска&nbsp;— мойка днища и&nbsp;кондиционер кожи в&nbsp;подарок.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec" id="book">
+  <div class="wrap book__grid">
+    <div>
+      <span class="eyebrow rv">Как записаться</span>
+      <h2 class="h2 rv d1">Запись <em>за&nbsp;минуту</em>&nbsp;— в&nbsp;привычном мессенджере</h2>
+      <div class="steps">
+        <div class="step rv"><div class="step__n">i</div><div><h3>Напишите нам</h3><p>В WhatsApp, Telegram или позвоните. Укажите марку автомобиля и что хотите сделать.</p></div></div>
+        <div class="step rv d1"><div class="step__n">ii</div><div><h3>Согласуем время и цену</h3><p>Подберём удобный слот. Для детейлинга и оклейки — пригласим на осмотр и назовём точную стоимость.</p></div></div>
+        <div class="step rv d2"><div class="step__n">iii</div><div><h3>Приезжайте</h3><p>Льва Толстого, 16. Оставьте машину и заберите её чистой — или подождите на месте.</p></div></div>
+      </div>
+    </div>
+
+    <form class="form rv d2" id="bookForm" novalidate>
+      <h3>Онлайн-запись</h3>
+      <p>Оставьте контакты — перезвоним и подтвердим время.</p>
+      <label class="fld"><span>Имя</span><input type="text" name="name" autocomplete="off" placeholder="Как к вам обращаться"></label>
+      <label class="fld"><span>Телефон</span><input type="tel" name="phone" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+      <div class="fld"><span>Услуга</span>
+        <div class="chips">
+          <label><input type="radio" name="svc" value="wash" checked><span>Мойка</span></label>
+          <label><input type="radio" name="svc" value="detail"><span>Полировка / покрытия</span></label>
+          <label><input type="radio" name="svc" value="film"><span>Оклейка плёнкой</span></label>
+          <label><input type="radio" name="svc" value="interior"><span>Химчистка салона</span></label>
+          <label><input type="radio" name="svc" value="tires"><span>Шиномонтаж</span></label>
+        </div>
+      </div>
+      <label class="fld"><span>Автомобиль и пожелания</span><textarea name="msg" placeholder="Марка, модель, удобное время"></textarea></label>
+      <button class="btn btn--g" type="submit">Отправить заявку</button>
+      <div class="form__ok" id="formOk" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</div>
+      <small>Или сразу напишите в <a href="https://wa.me/79851439393" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">WhatsApp</a> · <a href="https://t.me/GarageProjectMsk1" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Telegram</a></small>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec cont" id="contacts">
+  <div class="wrap">
+    <div class="cont__grid rv">
+      <div class="cont__info">
+        <span class="eyebrow">Контакты</span>
+        <h2 class="h2">Ждём в <em>Хамовниках</em></h2>
+        <dl class="cl">
+          <div class="cl__r"><dt>Адрес</dt><dd><b>Москва, ул. Льва Толстого, 16</b><small>рядом с метро «Парк культуры»</small></dd></div>
+          <div class="cl__r"><dt>Телефон</dt><dd><a href="tel:+79851439393"><b>+7 (985) 143-93-93</b></a></dd></div>
+          <div class="cl__r"><dt>Часы</dt><dd>Уточняйте по&nbsp;телефону или в&nbsp;мессенджере</dd></div>
+          <div class="cl__r"><dt>Мессенджеры</dt><dd><a href="https://wa.me/79851439393" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/GarageProjectMsk1" target="_blank" rel="noopener">Telegram</a></dd></div>
+        </dl>
+        <div class="cont__btns">
+          <a class="btn btn--g" href="https://wa.me/79851439393" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn btn--o" href="https://t.me/GarageProjectMsk1" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn--o" href="tel:+79851439393">Позвонить</a>
+        </div>
+      </div>
+      <div class="map" aria-label="Схема расположения">
+        <svg class="m" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="rgba(244,239,229,.05)"/></pattern></defs>
+          <rect width="600" height="520" fill="url(#g)"/>
+          <path d="M-20 470 C120 430 160 360 260 380 S470 470 640 400" fill="none" stroke="rgba(201,164,108,.22)" stroke-width="34"/>
+          <g fill="none" stroke="rgba(244,239,229,.16)" stroke-width="10" stroke-linecap="round">
+            <path d="M-20 120 L640 230"/>
+            <path d="M140 -20 L360 540"/>
+            <path d="M520 -20 L420 380"/>
+          </g>
+          <g fill="none" stroke="rgba(244,239,229,.09)" stroke-width="4">
+            <path d="M-20 250 L640 330"/><path d="M60 -20 L240 540"/><path d="M-20 40 L640 140"/><path d="M420 -20 L560 540"/>
+          </g>
+          <circle cx="210" cy="152" r="9" fill="none" stroke="#c9a46c" stroke-width="2"/>
+          <text x="226" y="148" fill="rgba(244,239,229,.7)" font-family="Manrope,sans-serif" font-size="12" font-weight="600">М Парк культуры</text>
+          <path d="M218 160 C270 200 330 260 370 314" fill="none" stroke="#c9a46c" stroke-width="2" stroke-dasharray="3 6"/>
+        </svg>
+        <span class="map__lbl map__river" style="left:8%;top:80%">Москва-река</span>
+        <span class="map__lbl" style="right:6%;top:30%">ул. Льва Толстого</span>
+        <div class="pin"><div class="pin__l"><b>Garage Project</b>Льва Толстого, 16</div><div class="pin__d" style="margin-top:12px"></div></div>
+        <a class="btn btn--b btn--sm map__a" href="https://yandex.ru/maps/org/231876995894/" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__in">
+      <div>
+        <div class="mark"><span class="mark__n">Garage <i>Project</i></span></div>
+        <p>Детейлинг, оклейка плёнкой, мойка и шиномонтаж · Москва, ул. Льва Толстого, 16</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn--ol btn--sm" href="tel:+79851439393">+7 985 143-93-93</a>
+        <a class="btn btn--b btn--sm" href="https://wa.me/79851439393" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="ftr__tw">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="btn btn--o" href="tel:+79851439393" aria-label="Позвонить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+  </a>
+  <a class="btn btn--g" href="https://wa.me/79851439393" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr'),m=document.getElementById('mcta');
+  function onS(){var y=window.scrollY||0;hdr.classList.toggle('is-s',y>8);m.classList.toggle('on',y>420)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  var els=document.querySelectorAll('.rv, #heroFrame');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('is-in')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)});}
+  var f=document.getElementById('bookForm'),ok=document.getElementById('formOk');
+  f.addEventListener('submit',function(e){e.preventDefault();ok.classList.remove('on');void ok.offsetWidth;ok.classList.add('on');});
+})();
+</script>
+</body>
+</html>

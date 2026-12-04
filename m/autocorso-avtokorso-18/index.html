@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AutoCorso (Автокорсо) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для центра кузовного ремонта AutoCorso. Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#0c0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0b; --bg2:#131312; --bg3:#1a1a18; --line:#2b2a27; --line2:#3a3934;
+  --ink:#f3f1ea; --mute:#a9a69c; --dim:#8a877d;
+  --y:#ffd31a; --y2:#ffe35c; --yink:#121100;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:66px;
+  --disp:"Unbounded",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--rib) + 72px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+@media(min-width:1200px){.wrap{padding:0 48px}}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.rib{position:fixed;top:0;left:0;right:0;z-index:100;background:#06101c;color:#cfe9e6;font:500 11.5px/1.35 var(--body);border-bottom:1px solid rgba(34,224,200,.25)}
+.rib .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+.rib p{min-width:0;flex:1}
+.rib p b{color:#fff;font-weight:600}
+.rib .r-act{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:5px;flex-shrink:0}
+.rib a.l{color:#22e0c8;text-decoration:underline;text-underline-offset:2px}
+.rib a.b{background:#22e0c8;color:#06101c;font-weight:700;padding:4px 10px;border-radius:3px;transition:background .3s}
+.rib a.b:hover{background:#5ff0dc}
+@media(min-width:900px){.rib{font-size:12px}.rib .wrap{padding-top:6px;padding-bottom:6px}.rib p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rib .r-act{flex-direction:row;align-items:center;gap:14px}}
+
+@media(min-width:900px){:root{--rib:35px}}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:var(--rib);z-index:90;background:rgba(12,12,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body{padding-top:var(--rib)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px/1 var(--disp);letter-spacing:.02em}
+.logo i{display:block;width:14px;height:26px;background:var(--y);transform:skewX(-16deg)}
+.logo span em{font-style:normal;color:var(--y)}
+.nav ul{display:none;list-style:none;gap:28px;font-size:14px;color:var(--mute)}
+.nav ul a{transition:color .3s}
+.nav ul a:hover{color:var(--ink)}
+.nav .tel{display:none;font:600 15px/1 var(--body);letter-spacing:.01em}
+.nav .tel small{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+.nav .nbtn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--yink);font-weight:700;font-size:14px;padding:11px 16px;border-radius:2px}
+@media(min-width:1000px){.nav ul{display:flex}.nav .tel{display:block}}
+.nav .right{display:flex;align-items:center;gap:22px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;font-weight:700;font-size:16px;border-radius:2px;transition:transform .5s var(--ease),background .3s,border-color .3s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.btn-y{background:var(--y);color:var(--yink)}
+.btn-y:hover{background:var(--y2);transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--line2);color:var(--ink)}
+.btn-o:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - var(--rib) - 64px);display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.06);animation:heroIn 1.4s var(--ease) forwards;filter:saturate(.7) contrast(1.05)}
+@keyframes heroIn{to{transform:scale(1)}}
+@media(max-width:899px){.hero-img img{object-position:78% 62%}}
+.hero-img::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(12,12,11,.55) 0%,rgba(12,12,11,.35) 30%,rgba(12,12,11,.92) 78%,var(--bg) 100%)}
+@media(min-width:900px){.hero-img::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(12,12,11,.92) 30%,rgba(12,12,11,.35) 62%,rgba(12,12,11,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}}
+.hero .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:48px;padding-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--y);flex-shrink:0}
+@media(max-width:599px){.eyebrow .hm{display:none}}
+.hero h1{font:800 clamp(44px,12.5vw,128px)/.92 var(--disp);letter-spacing:-.035em;margin:18px 0 22px;text-transform:uppercase}
+.hero h1 .y{color:var(--y);display:inline-block;position:relative}
+.hero .lead{max-width:560px;font-size:clamp(17px,1.6vw,20px);color:#dcd9cf;line-height:1.5}
+.hero .lead b{color:var(--ink);font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .cta .btn{flex:1 1 auto}
+@media(min-width:600px){.hero .cta .btn{flex:0 0 auto}}
+.stats{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(12,12,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(2,1fr);padding:0}
+.stats .wrap>div{padding:18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap>div:nth-child(2n){border-right:0}
+.stats .wrap>div:nth-child(n+3){border-bottom:0}
+.stats b{display:block;font:700 clamp(22px,3vw,34px)/1 var(--disp);letter-spacing:-.02em}
+.stats b em{font-style:normal;color:var(--y)}
+.stats span{display:block;font-size:13px;color:var(--mute);margin-top:8px;line-height:1.35}
+@media(min-width:900px){
+  .stats .wrap{grid-template-columns:repeat(4,1fr);padding:0 32px}
+  .stats .wrap>div{padding:26px 32px;border-bottom:0}
+  .stats .wrap>div:nth-child(2n){border-right:1px solid var(--line)}
+  .stats .wrap>div:first-child{padding-left:0}
+  .stats .wrap>div:last-child{border-right:0}
+}
+@media(min-width:1200px){.stats .wrap{padding:0 48px}.stats .wrap>div{padding:30px 40px}.stats .wrap>div:first-child{padding-left:0}}
+
+/* ---------- ticker ---------- */
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--y);color:var(--yink)}
+.ticker .track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font:700 14px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:16px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span::after{content:"";width:8px;height:8px;background:var(--yink);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:84px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.sec{padding:120px 0}}
+.sec-head{display:grid;gap:18px;margin-bottom:44px}
+@media(min-width:900px){.sec-head{grid-template-columns:1.3fr 1fr;gap:18px 48px;align-items:end;margin-bottom:64px}}
+.num{font:500 13px/1 var(--mono);color:var(--y);letter-spacing:.06em}
+h2{font:800 clamp(32px,4.6vw,58px)/1.02 var(--disp);letter-spacing:-.03em;text-transform:uppercase;margin-top:14px}
+.sec-head p{color:var(--mute);font-size:17px;max-width:520px}
+
+/* ---------- gauge ---------- */
+.gauge{display:grid;gap:40px}
+@media(min-width:900px){.gauge{grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}}
+.gauge-card{border:1px solid var(--line);background:var(--bg2);padding:26px 20px;position:relative}
+@media(min-width:600px){.gauge-card{padding:36px}}
+.gauge-card .tag{position:absolute;top:-1px;right:-1px;background:var(--y);color:var(--yink);font:700 11px/1 var(--disp);letter-spacing:.08em;padding:8px 10px;text-transform:uppercase}
+.meter{margin-top:22px}
+.meter:first-of-type{margin-top:6px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:10px;gap:12px}
+.meter .lbl b{color:var(--ink);font-weight:600}
+.bar{height:46px;border:1px solid var(--line2);position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 9.9%,rgba(255,255,255,.05) 9.9% 10%)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4d4b45,#8f8b7f);transition:width 1.4s var(--ease)}
+.bar.y i{background:repeating-linear-gradient(-45deg,var(--y) 0 14px,#f2c400 14px 28px)}
+.gauge-card.in .bar i{width:72%}
+.eq{display:flex;align-items:center;gap:12px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line2);font-size:14px;color:var(--mute)}
+.eq b{font:700 26px/1 var(--disp);color:var(--y)}
+.gauge-text h3{font:700 clamp(22px,2.6vw,30px)/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:18px}
+.gauge-text p{color:#cbc8be;margin-bottom:14px;font-size:17px}
+.checks{list-style:none;margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks li b{font:500 12px/1.9 var(--mono);color:var(--y);flex-shrink:0;width:28px}
+
+/* ---------- configurator ---------- */
+.conf{display:grid;gap:28px}
+@media(min-width:1000px){.conf{grid-template-columns:1.45fr 1fr;gap:40px;align-items:start}}
+.stage{border:1px solid var(--line);background:
+  linear-gradient(var(--bg2),var(--bg2)) padding-box;position:relative;padding:18px 12px 14px}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.35;pointer-events:none}
+.stage-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;padding:0 6px;flex-wrap:wrap}
+.stage-top small{font:500 11px/1.3 var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.mode{display:inline-flex;border:1px solid var(--line2);padding:3px;gap:3px;background:var(--bg)}
+.mode button{font-size:13px;font-weight:600;padding:8px 12px;color:var(--mute);border-radius:1px;transition:background .3s,color .3s}
+.mode button[aria-pressed="true"]{background:var(--y);color:var(--yink)}
+.car{position:relative;width:100%;height:auto;display:block;margin-top:6px}
+.car .p{fill:#1f1f1d;stroke:#4a4842;stroke-width:2;cursor:pointer;transition:fill .45s var(--ease),stroke .3s}
+.car .p:hover{fill:#2c2b27;stroke:var(--y)}
+.car .p.on{fill:var(--y);stroke:var(--y)}
+.car .p:focus{outline:none}
+.car .p:focus-visible{stroke:#fff;stroke-width:3}
+.car .gl{fill:#0a0d10;stroke:#3a3934;stroke-width:2;pointer-events:none}
+.car .wh{fill:#050505;pointer-events:none}
+.car .ln{stroke:#3a3934;stroke-width:1.5;fill:none;pointer-events:none;stroke-dasharray:4 6}
+.car text{font:500 15px var(--mono);fill:var(--dim);letter-spacing:.08em;pointer-events:none}
+.hint{position:relative;font-size:13px;color:var(--dim);text-align:center;margin-top:8px}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:14px 2px 4px}
+.chips button{border:1px solid var(--line2);background:var(--bg);font-size:13px;font-weight:500;padding:8px 11px;border-radius:2px;color:#d6d3c9;transition:background .3s,color .3s,border-color .3s}
+.chips button[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:var(--yink);font-weight:600}
+.hint .hmb{display:none}
+@media(max-width:699px){.hint .hd{display:none}.hint .hmb{display:inline}}
+@media(min-width:700px){.chips{display:none}}
+.panel{border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column}
+.panel-h{padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.panel-h h3{font:700 20px/1.2 var(--disp);letter-spacing:-.01em}
+.panel-h p{font-size:14px;color:var(--mute);margin-top:6px}
+.sel{list-style:none;min-height:96px;max-height:300px;overflow:auto}
+@media(min-width:1000px){.sel{min-height:150px}}
+.sel li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 22px;border-bottom:1px solid var(--line);font-size:15px;animation:liIn .6s var(--ease)}
+@keyframes liIn{from{opacity:0;transform:translateY(6px)}}
+.sel li span{color:var(--ink);flex:1;min-width:0}
+.sel li b{font:600 15px/1 var(--body);white-space:nowrap}
+.sel li button{width:28px;height:28px;color:var(--dim);font-size:18px;line-height:1;flex-shrink:0}
+.sel li button:hover{color:var(--y)}
+.sel .empty{color:var(--dim);display:block;padding:28px 22px;border:0;font-size:14px}
+.total{padding:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line)}
+.total small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.total b{font:800 clamp(28px,3vw,36px)/1 var(--disp);letter-spacing:-.03em;color:var(--y);white-space:nowrap}
+.panel .btn{margin:18px 22px 10px}
+.panel .note{font-size:12.5px;color:var(--dim);padding:0 22px 20px;line-height:1.45}
+
+/* ---------- price list ---------- */
+.phead{margin-top:88px;margin-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.phead h3{font:800 clamp(24px,2.6vw,32px)/1.1 var(--disp);letter-spacing:-.02em;text-transform:uppercase}
+.phead p{font-size:14px;color:var(--mute)}
+.plist{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.plist{grid-template-columns:repeat(3,1fr);gap:0}}
+.pcol{padding:30px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.pcol{padding:0 32px;border-bottom:0;border-left:1px solid var(--line)}.pcol:first-child{padding-left:0;border-left:0}.pcol:last-child{padding-right:0}.pcol{padding-top:32px}}
+.pcol h3{font:700 15px/1.2 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.pcol h3::before{content:"";width:10px;height:10px;background:var(--y)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row span{color:#d6d3c9}
+.row b{font-weight:600;white-space:nowrap}
+.extra{display:grid;gap:12px;margin-top:40px}
+@media(min-width:700px){.extra{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.extra{grid-template-columns:repeat(4,1fr)}}
+.xcard{border:1px solid var(--line);padding:24px;background:var(--bg2);transition:border-color .4s,transform .6s var(--ease);display:flex;flex-direction:column}
+.xcard:hover{border-color:var(--line2);transform:translateY(-3px)}
+.xcard b{font:700 16px/1.25 var(--disp);display:block;margin-bottom:10px}
+.xcard p{font-size:14px;color:var(--mute)}
+.xcard em{display:block;font-style:normal;font:600 11px/1 var(--mono);color:var(--y);letter-spacing:.08em;text-transform:uppercase;margin-top:auto;padding-top:18px}
+
+/* ---------- why ---------- */
+.why{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:760px){.why{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.why{grid-template-columns:repeat(12,1fr)}}
+.wcell{background:var(--bg);padding:30px 22px;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+@media(min-width:600px){.wcell{padding:36px 32px}}
+.wcell .k{font:500 12px/1 var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.wcell .big{font:800 clamp(56px,7vw,96px)/.9 var(--disp);letter-spacing:-.04em}
+.wcell .big em{font-style:normal;color:var(--y)}
+.wcell h3{font:700 clamp(19px,1.7vw,22px)/1.22 var(--disp);letter-spacing:-.015em}
+.wcell p{color:var(--mute);font-size:15px;margin-top:10px}
+.w-rate{background:var(--y);color:var(--yink)}
+.w-rate .k,.w-rate p{color:rgba(18,17,0,.7)}
+.w-rate .big em{color:var(--yink)}
+.stars{display:flex;gap:4px;margin-top:12px}
+.stars svg{width:22px;height:22px}
+.w-img{padding:0;min-height:280px}
+.w-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.w-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,11,.9),rgba(12,12,11,0) 60%)}
+.w-img .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 28px}
+.asp{display:grid;gap:14px}
+.asp div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;color:var(--mute)}
+.asp div b{color:var(--ink);font-weight:600}
+.asp i{grid-column:1/-1;height:4px;background:var(--line);position:relative}
+.asp i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--y);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
+.in .asp i::after,.asp.in i::after{transform:scaleX(1)}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brands span{border:1px solid var(--line2);padding:7px 11px;font:600 12px/1 var(--mono);letter-spacing:.06em}
+@media(min-width:1100px){
+  .c5{grid-column:span 5}.c7{grid-column:span 7}.c4{grid-column:span 4}.c8{grid-column:span 8}.c6{grid-column:span 6}
+}
+
+/* ---------- steps ---------- */
+.steps-wrap{display:grid;gap:40px}
+@media(min-width:1000px){.steps-wrap{grid-template-columns:1fr 1fr;gap:64px}}
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:800 34px/1 var(--disp);color:var(--y);grid-row:span 2;letter-spacing:-.04em}
+.steps h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em}
+.steps p{color:var(--mute);font-size:15px}
+.form{border:1px solid var(--line);background:var(--bg2);padding:26px 20px;align-self:start;position:relative}
+@media(min-width:600px){.form{padding:36px}}
+.form h3{font:700 24px/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:6px}
+.form>p{color:var(--mute);font-size:15px;margin-bottom:22px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:16px;padding:14px 14px;border-radius:2px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.fld textarea{min-height:92px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--y)}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.two{display:grid;gap:0 12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.form .btn{width:100%;margin-top:6px}
+.form small{display:block;color:var(--dim);font-size:12.5px;margin-top:12px}
+.toast{display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--y);color:var(--ink);font-size:14.5px;background:rgba(255,211,26,.07)}
+.toast.show{display:block;animation:liIn .6s var(--ease)}
+
+/* ---------- contacts ---------- */
+.ct{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:900px){.ct{grid-template-columns:1.1fr 1fr}}
+.ct-info{background:var(--bg);padding:30px 22px;display:grid;gap:26px}
+@media(min-width:600px){.ct-info{padding:44px 40px}}
+.ct-info .k{font:500 12px/1 var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.ct-info .v{font:700 clamp(20px,2.4vw,28px)/1.2 var(--disp);letter-spacing:-.02em}
+.ct-info .v a{border-bottom:2px solid var(--y)}
+.ct-info .s{color:var(--mute);font-size:14.5px;margin-top:6px}
+.ct-btns{display:grid;gap:10px}
+@media(min-width:520px){.ct-btns{grid-template-columns:1fr 1fr}}
+.ct-btns .btn{width:100%}
+.mapbox{background:#10100f;position:relative;min-height:340px;overflow:hidden;display:block}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .pin{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:0;z-index:2}
+.mapbox .pin b{background:var(--y);color:var(--yink);font:700 13px/1 var(--disp);padding:10px 12px;white-space:nowrap;letter-spacing:.02em}
+.mapbox .pin i{width:2px;height:34px;background:var(--y)}
+.mapbox .pin s{width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 8px rgba(255,211,26,.18)}
+.mapbox .open{position:absolute;right:16px;bottom:16px;z-index:2;background:var(--bg);border:1px solid var(--line2);padding:12px 14px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;transition:border-color .3s}
+.mapbox:hover .open{border-color:var(--y)}
+
+/* ---------- footer ---------- */
+footer{padding:44px 0 120px;color:var(--dim);font-size:13.5px}
+@media(min-width:900px){footer{padding-bottom:44px}}
+footer .wrap{display:grid;gap:18px}
+@media(min-width:900px){footer .wrap{grid-template-columns:1fr auto;align-items:center}}
+footer .tw{color:var(--mute)}
+footer .logo{color:var(--ink)}
+footer .tw a{color:#22e0c8}
+
+/* ---------- mobile sticky CTA ---------- */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .8s var(--ease)}
+.mcta.show{transform:none}
+.mcta .btn{min-height:50px;font-size:15px;padding:0 12px}
+@media(min-width:900px){.mcta{display:none}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero-img img{transform:none}
+  .gauge-card .bar i{width:72%}
+  .asp i::after{transform:scaleX(1)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="rib" role="note">
+  <div class="wrap">
+    <p>Концепт главной страницы для <b>«AutoCorso (Автокорсо)»</b> от агентства TIDEWAY · не официальный сайт</p>
+    <div class="r-act">
+      <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+      <a class="b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AutoCorso — на главную"><i></i><span>AUTO<em>CORSO</em></span></a>
+    <ul>
+      <li><a href="#podpribor">Под прибор</a></li>
+      <li><a href="#prices">Цены</a></li>
+      <li><a href="#why">Почему мы</a></li>
+      <li><a href="#booking">Запись</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="right">
+      <a class="tel" href="tel:+74951200261"><small>Ежедневно 10:00–20:00</small>+7 (495) 120-02-61</a>
+      <a class="nbtn" href="https://wa.me/79150918115" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=1600&q=70&auto=format" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="eyebrow rv"><span>Кузовной ремонт и покраска · <span class="hm">Москва, </span>Кунцево</span></span>
+    <h1 class="rv d1">Красим<br><span class="y">под прибор</span></h1>
+    <p class="lead rv d2">Толщиномер не отличит перекрашенную деталь от заводской. <b>Стапель Celette, камера SAICO, материалы RM</b> — и честный прайс на каждую деталь прямо на сайте.</p>
+    <div class="cta rv d3">
+      <a class="btn btn-y" href="https://wa.me/79150918115" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+        Прислать фото повреждений
+      </a>
+      <a class="btn btn-o" href="#prices">Рассчитать стоимость</a>
+    </div>
+  </div>
+  <div class="stats"><div class="wrap">
+    <div class="rv"><b>5.0<em>★</em></b><span>рейтинг на Яндекс Картах</span></div>
+    <div class="rv d1"><b>315</b><span>оценок и 223 отзыва</span></div>
+    <div class="rv d2"><b>Celette</b><span>стапель дилерского стандарта</span></div>
+    <div class="rv d3"><b>10–20</b><span>ежедневно, без выходных</span></div>
+  </div></div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Стапель Celette</span><span>Камера SAICO</span><span>Пистолеты SATA</span><span>DeVilbiss</span><span>Материалы RM</span><span>Химия Koch</span><span>Menzerna</span><span>Покраска под прибор</span>
+    <span>Стапель Celette</span><span>Камера SAICO</span><span>Пистолеты SATA</span><span>DeVilbiss</span><span>Материалы RM</span><span>Химия Koch</span><span>Menzerna</span><span>Покраска под прибор</span>
+  </div>
+</div>
+
+<!-- POD PRIBOR -->
+<section class="sec" id="podpribor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="num">01 / ТЕХНОЛОГИЯ</span><h2>Как на заводе.<br>С гарантией.</h2></div>
+      <p class="rv d1">При продаже машины покупатель первым делом проверяет кузов толщиномером. Наша задача — чтобы после ремонта ему нечего было найти.</p>
+    </div>
+    <div class="gauge">
+      <div class="gauge-card rv" id="gcard">
+        <span class="tag">Замер ЛКП</span>
+        <div class="meter">
+          <div class="lbl"><span>Некрашеная деталь</span><b>заводской слой</b></div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="meter">
+          <div class="lbl"><span>Деталь после покраски в AutoCorso</span><b>тот же слой</b></div>
+          <div class="bar y"><i></i></div>
+        </div>
+        <div class="eq"><b>=</b><span>Прибор, измеряющий толщину лакокрасочного покрытия, не покажет разницы с некрашеной деталью.</span></div>
+      </div>
+      <div class="gauge-text">
+        <h3 class="rv">Половина результата — это подготовка</h3>
+        <p class="rv d1">Качество окраса решается задолго до того, как в камере включат пистолет: от своевременного обслуживания покрасочного оборудования до финальной протирки детали.</p>
+        <p class="rv d2">Мы соблюдаем каждый этап — подготовку, окраску и полировку, поэтому даём гарантию на результат.</p>
+        <ul class="checks rv d3">
+          <li><b>01</b><span>Стапель Celette — одобрен большинством заводов-изготовителей</span></li>
+          <li><b>02</b><span>Окрасочно-сушильная камера SAICO</span></li>
+          <li><b>03</b><span>Покрасочное оборудование SATA и DeVilbiss</span></li>
+          <li><b>04</b><span>Лакокрасочные материалы RM, химия Koch и Menzerna</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES / CONFIGURATOR -->
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="num">02 / ЦЕНЫ</span><h2>Цена каждой<br>детали</h2></div>
+      <p class="rv d1">Нажмите на схеме детали, которые нужно покрасить, — расчёт соберётся сам. Точную стоимость мастер назовёт после осмотра.</p>
+    </div>
+
+    <div class="conf">
+      <div class="stage rv">
+        <div class="stage-top">
+          <small>Вид сверху · перед справа</small>
+          <div class="mode" role="group" aria-label="Тип окраса">
+            <button type="button" data-mode="pro" aria-pressed="true">Под заводскую толщину</button>
+            <button type="button" data-mode="std" aria-pressed="false">Стандарт</button>
+          </div>
+        </div>
+        <svg class="car" viewBox="40 24 920 412" role="group" aria-label="Схема кузова: выберите детали">
+          <!-- wheels -->
+          <rect class="wh" x="185" y="52" width="100" height="26" rx="6"/>
+          <rect class="wh" x="185" y="382" width="100" height="26" rx="6"/>
+          <rect class="wh" x="715" y="52" width="100" height="26" rx="6"/>
+          <rect class="wh" x="715" y="382" width="100" height="26" rx="6"/>
+          <!-- mirrors -->
+          <path class="p" tabindex="0" data-k="mir-l" data-n="Крышка левого зеркала" data-s="3500" data-p="3500" d="M612,70 L604,40 Q603,32 612,32 L640,34 Q648,35 647,44 L644,70 Z"/>
+          <path class="p" tabindex="0" data-k="mir-r" data-n="Крышка правого зеркала" data-s="3500" data-p="3500" d="M612,390 L604,420 Q603,428 612,428 L640,426 Q648,425 647,416 L644,390 Z"/>
+          <!-- bumpers -->
+          <path class="p" tabindex="0" data-k="bmp-r" data-n="Задний бампер" data-s="22000" data-p="22000" d="M128,74 Q66,80 60,150 L60,310 Q66,380 128,386 L136,368 Q100,360 98,300 L98,160 Q100,100 136,92 Z"/>
+          <path class="p" tabindex="0" data-k="bmp-f" data-n="Передний бампер" data-s="22000" data-p="22000" d="M872,74 Q934,80 942,150 L942,310 Q934,380 872,386 L864,368 Q900,360 904,300 L904,160 Q900,100 864,92 Z"/>
+          <!-- left side (top) -->
+          <path class="p" tabindex="0" data-k="fnd-rl" data-n="Заднее левое крыло" data-s="25000" data-p="45000" d="M136,92 L128,74 Q200,64 330,62 L330,118 L150,118 Q138,108 136,92 Z"/>
+          <path class="p" tabindex="0" data-k="dr-rl" data-n="Задняя левая дверь" data-s="25000" data-p="30000" d="M334,62 L484,60 L484,118 L334,118 Z"/>
+          <path class="p" tabindex="0" data-k="dr-fl" data-n="Передняя левая дверь" data-s="25000" data-p="30000" d="M488,60 L648,62 L648,118 L488,118 Z"/>
+          <path class="p" tabindex="0" data-k="fnd-fl" data-n="Переднее левое крыло" data-s="20000" data-p="25000" d="M652,62 Q790,64 872,74 L864,92 Q862,108 850,118 L652,118 Z"/>
+          <!-- right side (bottom) -->
+          <path class="p" tabindex="0" data-k="fnd-rr" data-n="Заднее правое крыло" data-s="25000" data-p="45000" d="M136,368 L128,386 Q200,396 330,398 L330,342 L150,342 Q138,352 136,368 Z"/>
+          <path class="p" tabindex="0" data-k="dr-rr" data-n="Задняя правая дверь" data-s="25000" data-p="30000" d="M334,398 L484,400 L484,342 L334,342 Z"/>
+          <path class="p" tabindex="0" data-k="dr-fr" data-n="Передняя правая дверь" data-s="25000" data-p="30000" d="M488,400 L648,398 L648,342 L488,342 Z"/>
+          <path class="p" tabindex="0" data-k="fnd-fr" data-n="Переднее правое крыло" data-s="20000" data-p="25000" d="M652,398 Q790,396 872,386 L864,368 Q862,352 850,342 L652,342 Z"/>
+          <!-- center -->
+          <path class="p" tabindex="0" data-k="trunk" data-n="Крышка багажника" data-s="25000" data-p="30000" d="M150,122 L292,122 L292,338 L150,338 Q102,330 102,300 L102,160 Q102,130 150,122 Z"/>
+          <path class="gl" d="M296,122 L360,130 L360,330 L296,338 Z"/>
+          <path class="p" tabindex="0" data-k="roof" data-n="Крыша" data-s="40000" data-p="50000" d="M364,130 L590,130 L590,330 L364,330 Z"/>
+          <path class="gl" d="M594,130 L672,122 L672,338 L594,330 Z"/>
+          <path class="p" tabindex="0" data-k="hood" data-n="Капот" data-s="38000" data-p="45000" d="M676,122 L850,122 Q900,130 900,160 L900,300 Q900,330 850,338 L676,338 Z"/>
+          <path class="ln" d="M700,230 L880,230"/>
+          <text x="438" y="236">КРЫША</text>
+          <text x="742" y="222">КАПОТ</text>
+          <text x="162" y="236">БАГАЖНИК</text>
+        </svg>
+        <p class="hint"><span class="hd">Можно выбрать несколько деталей · повторное нажатие снимает выбор</span><span class="hmb">Выберите детали на схеме или списком ниже</span></p>
+        <div class="chips" id="chips" role="group" aria-label="Детали списком"></div>
+      </div>
+
+      <aside class="panel rv d1" aria-live="polite">
+        <div class="panel-h">
+          <h3>Ваш расчёт</h3>
+          <p id="modeLbl">Окрас под заводскую толщину ЛКП</p>
+        </div>
+        <ul class="sel" id="sel"><li class="empty">Выберите детали на схеме — например, бампер или дверь.</li></ul>
+        <div class="total"><div><small>Ориентир по прайсу</small><span id="cnt" style="font-size:14px;color:var(--mute)">0 деталей</span></div><b id="sum">от 0 ₽</b></div>
+        <a class="btn btn-y" id="sendCalc" href="https://wa.me/79150918115" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>
+        <p class="note">Цены — минимальные по прайсу AutoCorso. Итог зависит от модели, цвета и состояния детали.</p>
+      </aside>
+    </div>
+
+    <div class="phead rv"><h3>Другие работы</h3><p>Минимальные цены по прайсу AutoCorso</p></div>
+    <div class="plist">
+      <div class="pcol rv">
+        <h3>Кузов и стапель</h3>
+        <div class="row"><span>Стапельные работы</span><b>от 25 000 ₽</b></div>
+        <div class="row"><span>Несложный перекос кузова и лонжеронов</span><b>от 30 000 ₽</b></div>
+        <div class="row"><span>Сложный перекос кузова и лонжеронов</span><b>от 80 000 ₽</b></div>
+        <div class="row"><span>Жестяной ремонт детали</span><b>от 5 000 ₽</b></div>
+        <div class="row"><span>Ремонт алюминиевых деталей</span><b>от 5 000 ₽</b></div>
+        <div class="row"><span>Замена заднего крыла</span><b>от 50 000 ₽</b></div>
+        <div class="row"><span>Замена крыши</span><b>от 90 000 ₽</b></div>
+      </div>
+      <div class="pcol rv d1">
+        <h3>Окрас — дополнительно</h3>
+        <div class="row"><span>Локальный окрас детали</span><b>от 10 500 ₽</b></div>
+        <div class="row"><span>Окрас двери купе</span><b>от 35 000 ₽</b></div>
+        <div class="row"><span>Окрас проёма двери</span><b>от 12 500 ₽</b></div>
+        <div class="row"><span>Окрас порога, металл</span><b>от 25 000 ₽</b></div>
+        <div class="row"><span>Окрас накладки порога, пластик</span><b>от 20 000 ₽</b></div>
+        <div class="row"><span>Окрас стойки лобового стекла</span><b>от 6 500 ₽</b></div>
+        <div class="row"><span>Окрас рейлинга</span><b>от 8 000 ₽</b></div>
+      </div>
+      <div class="pcol rv d2">
+        <h3>Уход и детали</h3>
+        <div class="row"><span>Полировка с защитным покрытием</span><b>от 45 000 ₽</b></div>
+        <div class="row"><span>Антихром: молдинги, значки, эмблемы</span><b>от 1 500 ₽</b></div>
+        <div class="row"><span>Подкраска сколов</span><b>от 500 ₽</b></div>
+        <div class="row"><span>Окрас ручки двери</span><b>от 3 500 ₽</b></div>
+        <div class="row"><span>Окрас молдинга</span><b>от 4 500 ₽</b></div>
+        <div class="row"><span>Комплексная мойка</span><b>3 000 ₽</b></div>
+      </div>
+    </div>
+
+    <div class="extra">
+      <div class="xcard rv"><b>Эвакуатор</b><p>Попали в ДТП? Позвоните — организуем эвакуацию машины прямо на нашу станцию.</p><em>По звонку</em></div>
+      <div class="xcard rv d1"><b>Выезд оценщика</b><p>Если машина после ДТП не на ходу, оценщик приедет к вам — по Москве и МО в пределах 10 км.</p><em>Бесплатно</em></div>
+      <div class="xcard rv d2"><b>Осмотр перед покупкой</b><p>Проверим геометрию кузова и толщину ЛКП, оценим следы участия в ДТП.</p><em>Диагностика кузова</em></div>
+      <div class="xcard rv d3"><b>Оклейка плёнкой</b><p>Защитит кузов и изменит внешний вид машины без перекраса.</p><em>Защита кузова</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="num">03 / ПОЧЕМУ МЫ</span><h2>Почему нам<br>доверяют</h2></div>
+      <p class="rv d1">Мы дорожим репутацией, поэтому строго следим за качеством и сроками. Оценки и доли положительных отзывов — по данным Яндекс Карт.</p>
+    </div>
+    <div class="why">
+      <div class="wcell w-rate c5 rv">
+        <span class="k">Яндекс Карты</span>
+        <div>
+          <div class="big">5<em>.0</em></div>
+          <div class="stars" aria-label="5 из 5">
+            <svg viewBox="0 0 24 24" fill="#121100"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.4 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#121100"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.4 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#121100"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.4 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#121100"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.4 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#121100"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.4 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>
+          </div>
+          <p>315 оценок и 223 отзыва. Средняя оценка — максимальная.</p>
+        </div>
+      </div>
+      <div class="wcell c7 rv d1">
+        <span class="k">Что отмечают в отзывах</span>
+        <div class="asp">
+          <div><span>Время ожидания</span><b>98% положительных</b><i style="--w:98%"></i></div>
+          <div><span>Ремонт</span><b>97% положительных</b><i style="--w:97%"></i></div>
+          <div><span>Персонал</span><b>95% положительных</b><i style="--w:95%"></i></div>
+          <div><span>Полировка</span><b>94% положительных</b><i style="--w:94%"></i></div>
+          <div><span>Покраска</span><b>93% положительных</b><i style="--w:93%"></i></div>
+        </div>
+      </div>
+      <div class="wcell w-img c8 rv">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=70&auto=format" alt="">
+        <div class="cap"><span class="k">Специализация</span><h3 style="margin-top:10px">Кузов — наша специализация: геометрия, жестяные работы, покраска, полировка</h3></div>
+      </div>
+      <div class="wcell c4 rv d1">
+        <span class="k">Оборудование</span>
+        <div>
+          <h3>Дилерский стандарт</h3>
+          <p>Стапель Celette одобрен большинством заводов-изготовителей автомобилей.</p>
+        </div>
+        <div class="brands"><span>CELETTE</span><span>SAICO</span><span>SATA</span><span>DEVILBISS</span><span>RM</span><span>KOCH</span><span>MENZERNA</span></div>
+      </div>
+      <div class="wcell c6 rv">
+        <span class="k">Запчасти</span>
+        <div><h3>Оригинал или проверенный аналог</h3><p>В работе используем только оригинальные запчасти или их качественные аналоги.</p></div>
+      </div>
+      <div class="wcell c6 rv d1">
+        <span class="k">Цены</span>
+        <div><h3>Прайс открыт до каждой детали</h3><p>Цены и сроки, о которых договорились, не меняются по ходу работ.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec" id="booking">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="num">04 / ЗАПИСЬ</span><h2>От фото<br>до выдачи</h2></div>
+      <p class="rv d1">Не знаете, какие работы нужны? Технические специалисты AutoCorso бесплатно проконсультируют — по телефону или в мессенджере.</p>
+    </div>
+    <div class="steps-wrap">
+      <ol class="steps">
+        <li class="rv"><h3>Пришлите фото</h3><p>Сфотографируйте повреждения и отправьте в WhatsApp или Telegram — так быстрее, чем описывать словами.</p></li>
+        <li class="rv d1"><h3>Предварительная оценка</h3><p>Сориентируем по прайсу и подскажем, какой вид работ подойдёт: локальный окрас, полный окрас детали или стапель.</p></li>
+        <li class="rv d2"><h3>Осмотр на станции</h3><p>Приезжайте на ул. Ивана Франко, 10 в удобное время — мастер осмотрит машину и назовёт точную стоимость.</p></li>
+        <li class="rv d3"><h3>Ремонт и выдача</h3><p>Работаем по согласованной смете. Забираете машину, которую не отличить от заводской.</p></li>
+      </ol>
+      <form class="form rv d1" id="form" novalidate>
+        <h3>Записаться на осмотр</h3>
+        <p>Оставьте контакт — перезвоним и подберём время.</p>
+        <div class="two">
+          <label class="fld"><span>Имя</span><input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+          <label class="fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>Автомобиль</span><input name="car" placeholder="Марка и модель"></label>
+          <label class="fld"><span>Что нужно</span>
+            <select name="what">
+              <option>Покраска детали</option>
+              <option>Ремонт после ДТП</option>
+              <option>Стапельные работы</option>
+              <option>Полировка</option>
+              <option>Антихром</option>
+              <option>Осмотр перед покупкой</option>
+              <option>Пока не знаю</option>
+            </select>
+          </label>
+        </div>
+        <label class="fld"><span>Комментарий</span><textarea name="msg" placeholder="Например: царапина на задней левой двери"></textarea></label>
+        <button class="btn btn-y" type="submit">Отправить заявку</button>
+        <div class="toast" id="toast" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</div>
+        <small>Ответим в рабочее время: ежедневно с 10:00 до 20:00</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="num">05 / КОНТАКТЫ</span><h2>Ивана Франко, 10</h2></div>
+      <p class="rv d1">Центр кузовного ремонта в Кунцево, на западе Москвы. Ближайшее метро — «Кунцевская».</p>
+    </div>
+    <div class="ct rv">
+      <div class="ct-info">
+        <div><div class="k">Адрес</div><div class="v">Москва, ул. Ивана Франко, 10</div><div class="s">ЗАО · 121108</div></div>
+        <div><div class="k">Часы работы</div><div class="v">Ежедневно, <span style="white-space:nowrap">10:00–20:00</span></div><div class="s">По данным Яндекс Карт</div></div>
+        <div><div class="k">Телефон</div><div class="v"><a href="tel:+74951200261">+7 (495) 120-02-61</a></div><div class="s">Консультация по ремонту — бесплатно</div></div>
+        <div class="ct-btns">
+          <a class="btn btn-y" href="https://wa.me/79150918115" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-o" href="https://t.me/+79150918115" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <a class="mapbox" href="https://yandex.ru/maps/org/autocorso/92611755075/" target="_blank" rel="noopener" aria-label="Открыть AutoCorso на Яндекс Картах">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1b1b19" stroke-width="1"/></pattern></defs>
+          <rect width="600" height="420" fill="url(#g)"/>
+          <path d="M-20 300 C120 260 200 330 330 280 S520 200 640 230" stroke="#16211f" stroke-width="38" fill="none"/>
+          <path d="M-20 120 L640 170" stroke="#262522" stroke-width="16" fill="none"/>
+          <path d="M120 -20 L220 440" stroke="#262522" stroke-width="12" fill="none"/>
+          <path d="M420 -20 L380 440" stroke="#2f2e2a" stroke-width="20" fill="none"/>
+          <path d="M-20 60 L300 210 L640 330" stroke="#1f1e1c" stroke-width="8" fill="none"/>
+          <rect x="250" y="60" width="90" height="60" fill="#171716"/><rect x="460" y="40" width="110" height="80" fill="#171716"/>
+          <rect x="60" y="180" width="70" height="70" fill="#171716"/><rect x="450" y="300" width="120" height="70" fill="#171716"/>
+        </svg>
+        <div class="pin"><b>AutoCorso</b><i></i><s></s></div>
+        <span class="open">Открыть на Яндекс Картах →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="font-size:15px"><i style="width:10px;height:20px"></i><span>AUTO<em>CORSO</em></span></a></div>
+    <p class="tw">Концепт главной страницы для AutoCorso · подготовлен агентством TIDEWAY бесплатно и без обязательств · не официальный сайт · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="btn btn-o" href="tel:+74951200261">Позвонить</a>
+  <a class="btn btn-y" href="https://wa.me/79150918115" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  // ribbon height -> layout offset
+  var rib=document.querySelector('.rib');
+  function setRib(){document.documentElement.style.setProperty('--rib',rib.offsetHeight+'px')}
+  setRib();window.addEventListener('resize',setRib);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setRib);
+
+  // reveal
+  var els=document.querySelectorAll('.rv,#gcard');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // sticky mobile CTA
+  var m=document.getElementById('mcta');
+  function onS(){m.classList.toggle('show',window.scrollY>window.innerHeight*.55)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+
+  // configurator
+  var mode='pro',picked=[];
+  var parts=document.querySelectorAll('.car .p');
+  var sel=document.getElementById('sel'),sum=document.getElementById('sum'),cnt=document.getElementById('cnt'),lbl=document.getElementById('modeLbl'),send=document.getElementById('sendCalc');
+  function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ')}
+  function word(n){var a=n%10,b=n%100;if(a===1&&b!==11)return 'деталь';if(a>=2&&a<=4&&(b<12||b>14))return 'детали';return 'деталей'}
+  function price(el){return +el.getAttribute(mode==='pro'?'data-p':'data-s')}
+  function render(){
+    sel.innerHTML='';var t=0;
+    if(!picked.length){sel.innerHTML='<li class="empty">Выберите детали на схеме — например, бампер или дверь.</li>'}
+    picked.forEach(function(el){
+      var p=price(el);t+=p;
+      var li=document.createElement('li');
+      li.innerHTML='<span></span><b></b><button type="button" aria-label="Убрать">×</button>';
+      li.children[0].textContent=el.getAttribute('data-n');
+      li.children[1].textContent='от '+fmt(p)+' ₽';
+      li.children[2].onclick=function(){toggle(el)};
+      sel.appendChild(li);
+    });
+    sum.textContent='от '+fmt(t)+' ₽';
+    cnt.textContent=picked.length+' '+word(picked.length);
+    lbl.textContent=mode==='pro'?'Окрас под заводскую толщину ЛКП':'Стандартный окрас детали';
+    var txt='Здравствуйте! Хочу рассчитать окрас'+(mode==='pro'?' под заводскую толщину':'')+': '+picked.map(function(e){return e.getAttribute('data-n').toLowerCase()}).join(', ');
+    send.href='https://wa.me/79150918115'+(picked.length?'?text='+encodeURIComponent(txt):'');
+  }
+  function toggle(el){
+    var i=picked.indexOf(el);
+    if(i>-1){picked.splice(i,1);el.classList.remove('on');el.setAttribute('aria-pressed','false')}
+    else{picked.push(el);el.classList.add('on');el.setAttribute('aria-pressed','true')}
+    if(el._chip)el._chip.setAttribute('aria-pressed',el.getAttribute('aria-pressed'));
+    render();
+  }
+  // mobile: same parts as a tappable list
+  var chips=document.getElementById('chips');
+  ['bmp-f','hood','fnd-fl','fnd-fr','dr-fl','dr-fr','dr-rl','dr-rr','fnd-rl','fnd-rr','roof','trunk','bmp-r','mir-l','mir-r'].forEach(function(k){
+    var el=document.querySelector('.car [data-k="'+k+'"]');if(!el)return;
+    var c=document.createElement('button');c.type='button';c.textContent=el.getAttribute('data-n');c.setAttribute('aria-pressed','false');
+    c.addEventListener('click',function(){toggle(el)});el._chip=c;chips.appendChild(c);
+  });
+  parts.forEach(function(el){
+    el.setAttribute('role','button');el.setAttribute('aria-pressed','false');el.setAttribute('aria-label',el.getAttribute('data-n'));
+    el.addEventListener('click',function(){toggle(el)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el)}});
+  });
+  document.querySelectorAll('.mode button').forEach(function(b){
+    b.addEventListener('click',function(){
+      mode=b.getAttribute('data-mode');
+      document.querySelectorAll('.mode button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      render();
+    });
+  });
+  // preselect example
+  ['bmp-f','fnd-fl'].forEach(function(k){var el=document.querySelector('[data-k="'+k+'"]');if(el)toggle(el)});
+
+  // form
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('toast').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

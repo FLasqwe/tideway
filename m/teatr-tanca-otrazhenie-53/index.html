@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Театр танца «Отражение» — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для театра танца «Отражение» (Москва, 1-я Вольская ул., 1). Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#1d3a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rb:36px;
+  --paper:#fbf8f1;
+  --cream:#f4ede0;
+  --cream-2:#ebe1cd;
+  --forest:#1d3a2c;
+  --forest-2:#27493a;
+  --moss:#4f6f4a;
+  --sage:#9db394;
+  --sage-soft:#dfe6d6;
+  --clay:#b8663f;
+  --ink:#18221d;
+  --muted:#58655c;
+  --line:rgba(29,58,44,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;overflow-x:hidden;padding-top:var(--rb)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.rb{position:fixed;inset:0 0 auto 0;z-index:100;background:#06101c;color:#cfe9e5;font:500 12.5px/1.35 var(--sans);letter-spacing:.01em}
+.rb .in{max-width:1240px;margin:0 auto;padding:7px 28px;min-height:36px;display:flex;align-items:center;gap:14px;justify-content:center}
+.rb .txt{flex:0 1 auto}
+.rb .txt b{color:#fff;font-weight:600}
+.rb .txt a.tw{color:inherit}
+.rb a.lnk{color:#22e0c8;border-bottom:1px solid rgba(34,224,200,.35);white-space:nowrap}
+.rb a.btn{background:#22e0c8;color:#06101c;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;transition:transform .5s var(--ease)}
+.rb a.btn:hover{transform:translateY(-1px)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:var(--rb);z-index:50;background:rgba(251,248,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+.nav.sc{border-color:var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.mark{display:flex;flex-direction:column;line-height:1}
+.mark .w{font:italic 600 30px/1 var(--serif);color:var(--forest);letter-spacing:.01em}
+.mark .s{font:600 10px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--moss);margin-top:5px}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:14.5px;color:var(--muted)}
+.nav ul a{position:relative;padding:6px 0;transition:color .4s var(--ease)}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.nav ul a:hover{color:var(--forest)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .tel{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--forest)}
+.nav .tel span.d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:600;font-size:15.5px;padding:16px 28px;transition:transform .7s var(--ease),box-shadow .7s var(--ease),background .5s var(--ease);cursor:pointer;border:0;white-space:nowrap}
+.btn-main{background:var(--forest);color:var(--paper);box-shadow:0 14px 30px -14px rgba(29,58,44,.55)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(29,58,44,.6);background:var(--forest-2)}
+.btn-ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px rgba(29,58,44,.3)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--forest);transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:44px 0 80px;overflow:hidden;background:
+  radial-gradient(900px 520px at 88% 10%, rgba(157,179,148,.28), transparent 60%),
+  radial-gradient(700px 500px at -10% 90%, rgba(184,102,63,.08), transparent 60%),
+  var(--paper)}
+.hero .in{display:grid;grid-template-columns:1.14fr .86fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--moss)}
+.eyebrow i{width:28px;height:1px;background:currentColor;display:block}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,4.4vw,66px);line-height:1.02;letter-spacing:-.01em;color:var(--forest);margin:20px 0 24px}
+h1 em{font-style:italic;color:var(--clay);font-weight:500}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
+.lead{font-size:18px;color:var(--muted);max-width:530px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 32px}
+.facts{display:flex;gap:0;border-top:1px solid var(--line);padding-top:24px;max-width:560px}
+.facts>div{flex:1;padding-right:18px}
+.facts>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font:600 36px/1 var(--serif);color:var(--forest)}
+.facts span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.stars{color:var(--clay);font-size:13px;letter-spacing:2px}
+
+.art{position:relative;height:600px}
+.arch{position:absolute;inset:0 30px 0 40px;border-radius:50% 50% 28px 28px/35% 35% 28px 28px;overflow:hidden;background:var(--forest);box-shadow:0 40px 80px -40px rgba(29,58,44,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.loaded .arch img{transform:scale(1)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,58,44,0) 55%,rgba(29,58,44,.45))}
+.arch-ring{position:absolute;inset:-14px 16px -14px 26px;border-radius:50% 50% 38px 38px/35% 35% 38px 38px;border:1px solid rgba(29,58,44,.22);pointer-events:none}
+.sprig{position:absolute;pointer-events:none;color:var(--moss)}
+.sprig path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sprig .lf{fill:var(--sage);fill-opacity:.55}
+.sprig.a{left:-14px;top:70px;width:150px;transform:rotate(-12deg)}
+.sprig.b{right:-6px;bottom:90px;width:130px;transform:rotate(160deg);color:var(--forest)}
+.draw path.st{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.loaded .draw path.st{stroke-dashoffset:0}
+.chip{position:absolute;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(24,34,29,.35);display:flex;align-items:center;gap:12px;font-size:13.5px;line-height:1.3}
+.chip b{font-weight:700;color:var(--forest)}
+.chip.c1{left:0;bottom:70px}
+.chip.c1 .big{font:600 34px/1 var(--serif);color:var(--forest)}
+.chip.c2{right:0;top:60px;background:var(--forest);color:#e9efe4;max-width:250px}
+.chip.c2 b{color:#fff;display:block;font-size:15px;white-space:nowrap}
+.chip.c2 .dot{width:10px;height:10px;border-radius:50%;background:#e8b48e;flex:none;box-shadow:0 0 0 5px rgba(232,180,142,.18)}
+.float{animation:float 7s var(--ease) infinite alternate}
+.float.d{animation-delay:-3s}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* ---------- ticker ---------- */
+.tick{background:var(--forest);color:#dfe7d8;overflow:hidden;padding:18px 0;white-space:nowrap}
+.tick .tr{display:inline-flex;gap:44px;animation:tk 48s linear infinite;padding-left:44px}
+.tick span{font:italic 500 26px/1 var(--serif);display:inline-flex;align-items:center;gap:44px}
+.tick span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:54px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,64px);line-height:1.02;color:var(--forest);letter-spacing:-.005em;margin-top:16px}
+h2 em{font-style:italic;color:var(--clay)}
+.head p{max-width:420px;color:var(--muted);font-size:16.5px}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dir{background:var(--cream);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.dir:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(29,58,44,.4)}
+.dir .ph{aspect-ratio:4/3.4;overflow:hidden;position:relative}
+.dir .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.dir:hover .ph img{transform:scale(1.04)}
+.dir .n{position:absolute;left:18px;top:16px;background:rgba(251,248,241,.92);color:var(--forest);font:600 12px/1 var(--sans);letter-spacing:.12em;padding:8px 12px;border-radius:999px}
+.dir .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.dir h3{font:500 31px/1.05 var(--serif);color:var(--forest)}
+.dir p{color:var(--muted);font-size:15px;margin:12px 0 20px;flex:1}
+.dir .tg{display:flex;flex-wrap:wrap;gap:8px}
+.dir .tg span{font-size:12.5px;font-weight:600;color:var(--moss);background:var(--sage-soft);padding:6px 11px;border-radius:999px}
+.extra{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px}
+.ex{border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;gap:18px;align-items:flex-start}
+.ex .ic{width:46px;height:46px;border-radius:14px;background:var(--sage-soft);display:grid;place-items:center;flex:none;color:var(--forest)}
+.ex .ic svg{width:22px;height:22px}
+.ex h4{font:600 17px/1.3 var(--sans);color:var(--forest)}
+.ex p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.ex.price{background:var(--forest);border-color:var(--forest);color:#e2e9dc;flex-direction:column;gap:6px}
+.ex.price .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.ex.price .v{font:500 32px/1.05 var(--serif);color:#fff}
+.ex.price p{color:#c5d1bf}
+.ex.price a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);font-weight:600}
+
+/* about */
+.about{background:var(--cream)}
+.about .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.eighteen{position:sticky;top:150px}
+.eighteen .eyebrow{display:flex;margin-bottom:26px}
+.eighteen .num{font:italic 500 clamp(170px,19vw,270px)/.8 var(--serif);color:var(--forest);letter-spacing:-.04em;position:relative;display:inline-block}
+.eighteen .num .refl{position:absolute;left:0;top:0;transform:scaleY(-1);transform-origin:50% 100%;opacity:.14;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 55%);mask-image:linear-gradient(to top,#000 0%,transparent 55%);pointer-events:none}
+.eighteen .cap{font:500 30px/1.15 var(--serif);color:var(--forest);margin-top:118px;max-width:340px}
+.eighteen .cap em{color:var(--clay)}
+.eighteen p.s{color:var(--muted);margin-top:14px;max-width:380px;font-size:15.5px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.pt{background:var(--paper);border-radius:20px;padding:26px 24px}
+.pt .k{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.pt h4{font:500 26px/1.12 var(--serif);color:var(--forest);margin:12px 0 8px}
+.pt p{font-size:14.5px;color:var(--muted)}
+.pt.wide{grid-column:1/-1;display:flex;align-items:center;gap:26px;background:var(--forest);color:#e2e9dc}
+.pt.wide .score{font:600 74px/1 var(--serif);color:#fff}
+.pt.wide h4{color:#fff;margin:0 0 4px}
+.pt.wide p{color:#c2cfbb}
+.pt.wide .stars{color:#e8b48e;font-size:16px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.q{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px 28px;display:flex;flex-direction:column}
+.q::before{content:"“";position:absolute;top:-6px;left:24px;font:600 90px/1 var(--serif);color:var(--sage)}
+.q blockquote{font:italic 500 23px/1.32 var(--serif);color:var(--forest);margin-top:22px;flex:1}
+.q .who{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.q .who b{color:var(--ink);font-weight:600}
+.note{margin-top:34px;font-size:14px;color:var(--muted);text-align:center}
+.note a{color:var(--forest);font-weight:600;border-bottom:1px solid rgba(29,58,44,.3);padding-bottom:2px;transition:border-color .5s var(--ease)}
+.note a:hover{border-color:var(--forest)}
+
+/* stage */
+.stage{background:var(--forest);color:#dfe7d8;overflow:hidden}
+.stage .in{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.stage h2{color:#f6f1e6}
+.stage h2 em{color:#e8b48e}
+.stage .eyebrow{color:var(--sage)}
+.stage p.l{color:#c2cfbb;font-size:17px;margin:24px 0 30px;max-width:470px}
+.stage ul{list-style:none;display:grid;gap:14px}
+.stage li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:#e9efe4}
+.stage li svg{width:22px;height:22px;flex:none;color:#e8b48e;margin-top:2px}
+.stage .pr{margin-top:32px;padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#c9d5c3}
+.stage .pr b{color:#fff;font-weight:600}
+.collage{position:relative;height:560px}
+.collage figure{position:absolute;overflow:hidden;border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .f1{left:0;top:0;width:62%;height:62%;border-radius:50% 50% 20px 20px/50% 50% 20px 20px}
+.collage .f2{right:0;top:12%;width:34%;height:44%}
+.collage .f3{right:6%;bottom:0;width:58%;height:40%}
+.collage .lab{position:absolute;left:4%;bottom:6%;font:italic 500 22px/1.2 var(--serif);color:#f6f1e6;max-width:200px}
+.collage .lab small{display:block;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:8px;font-style:normal}
+
+/* booking */
+.book .in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.steps{list-style:none;display:grid;gap:0;margin-top:40px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .no{font:italic 500 40px/1 var(--serif);color:var(--clay)}
+.steps h4{font:600 17.5px/1.3 var(--sans);color:var(--forest)}
+.steps p{font-size:15px;color:var(--muted);margin-top:4px}
+.form{background:var(--cream);border-radius:28px;padding:40px;position:relative;overflow:hidden}
+.form .sprig{right:-34px;top:-44px;width:120px;transform:rotate(200deg);opacity:.7}
+.form h3{font:500 36px/1.05 var(--serif);color:var(--forest);max-width:320px}
+.form .sub{color:var(--muted);font-size:15px;margin:10px 0 26px;max-width:380px}
+.fld{display:block;margin-bottom:16px}
+.fld span{display:block;font-size:13px;font-weight:600;color:var(--forest);margin-bottom:7px}
+.fld input,.fld select{width:100%;height:54px;border-radius:14px;border:1px solid rgba(29,58,44,.18);background:var(--paper);padding:0 16px;font-size:16px;outline:none;transition:border-color .4s var(--ease),box-shadow .4s var(--ease);-webkit-appearance:none;appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d3a2c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.fld input:focus,.fld select:focus{border-color:var(--moss);box-shadow:0 0 0 4px rgba(79,111,74,.14)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;margin-top:8px}
+.form .fine{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+.ok{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--forest);color:#eef3ea;font-size:14.5px;line-height:1.45}
+.ok.on{display:block;animation:fadeup .9s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* contacts */
+.contacts{background:var(--cream);padding:110px 0 0;overflow:hidden}
+.contacts .in{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+.cc{background:var(--paper);border-radius:28px;padding:44px}
+.cc h2{margin:14px 0 30px}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.cl .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+.cl .v{font:500 24px/1.2 var(--serif);color:var(--forest);margin-top:6px}
+.cl .v a{border-bottom:1px solid rgba(29,58,44,.25)}
+.cl .v.n{font:600 19px/1.35 var(--sans);letter-spacing:-.005em;margin-top:8px}
+.cl .h{font-size:13.5px;color:var(--muted);margin-top:4px}
+.cbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn-wa{background:#1f7a4d;color:#fff}
+.btn-wa:hover{transform:translateY(-2px);background:#1a6a43}
+.btn-tg{background:var(--sage-soft);color:var(--forest)}
+.btn-tg:hover{transform:translateY(-2px)}
+.mapcard{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:var(--forest)}
+.mapcard svg.m{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.mapcard .pin .bub{background:var(--paper);color:var(--forest);border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.mapcard .pin .pt2{width:16px;height:16px;border-radius:50%;background:#e8b48e;margin-top:10px;box-shadow:0 0 0 8px rgba(232,180,142,.25)}
+.mapcard .go{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(251,248,241,.96);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--forest);font-weight:600;transition:transform .7s var(--ease)}
+.mapcard .go:hover{transform:translateY(-2px)}
+.mapcard .go small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.mapcard .go .ar{width:42px;height:42px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;flex:none}
+
+.bigmark{text-align:center;padding:90px 0 0;position:relative;user-select:none}
+.bigmark .w{font:italic 500 clamp(80px,16vw,240px)/.85 var(--serif);color:var(--forest);letter-spacing:-.02em}
+.bigmark .w.r{transform:scaleY(-1);opacity:.12;-webkit-mask-image:linear-gradient(to top,#000,transparent 70%);mask-image:linear-gradient(to top,#000,transparent 70%);margin-top:2px;height:.45em;overflow:hidden}
+footer{background:var(--forest);color:#b9c7b2;font-size:13.5px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;flex-wrap:wrap}
+footer a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+
+/* sticky mobile cta */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in-v{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .hero .in{grid-template-columns:1fr;gap:40px}
+  .art{height:540px;max-width:560px;width:100%;margin:0 auto}
+  .arch{border-radius:50% 50% 28px 28px/45% 45% 28px 28px}
+  .arch-ring{border-radius:50% 50% 38px 38px/45% 45% 38px 38px}
+  .dirs{grid-template-columns:1fr 1fr}
+  .dirs .dir:last-child{grid-column:1/-1}
+  .extra{grid-template-columns:1fr 1fr}
+  .extra .price{grid-column:1/-1}
+  .about .in,.stage .in,.book .in,.contacts .in{grid-template-columns:1fr;gap:44px}
+  .eighteen{position:static}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  :root{--rb:50px}
+  body{font-size:15.5px;padding-bottom:84px}
+  .wrap{padding:0 16px}
+  .rb .in{padding:6px 12px;gap:10px;font-size:10.5px;line-height:1.3;justify-content:space-between}
+  .rb a.lnk{display:none}
+  .rb a.btn{padding:5px 11px;font-size:11.5px}
+  .nav .in{height:62px}
+  .dk{display:none}
+  .eighteen .num{font-size:170px}
+  .mark .w{font-size:26px}
+  .mark .s{font-size:9px;letter-spacing:.28em}
+  .nav .tel .t{display:none}
+  .nav .tel span.d{width:40px;height:40px}
+  .hero{padding:34px 0 60px}
+  h1{font-size:44px;margin:16px 0 18px}
+  .lead{font-size:16.5px}
+  .cta{margin:26px 0 30px;flex-direction:column}
+  .cta .btn{width:100%}
+  .facts b{font-size:30px}
+  .facts>div{padding-right:10px}
+  .facts>div+div{padding-left:12px}
+  .facts span{font-size:12px}
+  .art{height:440px}
+  .arch{inset:0 18px 0 22px;border-radius:50% 50% 24px 24px/36% 36% 24px 24px}
+  .arch-ring{inset:-10px 8px -10px 12px;border-radius:50% 50% 32px 32px/37% 37% 32px 32px}
+  .collage .f1{border-radius:50% 50% 18px 18px/45% 45% 18px 18px}
+  .chip{padding:11px 14px;font-size:12.5px}
+  .chip.c1 .big{font-size:28px}
+  .chip.c1{bottom:40px}
+  .chip.c2{top:34px;max-width:230px}
+  .chip.c2 b{font-size:14px}
+  .sprig.a{width:110px;left:-20px}
+  .sprig.b{width:96px}
+  .tick span{font-size:21px}
+  .sec{padding:76px 0}
+  .head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:36px}
+  h2{font-size:40px}
+  .dirs,.extra{grid-template-columns:1fr}
+  .dir h3{font-size:28px}
+  .pts{grid-template-columns:1fr}
+  .pt.wide{flex-direction:column;align-items:flex-start;gap:10px}
+  .pt.wide .score{font-size:60px}
+  .eighteen .cap{margin-top:70px;font-size:26px}
+  .q blockquote{font-size:21px}
+  .collage{height:400px}
+  .collage .lab{display:none}
+  .collage .f3{right:0;width:64%}
+  .form{padding:28px 20px;border-radius:22px}
+  .form h3{font-size:30px}
+  .row2{grid-template-columns:1fr}
+  .contacts{padding-top:76px}
+  .cc{padding:30px 22px;border-radius:22px}
+  .cl{grid-template-columns:1fr;gap:22px}
+  .cbtn .btn{width:100%}
+  .mapcard{min-height:360px;border-radius:22px}
+  .bigmark{padding-top:60px}
+  footer .in{padding:22px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+  .mcta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(251,248,241,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .9s var(--ease)}
+  .mcta.on{transform:none}
+  .mcta .btn{flex:1;padding:15px 18px;font-size:15px}
+  .mcta .ph{flex:none;width:54px;padding:0;background:var(--sage-soft);color:var(--forest)}
+}
+@media (max-width:380px){ h1{font-size:40px} .rb .in{font-size:10.5px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .draw path.st{stroke-dashoffset:0}
+  .arch img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TIDEWAY concept ribbon -->
+<div class="rb" id="rb"><div class="in">
+  <div class="txt">Концепт главной страницы для <b>«Театр танца „Отражение“»</b> от агентства <a class="tw" href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a> · не официальный сайт</div>
+  <a class="lnk" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap in">
+  <a class="mark" href="#top" aria-label="Театр танца «Отражение»"><span class="w">Отражение</span><span class="s">театр танца</span></a>
+  <ul>
+    <li><a href="#dirs">Направления</a></li>
+    <li><a href="#about">О коллективе</a></li>
+    <li><a href="#stage">Сцена</a></li>
+    <li><a href="#book">Запись</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a class="tel" href="tel:+79395125417" aria-label="Позвонить"><span class="d"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t">+7 939 512-54-17</span></a>
+</div></header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="eyebrow rv"><i></i><span>Театр танца · 18 лет на сцене</span></div>
+      <h1 class="rv d1">Станьте частью<br class="dk"> большой <em>танцевальной</em><br class="dk"> <span class="u">семьи<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11" fill="none" stroke="#9db394" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead rv d2">Театр танца, современная хореография и хип-хоп для <b>детей от 5 лет и взрослых</b>. Здесь танец превращается в историю: номера, спектакли, фестивали и выезды.</p>
+      <div class="cta rv d3">
+        <a class="btn btn-main" href="https://wa.me/79253755705?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Записаться на пробное
+        </a>
+        <a class="btn btn-ghost" href="tel:+79395125417">Позвонить: +7 939 512-54-17</a>
+      </div>
+      <div class="facts rv d3">
+        <div><b>5.0</b><span>Яндекс Карты,<br>93 отзыва</span></div>
+        <div><b>18</b><span>лет истории<br>коллектива</span></div>
+        <div><b>5+</b><span>лет — возраст<br>для старта</span></div>
+      </div>
+    </div>
+
+    <div class="art">
+      <div class="arch-ring"></div>
+      <div class="arch"><img src="https://images.unsplash.com/photo-1550026593-cb89847b168d?w=1600&q=70&auto=format" alt="Танцоры современного театра на сцене" fetchpriority="high"></div>
+      <svg class="sprig a draw" viewBox="0 0 160 220" aria-hidden="true">
+        <path class="st" d="M20 210 C 50 160, 70 110, 120 20"/>
+        <path class="lf" d="M44 168 C 20 160, 12 140, 18 126 C 34 132, 46 148, 44 168z"/>
+        <path class="lf" d="M58 140 C 80 128, 96 132, 104 146 C 86 152, 70 150, 58 140z"/>
+        <path class="lf" d="M70 112 C 48 100, 44 82, 52 70 C 66 80, 74 96, 70 112z"/>
+        <path class="lf" d="M86 86 C 104 70, 122 72, 130 82 C 116 94, 100 96, 86 86z"/>
+        <path class="lf" d="M100 60 C 86 46, 88 30, 96 22 C 106 34, 108 48, 100 60z"/>
+        <path class="st" d="M44 168 C 20 160, 12 140, 18 126 M58 140 C 80 128, 96 132, 104 146 M70 112 C 48 100, 44 82, 52 70 M86 86 C 104 70, 122 72, 130 82"/>
+      </svg>
+      <svg class="sprig b draw" viewBox="0 0 160 220" aria-hidden="true">
+        <path class="st" d="M20 210 C 50 160, 70 110, 120 20"/>
+        <path class="lf" d="M44 168 C 20 160, 12 140, 18 126 C 34 132, 46 148, 44 168z"/>
+        <path class="lf" d="M58 140 C 80 128, 96 132, 104 146 C 86 152, 70 150, 58 140z"/>
+        <path class="lf" d="M70 112 C 48 100, 44 82, 52 70 C 66 80, 74 96, 70 112z"/>
+        <path class="lf" d="M86 86 C 104 70, 122 72, 130 82 C 116 94, 100 96, 86 86z"/>
+      </svg>
+      <div class="chip c2 float"><span class="dot"></span><span><b>Пробное — бесплатно</b>акция до 1 ноября 2026</span></div>
+      <div class="chip c1 float d"><span class="big">5.0</span><span><b>Яндекс Карты</b><br><span class="stars">★★★★★</span> 93 отзыва</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="tr">
+  <span>театр танца</span><span>современная хореография</span><span>хип-хоп</span><span>постановка танца</span><span>танцы для начинающих</span><span>музыкальные спектакли</span>
+  <span>театр танца</span><span>современная хореография</span><span>хип-хоп</span><span>постановка танца</span><span>танцы для начинающих</span><span>музыкальные спектакли</span>
+</div></div>
+
+<!-- DIRECTIONS -->
+<section class="sec" id="dirs">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv"><i></i>Направления</div><h2 class="rv d1">Три языка танца —<br><em>одна семья</em></h2></div>
+      <p class="rv d2">Танцы для детей от&nbsp;5&nbsp;лет и для взрослых. Можно прийти без опыта — есть занятия для начинающих.</p>
+    </div>
+    <div class="dirs">
+      <article class="dir rv">
+        <div class="ph"><span class="n">01</span><img loading="lazy" src="https://images.unsplash.com/photo-1545959570-a94084071b5d?w=1600&q=70&auto=format" alt="Ансамбль в сценических костюмах"></div>
+        <div class="bd"><h3>Театр танца</h3><p>Танец как спектакль: образ, характер, актёрская игра. Каждый номер — маленькая история, которую ребята проживают на сцене.</p><div class="tg"><span>образ</span><span>сцена</span><span>спектакли</span></div></div>
+      </article>
+      <article class="dir rv d1">
+        <div class="ph"><span class="n">02</span><img loading="lazy" src="https://images.unsplash.com/photo-1541904845547-0eaf866de232?w=1600&q=70&auto=format" alt="Танцовщица в современной хореографии"></div>
+        <div class="bd"><h3>Современная хореография</h3><p>Пластика, работа с музыкой и пространством. Развивает координацию, гибкость и уверенность в себе.</p><div class="tg"><span>пластика</span><span>музыкальность</span><span>координация</span></div></div>
+      </article>
+      <article class="dir rv d2">
+        <div class="ph"><span class="n">03</span><img loading="lazy" src="https://images.unsplash.com/photo-1502519144081-acca18599776?w=1600&q=70&auto=format" alt="Танцор хип-хопа в прыжке"></div>
+        <div class="bd"><h3>Хип-хоп</h3><p>Ритм, грув и свобода движения — для тех, кто любит энергичную музыку и хочет танцевать с характером.</p><div class="tg"><span>ритм</span><span>грув</span><span>энергия</span></div></div>
+      </article>
+    </div>
+    <div class="extra">
+      <div class="ex rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><div><h4>Постановка танца</h4><p>Номер под вашу задачу и музыку — детали обсудим в WhatsApp.</p></div></div>
+      <div class="ex rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 4-3 7-7 10z"/></svg></div><div><h4>Танцы для начинающих</h4><p>Без опыта и подготовки — можно начать с нуля.</p></div></div>
+      <div class="ex price rv d2"><span class="lbl">Стоимость</span><span class="v">Первое занятие — бесплатно</span><p>Акция действует с 19.08 по 01.11.2026. Стоимость абонементов подскажем в <a href="https://wa.me/79253755705" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap in">
+    <div class="eighteen">
+      <div class="eyebrow rv"><i></i>О коллективе</div>
+      <div class="num rv d1" aria-label="18">18<span class="refl" aria-hidden="true">18</span></div>
+      <div class="cap rv d2">лет истории — и всё та же <em>большая семья</em></div>
+      <p class="s rv d3">«Отражение» — творческий коллектив из Москвы, который растит не просто танцоров, а артистов: со сценой, выездами и своими спектаклями.</p>
+    </div>
+    <div>
+      <div class="pts">
+        <div class="pt wide rv"><div class="score">5.0</div><div><span class="stars">★★★★★</span><h4>Рейтинг на Яндекс Картах</h4><p>93 отзыва от родителей и учеников — средняя оценка 5 из 5.</p></div></div>
+        <div class="pt rv"><span class="k">Сцена</span><h4>Выезды, фестивали и чемпионаты</h4><p>Ребята регулярно выступают и ездят на конкурсы — опыт, который не получить в зале.</p></div>
+        <div class="pt rv d1"><span class="k">Спектакли</span><h4>Музыкальные спектакли основного состава</h4><p>Полноценные постановки, в которых танец соединяется с театром и музыкой.</p></div>
+        <div class="pt rv"><span class="k">Возраст</span><h4>Дети от 5 лет и взрослые</h4><p>Приходите на пробное занятие — администратор подскажет подходящую группу.</p></div>
+        <div class="pt rv d1"><span class="k">Удобно</span><h4>Ежедневно 10:00–22:00</h4><p>Без выходных — по будням и в выходные. Рядом есть парковка.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow rv"><i></i>Отзывы родителей</div><h2 class="rv d1">Что пишут <em>о нас</em></h2></div>
+      <p class="rv d2">Короткие выдержки из реальных отзывов на Яндекс Картах. Полные тексты — в карточке коллектива.</p>
+    </div>
+    <div class="quotes">
+      <figure class="q rv"><blockquote>«Отражение» — это не просто танцевальная студия, здесь каждый номер превращается в настоящую историю.</blockquote><figcaption class="who"><b>Анастасия Б.</b><span>Яндекс Карты · 28 августа</span></figcaption></figure>
+      <figure class="q rv d1"><blockquote>Каждый номер в «Отражении» – это не просто танец, это целая история, которую дети проживают на сцене.</blockquote><figcaption class="who"><b>Елена Фукс</b><span>Яндекс Карты · 29 июня</span></figcaption></figure>
+      <figure class="q rv d2"><blockquote>Тренерский состав супер!! Атмосфера в коллективе на высшем уровне.</blockquote><figcaption class="who"><b>Дима З.</b><span>Яндекс Карты · 25 июня</span></figcaption></figure>
+    </div>
+    <p class="note rv"><a href="https://yandex.ru/maps/org/228758926408/reviews/" target="_blank" rel="noopener">Читать все 93 отзыва на Яндекс Картах →</a></p>
+  </div>
+</section>
+
+<!-- STAGE -->
+<section class="sec stage" id="stage">
+  <div class="wrap in">
+    <div>
+      <div class="eyebrow rv"><i></i>Сцена</div>
+      <h2 class="rv d1">Не только зал —<br><em>настоящая сцена</em></h2>
+      <p class="l rv d2">Здесь учатся не ради «галочки»: у ребят появляются свои выступления, аплодисменты и друзья по коллективу.</p>
+      <ul class="rv d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Отчётные концерты — праздник для детей и родителей</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Выезды, фестивали и чемпионаты</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Музыкальные спектакли основного состава</li>
+      </ul>
+      <div class="pr rv">Например, <b>спектакль «Идеальное преступление»</b> — его премьеру в отзыве на Яндекс Картах называют «настоящим шедевром».</div>
+    </div>
+    <div class="collage rv d1">
+      <figure class="f1"><img loading="lazy" src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=1600&q=70&auto=format" alt="Силуэты артистов на фоне занавеса"></figure>
+      <figure class="f2"><img loading="lazy" src="https://images.unsplash.com/photo-1511715282680-fbf93a50e721?w=1200&q=70&auto=format" alt="Танцовщица в движении на тёмной сцене"></figure>
+      <figure class="f3"><img loading="lazy" src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=1600&q=70&auto=format" alt="Занятие в танцевальном зале"></figure>
+      <div class="lab"><small>Сезон</small>Репетиции в зале, премьеры — на сцене</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec book" id="book">
+  <div class="wrap in">
+    <div>
+      <div class="eyebrow rv"><i></i>Как записаться</div>
+      <h2 class="rv d1">Запись на<br><em>пробное занятие</em></h2>
+      <ol class="steps">
+        <li class="rv"><span class="no">01</span><div><h4>Напишите в WhatsApp или позвоните</h4><p>Расскажите, сколько лет ребёнку и что ему ближе — или что интересно вам.</p></div></li>
+        <li class="rv d1"><span class="no">02</span><div><h4>Подберём группу</h4><p>По возрасту, уровню и направлению — и предложим удобное время.</p></div></li>
+        <li class="rv d2"><span class="no">03</span><div><h4>Приходите на пробное занятие</h4><p>Первое занятие — бесплатно. Достаточно удобной одежды и хорошего настроения.</p></div></li>
+        <li class="rv d3"><span class="no">04</span><div><h4>Остаётесь — оформляем абонемент</h4><p>И добро пожаловать в большую танцевальную семью.</p></div></li>
+      </ol>
+    </div>
+    <form class="form rv d1" id="f" novalidate>
+      <svg class="sprig" viewBox="0 0 160 220" aria-hidden="true"><path d="M20 210 C 50 160, 70 110, 120 20"/><path class="lf" d="M44 168 C 20 160, 12 140, 18 126 C 34 132, 46 148, 44 168z"/><path class="lf" d="M58 140 C 80 128, 96 132, 104 146 C 86 152, 70 150, 58 140z"/><path class="lf" d="M70 112 C 48 100, 44 82, 52 70 C 66 80, 74 96, 70 112z"/></svg>
+      <h3>Записаться на бесплатное пробное</h3>
+      <p class="sub">Оставьте контакты — администратор напишет и подберёт группу.</p>
+      <label class="fld"><span>Как к вам обращаться</span><input type="text" name="n" placeholder="Имя" autocomplete="off"></label>
+      <div class="row2">
+        <label class="fld"><span>Возраст танцора</span><select name="a"><option>5–7 лет</option><option>8–11 лет</option><option>12–15 лет</option><option>16+ лет</option><option>Взрослый</option></select></label>
+        <label class="fld"><span>Направление</span><select name="d"><option>Театр танца</option><option>Современная хореография</option><option>Хип-хоп</option><option>Пока не знаю</option></select></label>
+      </div>
+      <label class="fld"><span>Телефон или WhatsApp</span><input type="tel" name="p" placeholder="+7 ___ ___-__-__" autocomplete="off"></label>
+      <button class="btn btn-main" type="submit">Записаться</button>
+      <div class="ok" id="ok" role="status">Это концепт — в рабочей версии заявка придёт администратору в WhatsApp.</div>
+      <p class="fine">Или сразу: <a href="https://wa.me/79253755705" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">WhatsApp</a> · <a href="tel:+79395125417" style="border-bottom:1px solid currentColor">+7 939 512-54-17</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="wrap in">
+    <div class="cc rv">
+      <div class="eyebrow"><i></i>Контакты</div>
+      <h2>Ждём вас <em>в зале</em></h2>
+      <div class="cl">
+        <div><div class="k">Адрес</div><div class="v">Москва, 1-я Вольская улица, 1</div><div class="h">рядом есть парковка</div></div>
+        <div><div class="k">Часы работы</div><div class="v n">Ежедневно 10:00–22:00</div><div class="h">без выходных</div></div>
+        <div><div class="k">Звонки</div><div class="v n"><a href="tel:+79395125417">+7 939 512-54-17</a></div><div class="h">администратор</div></div>
+        <div><div class="k">WhatsApp</div><div class="v n"><a href="https://wa.me/79253755705" target="_blank" rel="noopener">+7 925 375-57-05</a></div><div class="h">для записи и вопросов</div></div>
+      </div>
+      <div class="cbtn">
+        <a class="btn btn-wa" href="https://wa.me/79253755705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Написать в WhatsApp</a>
+        <a class="btn btn-tg" href="https://t.me/otrazhenie_dance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.2 15.1c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.3 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.4 13 1.6 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>Telegram-канал</a>
+      </div>
+    </div>
+    <a class="mapcard rv d1" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%201-%D1%8F%20%D0%92%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%201" target="_blank" rel="noopener" aria-label="Открыть адрес на Яндекс Картах">
+      <svg class="m" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="420" fill="#1d3a2c"/>
+        <g fill="#27493a"><rect x="20" y="30" width="120" height="90" rx="10"/><rect x="160" y="20" width="90" height="120" rx="10"/><rect x="270" y="40" width="110" height="70" rx="10"/><rect x="30" y="150" width="90" height="110" rx="10"/><rect x="250" y="140" width="130" height="100" rx="10"/><rect x="40" y="290" width="140" height="100" rx="10"/><rect x="210" y="270" width="80" height="120" rx="10"/><rect x="310" y="270" width="70" height="80" rx="10"/></g>
+        <path d="M-10 136 C 120 140, 260 128, 420 132" stroke="#3b6450" stroke-width="12" fill="none"/>
+        <path d="M150 -10 C 146 120, 156 280, 140 430" stroke="#3b6450" stroke-width="10" fill="none"/>
+        <path d="M-10 268 C 100 262, 300 276, 420 258" stroke="#335a47" stroke-width="7" fill="none"/>
+        <path d="M232 -10 C 240 100, 232 250, 244 430" stroke="#335a47" stroke-width="6" fill="none"/>
+        <g fill="none" stroke="#9db394" stroke-opacity=".35" stroke-width="1.3"><circle cx="200" cy="190" r="60"/><circle cx="200" cy="190" r="110"/></g>
+      </svg>
+      <div class="pin"><div class="bub">Театр танца «Отражение»</div><div class="pt2"></div></div>
+      <div class="go"><span>Построить маршрут<small>1-я Вольская ул., 1 · Яндекс Карты</small></span><span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+  </div>
+  <div class="bigmark" aria-hidden="true"><div class="w">Отражение</div><div class="w r">Отражение</div></div>
+</section>
+</main>
+
+<footer><div class="in">
+  <span>Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></span>
+  <span>Фото: Unsplash (иллюстративные)</span>
+</div></footer>
+
+<div class="mcta" id="mcta">
+  <a class="btn btn-main" href="https://wa.me/79253755705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Пробное бесплатно</a>
+  <a class="btn ph" href="tel:+79395125417" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var rb=document.getElementById('rb'),root=document.documentElement;
+  function setRb(){root.style.setProperty('--rb',rb.offsetHeight+'px')}
+  setRb();window.addEventListener('resize',setRb);
+  requestAnimationFrame(function(){document.body.classList.add('loaded')});
+  var nav=document.getElementById('nav'),m=document.getElementById('mcta');
+  function onS(){var y=window.scrollY;nav.classList.toggle('sc',y>10);m.classList.toggle('on',y>420)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in-v')});
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('ok');ok.classList.remove('on');void ok.offsetWidth;ok.classList.add('on')});
+})();
+</script>
+</body>
+</html>

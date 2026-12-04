@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fat Tony (тюнинг-ателье) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для тюнинг-ателье Fat Tony от агентства TIDEWAY. Не официальный сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f3ede1; --paper:#faf6ee; --line:#ddd3c0; --ink:#1a1c18; --muted:#5f6157;
+  --green:#123327; --green-2:#0c2219; --green-3:#1c4a39; --brass:#b48a4c; --brass-l:#d9b67a;
+  --ease:cubic-bezier(.22,1,.36,1); --rib:36px;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+.serif{font-family:var(--serif)}
+.eyebrow{font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+
+/* ribbon */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:100;background:#06101c;color:#cfe3ea;font:500 12.5px/1.35 var(--sans);border-bottom:1px solid rgba(34,224,200,.25)}
+.ribbon .in{max-width:1240px;margin:0 auto;padding:7px 32px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.ribbon p{flex:1;min-width:0}
+.ribbon a.l{color:#22e0c8;text-decoration:underline;text-underline-offset:2px;margin-left:6px;white-space:nowrap}
+.ribbon a.b{flex:none;background:#22e0c8;color:#06101c;font-weight:700;padding:5px 14px;border-radius:999px;font-size:12px}
+
+/* header */
+header.top{position:sticky;top:var(--rib);z-index:50;background:rgba(243,237,225,.88);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+header.top.scrolled{border-color:var(--line)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.mark{display:flex;align-items:baseline;gap:12px}
+.mark b{font:italic 600 30px/1 var(--serif);letter-spacing:-.01em;color:var(--green)}
+.mark span{font:600 10.5px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+nav.menu{display:flex;gap:30px;font-size:14px;font-weight:500;color:#3a3c35}
+nav.menu a{position:relative;padding:4px 0}
+nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+nav.menu a:hover::after{transform:scaleX(1)}
+.hphone{font-weight:600;font-size:15px;color:var(--green);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hphone i{width:8px;height:8px;border-radius:50%;background:var(--brass);display:inline-block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:600 15px/1 var(--sans);transition:transform .8s var(--ease),background .6s var(--ease),color .6s var(--ease),box-shadow .8s var(--ease);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-green{background:var(--green);color:var(--paper);box-shadow:0 10px 30px -14px rgba(18,51,39,.7)}
+.btn-green:hover{background:var(--green-3);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(26,28,24,.25);color:var(--ink)}
+.btn-line:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.btn-brass{background:var(--brass-l);color:var(--green-2)}
+.btn-brass:hover{background:#e6c68e;transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(250,246,238,.3);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--brass-l);color:var(--brass-l);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:56px 0 96px;position:relative}
+.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.hero h1{font:500 clamp(44px,6.1vw,84px)/.98 var(--serif);letter-spacing:-.02em;color:var(--green-2);margin:22px 0 26px}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero .lead{font-size:18px;line-height:1.65;color:#3d3f38;max-width:540px}
+.hero .ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.chip{display:none}
+.btn .sm{display:none}
+.hero .note::before{content:"";width:28px;height:1px;background:var(--brass)}
+.visual{position:relative}
+.frame{position:relative;border-radius:240px 240px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--green)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.loaded .frame img{transform:scale(1)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,34,25,0) 55%,rgba(12,34,25,.55))}
+.visual::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--brass);border-radius:250px 250px 22px 22px;opacity:.55;pointer-events:none}
+.badge{position:absolute;left:-36px;bottom:42px;background:var(--green);color:var(--paper);padding:22px 26px;border-radius:16px;box-shadow:0 30px 60px -30px rgba(12,34,25,.8);min-width:230px}
+.badge .r{display:flex;align-items:baseline;gap:10px}
+.badge .r b{font:600 46px/1 var(--serif)}
+.badge .stars{color:var(--brass-l);letter-spacing:2px;font-size:14px}
+.badge small{display:block;font-size:13px;color:rgba(250,246,238,.75);margin-top:6px;line-height:1.45}
+.badge .aw{margin-top:12px;padding-top:12px;border-top:1px solid rgba(250,246,238,.15);font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l)}
+
+/* facts strip */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.facts .in{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 28px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:500 36px/1.05 var(--serif);color:var(--green)}
+.fact span{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* sections */
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.sec-head h2{font:500 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.015em;margin-top:16px}
+.sec-head h2 em{font-style:italic;color:var(--brass)}
+.sec-head p{color:var(--muted);font-size:16.5px;max-width:480px;justify-self:end}
+
+/* price menu */
+.menu-sec{background:var(--green);color:var(--paper)}
+.menu-sec .sec-head p{color:rgba(250,246,238,.68)}
+.menu-sec .sec-head h2 em{color:var(--brass-l)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 72px}
+.cat{padding:8px 0 40px}
+.cat h3{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brass-l);padding-bottom:16px;border-bottom:1px solid rgba(250,246,238,.18);display:flex;justify-content:space-between}
+.cat h3 span{color:rgba(250,246,238,.45);letter-spacing:.12em}
+.row{display:flex;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid rgba(250,246,238,.09)}
+.row .n{font:500 25px/1.15 var(--serif)}
+.row .d{display:block;font:400 13.5px/1.5 var(--sans);color:rgba(250,246,238,.6);margin-top:4px}
+.row .dots{flex:1;border-bottom:1px dotted rgba(250,246,238,.28);transform:translateY(-6px);min-width:20px}
+.row .p{font:600 24px/1 var(--serif);color:var(--brass-l);white-space:nowrap}
+.menu-note{margin-top:28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px 28px;border:1px solid rgba(217,182,122,.35);border-radius:16px;color:rgba(250,246,238,.78);font-size:14.5px}
+.menu-note p{max-width:720px}
+
+/* feature band */
+.band{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--paper)}
+.band .img{position:relative;overflow:hidden}
+.band .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .txt{padding:96px 80px;display:flex;flex-direction:column;justify-content:center}
+.band h2{font:500 clamp(34px,3.8vw,52px)/1.05 var(--serif);margin:18px 0 22px;letter-spacing:-.01em}
+.band h2 em{font-style:italic;color:var(--brass)}
+.band p{color:#44463f;font-size:16.5px;max-width:480px}
+.spec{margin-top:34px;display:grid;gap:0}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line);font-size:14.5px}
+.spec div:last-child{border-bottom:1px solid var(--line)}
+.spec span{color:var(--muted)}
+.spec b{font-weight:600;text-align:right}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dir{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 28px 26px;display:flex;flex-direction:column;transition:transform .9s var(--ease),box-shadow .9s var(--ease),border-color .9s var(--ease)}
+.dir:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(12,34,25,.5);border-color:#cdbf9f}
+.dir .num{font:italic 500 18px/1 var(--serif);color:var(--brass)}
+.dir h3{font:500 29px/1.08 var(--serif);margin:14px 0 14px;color:var(--green-2)}
+.dir ul{list-style:none;font-size:14.5px;color:#4a4c44;display:grid;gap:6px;flex:1}
+.dir li{padding-left:16px;position:relative}
+.dir li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--brass)}
+.dir .sch{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.dir .act{display:flex;gap:8px;margin-top:16px}
+.dir .act a{flex:1;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600;border:1px solid rgba(18,51,39,.22);color:var(--green);transition:background .6s var(--ease),color .6s var(--ease)}
+.dir .act a:first-child{background:var(--green);color:var(--paper);border-color:var(--green)}
+.dir .act a:hover{background:var(--green-3);color:var(--paper);border-color:var(--green-3)}
+.dir .act svg{width:16px;height:16px}
+
+/* projects */
+.proj-sec{background:var(--paper);border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.proj .side{position:sticky;top:150px}
+.proj .side h2{font:500 clamp(36px,4.4vw,60px)/1.02 var(--serif);margin:16px 0 22px;letter-spacing:-.015em}
+.proj .side h2 em{font-style:italic;color:var(--brass)}
+.proj .side p{color:var(--muted);max-width:420px}
+.proj .side .pic{margin-top:36px;border-radius:18px;overflow:hidden;aspect-ratio:16/11}
+.proj .side .pic img{width:100%;height:100%;object-fit:cover}
+.log{list-style:none;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:28px 0;border-bottom:1px solid var(--line)}
+.log .i{font:italic 500 22px/1.2 var(--serif);color:var(--brass)}
+.log .car{font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--green-3)}
+.log p{font:500 24px/1.25 var(--serif);margin-top:10px;color:var(--ink)}
+.log-more{margin-top:28px;display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--green);border-bottom:1px solid var(--brass);padding-bottom:4px}
+
+/* why */
+.why-sec{background:var(--green-2);color:var(--paper);overflow:hidden}
+.why-sec .sec-head p{color:rgba(250,246,238,.65)}
+.why-sec .sec-head h2 em{color:var(--brass-l)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(250,246,238,.14)}
+.why > div{padding:40px 36px 44px 0;border-bottom:1px solid rgba(250,246,238,.14)}
+.why > div:not(:nth-child(3n+1)){padding-left:36px;border-left:1px solid rgba(250,246,238,.14)}
+.why b{display:block;font:500 54px/1 var(--serif);color:var(--brass-l)}
+.why h3{font:500 25px/1.15 var(--serif);margin:18px 0 10px}
+.why p{font-size:14.5px;color:rgba(250,246,238,.68);max-width:320px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.steps{list-style:none;counter-reset:s;margin-top:40px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font:italic 500 26px/1 var(--serif);color:var(--brass)}
+.steps h3{font:600 17px/1.3 var(--sans);color:var(--green-2)}
+.steps p{font-size:14.5px;color:var(--muted);margin-top:6px}
+form.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:0 40px 80px -60px rgba(12,34,25,.55)}
+form.card h3{font:500 34px/1.05 var(--serif);color:var(--green-2)}
+form.card > p{color:var(--muted);font-size:14.5px;margin:10px 0 26px}
+.f{display:block;margin-bottom:14px}
+.f span{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;font:500 16px var(--sans);color:var(--ink);outline:none;transition:border-color .5s var(--ease),box-shadow .5s var(--ease);appearance:none;-webkit-appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat}
+.f input:focus,.f select:focus{border-color:var(--green-3);box-shadow:0 0 0 4px rgba(28,74,57,.1)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.card .btn{width:100%;margin-top:10px}
+.ok{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:#e6efe9;color:var(--green-2);font-size:14.5px;font-weight:500}
+.ok.on{display:block}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+
+/* contacts */
+.contacts{background:var(--green);color:var(--paper)}
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:stretch}
+.ct h2{font:500 clamp(38px,4.6vw,64px)/1.02 var(--serif);margin:16px 0 30px;letter-spacing:-.015em}
+.ct h2 em{font-style:italic;color:var(--brass-l)}
+.ct dl{display:grid;grid-template-columns:150px 1fr;border-top:1px solid rgba(250,246,238,.15)}
+.ct dt,.ct dd{padding:18px 0;border-bottom:1px solid rgba(250,246,238,.15)}
+.ct dt{font:600 11.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass-l)}
+.ct dd{font-size:16px;color:rgba(250,246,238,.9)}
+.ct dd a{border-bottom:1px solid rgba(217,182,122,.5)}
+.ct dd small{display:block;color:rgba(250,246,238,.55);font-size:13px;margin-top:4px}
+.ct .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.mapcard{position:relative;border-radius:24px;overflow:hidden;background:var(--green-2);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;border:1px solid rgba(250,246,238,.1)}
+.mapcard svg.map{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .pin{position:absolute;left:56%;top:44%;transform:translate(-50%,-100%)}
+.mapcard .pin span{display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--brass-l);box-shadow:0 0 0 8px rgba(217,182,122,.18)}
+.mapcard .lbl{position:relative;background:rgba(250,246,238,.97);color:var(--ink);border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mapcard .lbl b{font:500 22px/1.15 var(--serif);display:block}
+.mapcard .lbl small{color:var(--muted);font-size:13px}
+.mapcard .lbl a{flex:none;height:46px;padding:0 20px;border-radius:999px;background:var(--green);color:var(--paper);display:flex;align-items:center;font-weight:600;font-size:14px}
+
+footer{background:var(--green-2);color:rgba(250,246,238,.6);padding:44px 0 40px;font-size:13.5px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .mark b{color:var(--paper)}
+footer .tw{border-top:1px solid rgba(250,246,238,.1);margin-top:28px;padding-top:22px;text-align:center;font-size:12.5px}
+footer .tw a{color:#22e0c8}
+
+/* sticky mobile cta */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:1080px){
+  nav.menu{display:none}
+  .hero .grid{gap:44px}
+  .badge{left:-16px}
+  .band .txt{padding:72px 48px}
+  .dirs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .ribbon .in{padding:6px 16px;font-size:11.5px}
+  header.top .in{height:62px}
+  .mark b{font-size:26px}
+  .mark span{display:none}
+  .hero{padding:28px 0 64px}
+  .hero .grid{grid-template-columns:1fr;gap:40px}
+  .hero h1{margin:16px 0 18px}
+  .hero .lead{font-size:16px;line-height:1.6}
+  .hero .note{display:none}
+  .hero .grid{gap:32px}
+  .hero .ctas{margin-top:28px}
+  .hero .ctas{gap:10px}
+  .hero .ctas .btn{flex:1 1 0;height:52px;padding:0 14px;font-size:14.5px}
+  .hero .ctas .btn svg{display:none}
+  .btn .lg{display:none}.btn .sm{display:inline}
+  .hero h1{font-size:42px;line-height:1}
+  .hero .eyebrow{font-size:11px;letter-spacing:.14em}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:16px}
+  .chip .st{color:var(--brass)}
+  .visual{margin:0 8px 0 14px}
+  .frame{aspect-ratio:5/5.4;border-radius:200px 200px 16px 16px}
+  .visual::before{border-radius:210px 210px 20px 20px;inset:-10px 10px 10px -10px}
+  .badge{left:-14px;bottom:22px;padding:16px 18px;min-width:0;max-width:78%}
+  .badge .r b{font-size:38px}
+  .facts .in{grid-template-columns:1fr 1fr}
+  .fact{padding:22px 0 22px 18px}
+  .fact:nth-child(odd){border-left:0;padding-left:0}
+  .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .fact b{font-size:30px}
+  .sec{padding:80px 0}
+  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:40px}
+  .sec-head p{justify-self:start}
+  .menu-grid{grid-template-columns:1fr}
+  .row .n{font-size:22px}
+  .row .p{font-size:21px}
+  .menu-note{padding:20px}
+  .menu-note .btn{width:100%}
+  .band{grid-template-columns:1fr;min-height:0}
+  .band .img{height:320px}
+  .band .txt{padding:60px 20px 72px}
+  .dirs{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr;gap:36px}
+  .proj .side{position:static}
+  .log li{grid-template-columns:44px 1fr;gap:10px;padding:22px 0}
+  .log p{font-size:21px}
+  .why{grid-template-columns:1fr}
+  .why > div,.why > div:not(:nth-child(3n+1)){padding:30px 0;border-left:0}
+  .why b{font-size:46px}
+  .book{grid-template-columns:1fr;gap:44px}
+  form.card{padding:26px 20px}
+  .f2{grid-template-columns:1fr;gap:0}
+  .ct{grid-template-columns:1fr;gap:44px}
+  .ct dl{grid-template-columns:1fr}
+  .ct dt{padding:16px 0 0;border-bottom:0}
+  .ct dd{padding:4px 0 16px}
+  .ct .btns .btn{flex:1 1 100%}
+  .mapcard{min-height:340px;padding:16px}
+  .mapcard .pin{top:34%}
+  .mapcard .lbl{flex-direction:column;align-items:flex-start}
+  .mapcard .lbl a{width:100%;justify-content:center}
+  footer{padding-bottom:110px}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px;padding:8px;background:rgba(12,34,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .9s var(--ease)}
+  .mcta.show{transform:none}
+  .mcta a{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--paper)}
+  .mcta a:first-child{background:var(--brass-l);color:var(--green-2)}
+  .mcta svg{width:17px;height:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+  .frame img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon" id="ribbon"><div class="in">
+  <p>Концепт главной страницы для «Fat Tony (тюнинг-ателье)» от агентства TIDEWAY · не официальный сайт <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  <a class="b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div></div>
+
+<header class="top" id="top"><div class="wrap in">
+  <a href="#" class="mark" aria-label="Fat Tony — на главную"><b>Fat Tony</b><span>тюнинг-ателье · с 2012</span></a>
+  <nav class="menu" aria-label="Разделы">
+    <a href="#price">Услуги и цены</a>
+    <a href="#masters">Направления</a>
+    <a href="#projects">Проекты</a>
+    <a href="#book">Запись</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="hphone" href="tel:+74951504530"><i></i>+7 (495) 150-45-30</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="chip rv"><span class="st">★</span> 5,0 · Яндекс Карты · 1 060 оценок</div>
+      <div class="eyebrow rv">Тюнинг-ателье · Москва, Подъёмная улица</div>
+      <h1 class="rv d1">Жизнь слишком коротка, чтобы ездить на <em>скучных</em> автомобилях</h1>
+      <p class="lead rv d2">Антигравийная плёнка и винил, шумоизоляция и автозвук, перешив салона, кузовной цех и техцентр — всё в одном ателье, которое работает с 1 октября 2012 года.</p>
+      <div class="ctas rv d3">
+        <a class="btn btn-green" href="tel:+74951504530">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Позвонить в ателье
+        </a>
+        <a class="btn btn-line" href="#masters"><span class="lg">Написать мастеру направления</span><span class="sm">Написать мастеру</span></a>
+      </div>
+      <p class="note rv d3">Итоговую цену называем после осмотра и фиксируем в договоре</p>
+    </div>
+    <div class="visual rv d2">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=1600&q=70&auto=format" alt="Чёрный спортивный автомобиль на закате" fetchpriority="high"></div>
+      <div class="badge">
+        <div class="r"><b>5,0</b><span class="stars">★★★★★</span></div>
+        <small>Яндекс Карты · 1 060 оценок<br>и 480 отзывов</small>
+        <div class="aw">«Хорошее место 2026»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts"><div class="wrap in">
+  <div class="fact rv"><b>с 2012</b><span>ателье открылось 1 октября 2012 года</span></div>
+  <div class="fact rv d1"><b>5,0</b><span>средняя оценка на Яндекс Картах</span></div>
+  <div class="fact rv d2"><b>6</b><span>направлений: от техцентра до пошива салона</span></div>
+  <div class="fact rv d3"><b>0 ₽</b><span>эвакуатор при заказ-наряде более 100 000 ₽</span></div>
+</div></div>
+
+<section class="sec menu-sec" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Услуги и цены</div><h2 class="rv d1">Прейскурант <em>ателье</em></h2></div>
+      <p class="rv d2">Цены — из карточки ателье на Яндекс Картах. Стоимость зависит от марки, модели и состояния автомобиля, поэтому точную сумму называем после осмотра.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="cat rv">
+        <h3>Плёнки и цвет <span>ориентир</span></h3>
+        <div class="row"><div><div class="n">Антигравийная защита кузова</div><span class="d">Полиуретановые плёнки для ЛКП</span></div><i class="dots"></i><div class="p">350 000 ₽</div></div>
+        <div class="row"><div><div class="n">Оклейка кузова винилом</div><span class="d">Смена цвета с возможностью вернуться в сток</span></div><i class="dots"></i><div class="p">250 000 ₽</div></div>
+        <div class="row"><div><div class="n">Ламинация деталей карбоном</div><span class="d">Углеволокно и профессиональные смолы</span></div><i class="dots"></i><div class="p">8 500 ₽</div></div>
+        <div class="row"><div><div class="n">Детейлинг</div><span class="d">Глубокий детейлинг автомобиля</span></div><i class="dots"></i><div class="p">18 000 ₽</div></div>
+      </div>
+      <div class="cat rv d1">
+        <h3>Салон и звук <span>ориентир</span></h3>
+        <div class="row"><div><div class="n">Автозвук</div><span class="d">Проект и установка акустики под задачи и бюджет</span></div><i class="dots"></i><div class="p">300 000 ₽</div></div>
+        <div class="row"><div><div class="n">Пошив салонов</div><span class="d">Включая дизайн-проект и «звёздное небо»</span></div><i class="dots"></i><div class="p">160 000 ₽</div></div>
+        <div class="row"><div><div class="n">Шумоизоляция</div><span class="d">Полная шумоизоляция автомобиля</span></div><i class="dots"></i><div class="p">150 000 ₽</div></div>
+      </div>
+      <div class="cat rv">
+        <h3>Кузов и колёса <span>ориентир</span></h3>
+        <div class="row"><div><div class="n">Обвесы и кузовной ремонт</div><span class="d">Отдел кузовного ремонта</span></div><i class="dots"></i><div class="p">20 000 ₽</div></div>
+        <div class="row"><div><div class="n">Окрас и продажа кованых дисков</div><span class="d">Заготовки из российского сырья</span></div><i class="dots"></i><div class="p">14 000 ₽</div></div>
+        <div class="row"><div><div class="n">Шиномонтаж на вибростенде Hunter</div><span class="d">Комплекс на 4 колеса, R13–R18</span></div><i class="dots"></i><div class="p">12 240 ₽</div></div>
+      </div>
+      <div class="cat rv d1">
+        <h3>Ещё в ателье</h3>
+        <div class="row"><div><div class="n">Техобслуживание и тормоза</div><span class="d">Диагностика, тормозные системы, тюнинг подвески</span></div><i class="dots"></i><div class="p">по запросу</div></div>
+        <div class="row"><div><div class="n">Выхлопные системы</div><span class="d">Изготовление под ваш автомобиль</span></div><i class="dots"></i><div class="p">по запросу</div></div>
+        <div class="row"><div><div class="n">Свет, ремни, суппорты</div><span class="d">Светодиодный тюнинг, цветные ремни, покраска суппортов</span></div><i class="dots"></i><div class="p">по запросу</div></div>
+      </div>
+    </div>
+    <div class="menu-note rv">
+      <p>Цены справочные и не являются офертой. Окончательную стоимость согласуем после осмотра и фиксируем в договоре и заказ-наряде.</p>
+      <a class="btn btn-brass" href="tel:+74951504530">Уточнить цену для своей машины</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="img"><img class="lazy" loading="lazy" src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=1600&q=70&auto=format" alt="Мастер наносит защитную плёнку на кузов автомобиля"></div>
+  <div class="txt">
+    <div class="eyebrow rv">Плёнки и цвет</div>
+    <h2 class="rv d1">Плёнка, которая <em>бережёт</em> заводской лак</h2>
+    <p class="rv d2">Полиуретановая плёнка — самый надёжный способ уберечь ЛКП от сколов и царапин. Бронируем кузов прозрачным полиуретаном в глянце, сатине или мате, а цветной полиуретан и винил меняют цвет машины с возможностью вернуться в сток.</p>
+    <div class="spec rv d3">
+      <div><span>Прозрачный полиуретан</span><b>глянец · сатин · мат</b></div>
+      <div><span>Смена цвета</span><b>цветной полиуретан, винил</b></div>
+      <div><span>Мастер направления</span><b>пн–пт, 10:00–20:00</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="masters">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Направления</div><h2 class="rv d1">Пишите <em>сразу мастеру</em> своего направления</h2></div>
+      <p class="rv d2">У каждого цеха свой специалист, свой телефон и свой Telegram. Так вопрос не теряется у администратора, а ответ даёт тот, кто будет делать работу.</p>
+    </div>
+    <div class="dirs">
+      <article class="dir rv">
+        <span class="num">I</span><h3>Детейлинг и плёнки</h3>
+        <ul><li>Полировка и химчистка</li><li>Антигравийные и цветные плёнки</li><li>Винилография</li><li>Защита салона и экранов</li></ul>
+        <div class="sch"><span>Пн–Пт</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/vinyl_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79266040055">Позвонить</a></div>
+      </article>
+      <article class="dir rv d1">
+        <span class="num">II</span><h3>Автозвук и шумоизоляция</h3>
+        <ul><li>Проектирование и установка акустики</li><li>Шумоизоляция салона</li><li>Дополнительное оборудование</li></ul>
+        <div class="sch"><span>Вт–Сб</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/avtozvuk_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79266040044">Позвонить</a></div>
+      </article>
+      <article class="dir rv d2">
+        <span class="num">III</span><h3>Салон и свет</h3>
+        <ul><li>Пошив салонов</li><li>«Звёздное небо»</li><li>Цветные ремни безопасности</li><li>Светодиодный тюнинг</li></ul>
+        <div class="sch"><span>Пн–Пт</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/poshiv_salonov_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79266040088">Позвонить</a></div>
+      </article>
+      <article class="dir rv">
+        <span class="num">IV</span><h3>Кузовной цех</h3>
+        <ul><li>Кузовной ремонт и покраска</li><li>Установка обвесов</li><li>Карбон и антихром</li><li>Покраска суппортов</li></ul>
+        <div class="sch"><span>Пн–Пт</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/Alexander_Kuzovnoi_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79267045533">Позвонить</a></div>
+      </article>
+      <article class="dir rv d1">
+        <span class="num">V</span><h3>Шиномонтаж и диски</h3>
+        <ul><li>Шиномонтаж на вибростенде Hunter</li><li>Покраска и ремонт дисков</li><li>Изготовление кованых дисков</li></ul>
+        <div class="sch"><span>Пн–Сб</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/Exhaust_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79266046600">Позвонить</a></div>
+      </article>
+      <article class="dir rv d2">
+        <span class="num">VI</span><h3>Техцентр</h3>
+        <ul><li>Техническое обслуживание</li><li>Тормозные системы</li><li>Диагностика</li><li>Тюнинг подвески</li></ul>
+        <div class="sch"><span>Пн–Пт</span><span>10:00–20:00</span></div>
+        <div class="act"><a href="https://t.me/texcenter_fattony" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Telegram</a><a href="tel:+79266040066">Позвонить</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec proj-sec" id="projects">
+  <div class="wrap proj">
+    <div class="side">
+      <div class="eyebrow rv">Свежие проекты</div>
+      <h2 class="rv d1">Что недавно <em>выехало</em> из наших ворот</h2>
+      <p class="rv d2">Короткие истории из бортжурнала ателье: от бронирования кузова плёнкой до холодного впуска на пикапе.</p>
+      <div class="pic rv d2"><img class="lazy" loading="lazy" src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1600&q=70&auto=format" alt="Мастер работает в моторном отсеке"></div>
+    </div>
+    <div>
+      <ol class="log">
+        <li class="rv"><span class="i">01</span><div><span class="car">Audi Q5 L</span><p>Забронировали кузов прозрачным глянцевым полиуретаном, сделали шумоизоляцию дверей и арок, установили видеорегистратор</p></div></li>
+        <li class="rv"><span class="i">02</span><div><span class="car">Mini Cooper</span><p>Оклеили цветным полиуретаном, заменили хромированные детали, окрасили диски и суппорта, провели детейлинг и ТО</p></div></li>
+        <li class="rv"><span class="i">03</span><div><span class="car">Porsche Cayenne</span><p>Окрасили диски и собрали колёса на стендах Hunter — заменили покрышку с высокой силовой неоднородностью</p></div></li>
+        <li class="rv"><span class="i">04</span><div><span class="car">Toyota Land Cruiser Prado</span><p>Установили усиленную тормозную систему Brembo</p></div></li>
+        <li class="rv"><span class="i">05</span><div><span class="car">Avatr 11</span><p>Оклеили белоснежный кузов прозрачным матовым полиуретаном</p></div></li>
+        <li class="rv"><span class="i">06</span><div><span class="car">RAM 1500</span><p>Установили систему холодного впуска</p></div></li>
+      </ol>
+      <a class="log-more rv" href="https://drive2.ru/o/FatTonyStudio" target="_blank" rel="noopener">Весь бортжурнал на DRIVE2 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec why-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Почему Fat Tony</div><h2 class="rv d1">Делаем каждый автомобиль <em>как свой</em></h2></div>
+      <p class="rv d2">Команда ателье — специалисты с опытом и художественным вкусом. Вот что за этим стоит в цифрах и фактах.</p>
+    </div>
+    <div class="why">
+      <div class="rv"><b>14 лет</b><h3>Работаем с 2012 года</h3><p>Ателье открылось 1 октября 2012 года и с тех пор выросло до шести направлений на одной площадке.</p></div>
+      <div class="rv d1"><b>5,0</b><h3>Оценка на Яндекс Картах</h3><p>1 060 оценок и 480 отзывов, отметка «Хорошее место 2026». Ещё больше отзывов — на DRIVE2.</p></div>
+      <div class="rv d2"><b>1 адрес</b><h3>Всё под одной крышей</h3><p>Плёнки, звук, салон, кузов, диски и ТО — машину не нужно возить по разным сервисам.</p></div>
+      <div class="rv"><b>Hunter</b><h3>Профильное оборудование</h3><p>Вибростенд Road Force Elite и станок Revolution для шиномонтажа с адаптацией и балансировкой.</p></div>
+      <div class="rv d1"><b>Договор</b><h3>Цена фиксируется</h3><p>Стоимость согласуем после осмотра и закрепляем в договоре и заказ-наряде.</p></div>
+      <div class="rv d2"><b>0 ₽</b><h3>Эвакуатор</h3><p>Бесплатно, если стоимость работ в заказ-наряде больше 100 000 ₽.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap book">
+    <div>
+      <div class="eyebrow rv">Как записаться</div>
+      <h2 class="rv d1" style="font:500 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.015em;margin-top:16px">Четыре шага <em style="color:var(--brass)">до выдачи</em> машины</h2>
+      <ol class="steps">
+        <li class="rv"><div><h3>Оставьте заявку или напишите мастеру</h3><p>Через форму, по телефону ателье или в Telegram нужного направления.</p></div></li>
+        <li class="rv d1"><div><h3>Осмотр и расчёт</h3><p>Смотрим автомобиль вживую и считаем работу под марку, модель и состояние.</p></div></li>
+        <li class="rv d2"><div><h3>Договор и заказ-наряд</h3><p>Стоимость закрепляем в договоре и заказ-наряде. При заказ-наряде более 100 000 ₽ эвакуатор бесплатный.</p></div></li>
+        <li class="rv d3"><div><h3>Работа и выдача</h3><p>Показываем результат и отдаём машину.</p></div></li>
+      </ol>
+    </div>
+    <form class="card rv d1" id="form" novalidate>
+      <h3>Заявка за минуту</h3>
+      <p>Мастер свяжется с вами и уточнит детали.</p>
+      <div class="f2">
+        <label class="f"><span>Имя</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label class="f"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      </div>
+      <label class="f"><span>Автомобиль</span><input type="text" name="car" placeholder="Марка, модель, год"></label>
+      <label class="f"><span>Что нужно сделать</span>
+        <select name="service">
+          <option>Антигравийная плёнка</option><option>Оклейка винилом</option><option>Детейлинг</option>
+          <option>Автозвук и шумоизоляция</option><option>Пошив салона, «звёздное небо»</option>
+          <option>Кузовной ремонт, обвесы, карбон</option><option>Шиномонтаж и диски</option><option>Техобслуживание</option>
+        </select>
+      </label>
+      <button class="btn btn-green" type="submit">Отправить заявку</button>
+      <div class="ok" id="ok" role="status">Это концепт — в рабочей версии заявка сразу уйдёт мастеру в Telegram</div>
+      <p class="fine">Можно и без формы: <a href="tel:+74951504530" style="border-bottom:1px solid var(--brass)">+7 (495) 150-45-30</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec contacts" id="contacts">
+  <div class="wrap ct">
+    <div>
+      <div class="eyebrow rv" style="color:var(--brass-l)">Контакты</div>
+      <h2 class="rv d1">Приезжайте <em>в ателье</em></h2>
+      <dl class="rv d2">
+        <dt>Адрес</dt><dd>Москва, ул. Подъёмная, 14, стр. 10<small>ЮВАО, Южнопортовый район</small></dd>
+        <dt>Часы</dt><dd>Пн–Сб, 10:00–20:00<small>У каждого направления свои рабочие дни — см. раздел «Направления»</small></dd>
+        <dt>Телефон</dt><dd><a href="tel:+74951504530">+7 (495) 150-45-30</a><small>Звонки через мессенджеры могут не проходить — надёжнее обычный звонок</small></dd>
+        <dt>Почта</dt><dd><a href="mailto:info@fat-tony.ru">info@fat-tony.ru</a></dd>
+      </dl>
+      <div class="btns rv d3">
+        <a class="btn btn-brass" href="tel:+74951504530">Позвонить</a>
+        <a class="btn btn-ghost" href="https://wa.me/79266040033" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://t.me/fattonystudio" target="_blank" rel="noopener">Канал в Telegram</a>
+      </div>
+    </div>
+    <div class="mapcard rv d2">
+      <svg class="map" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(250,246,238,.05)"/></pattern></defs>
+        <rect width="600" height="520" fill="url(#g)"/>
+        <path d="M-20 360 C120 330 220 300 330 240 S520 120 640 90" fill="none" stroke="rgba(120,170,190,.22)" stroke-width="38"/>
+        <path d="M60 -10 L210 530" stroke="rgba(250,246,238,.13)" stroke-width="10"/>
+        <path d="M-10 170 L620 250" stroke="rgba(250,246,238,.11)" stroke-width="7"/>
+        <path d="M400 -10 L300 530" stroke="rgba(250,246,238,.09)" stroke-width="6"/>
+        <path d="M-10 450 L620 410" stroke="rgba(250,246,238,.08)" stroke-width="5"/>
+        <path d="M480 -10 L560 530" stroke="rgba(250,246,238,.06)" stroke-width="4"/>
+        <g fill="rgba(250,246,238,.045)"><rect x="230" y="60" width="120" height="70" rx="6"/><rect x="420" y="270" width="110" height="90" rx="6"/><rect x="90" y="220" width="90" height="60" rx="6"/><rect x="340" y="300" width="60" height="80" rx="6"/></g>
+      </svg>
+      <div class="pin"><span></span></div>
+      <div class="lbl">
+        <div><b>Подъёмная, 14, стр. 10</b><small>Москва, 109052</small></div>
+        <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B0%D1%8F%2C%2014%20%D1%81%D1%8210%20Fat%20Tony" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="in">
+      <a href="#" class="mark"><b>Fat Tony</b></a>
+      <span>Тюнинг-ателье · Москва, ул. Подъёмная, 14, стр. 10 · <a href="tel:+74951504530" style="white-space:nowrap">+7 (495) 150-45-30</a></span>
+    </div>
+    <div class="tw">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a href="tel:+74951504530"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
+  <a href="#masters"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM9.2 14l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2L9.2 14Z"/></svg>Мастеру</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, rib=document.getElementById('ribbon');
+  function setRib(){root.style.setProperty('--rib',rib.offsetHeight+'px')}
+  setRib(); window.addEventListener('resize',setRib);
+  if(window.ResizeObserver) new ResizeObserver(setRib).observe(rib);
+
+  requestAnimationFrame(function(){document.body.classList.add('loaded')});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('vis')});
+
+  var hdr=document.getElementById('top'), m=document.getElementById('mcta');
+  function onS(){var y=window.scrollY; hdr.classList.toggle('scrolled',y>8); m.classList.toggle('show',y>420)}
+  window.addEventListener('scroll',onS,{passive:true}); onS();
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault(); document.getElementById('ok').classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>

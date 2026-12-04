@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lady's Secret Studio (салон красоты) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для студии красоты Lady's Secret в Коммунарке. Подготовлено агентством TIDEWAY.">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0a;
+  --bg2:#15120f;
+  --line:#2c2723;
+  --ink:#f6f0ea;
+  --mute:#9d9a90;
+  --y:#ff8562;
+  --y-ink:#140c09;
+  --rib:36px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(16px,4vw,56px);
+  --disp:"Unbounded",system-ui,sans-serif;
+  --text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;overflow-x:hidden;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--y);color:var(--y-ink)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+
+/* ribbon */
+.rib{position:fixed;inset:0 0 auto 0;height:var(--rib);z-index:100;background:#06101c;color:#cfe9ee;display:flex;align-items:center;gap:12px;padding:0 12px;font:500 12.5px/1.2 var(--text);border-bottom:1px solid rgba(34,224,200,.25)}
+.rib p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rib a.site{color:#22e0c8;white-space:nowrap}
+.rib a.btn{flex-shrink:0;background:#22e0c8;color:#06101c;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+@media (max-width:640px){:root{--rib:52px}.rib a.site{display:none}.rib{font-size:11px;line-height:1.3}.rib p{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}}
+
+/* header */
+.hdr{position:sticky;top:var(--rib);z-index:50;background:rgba(13,11,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .in{display:flex;align-items:center;gap:24px;padding:14px var(--pad);max-width:1440px;margin:0 auto}
+.mark{font:900 17px/1 var(--disp);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+.mark i{font-style:normal;background:var(--y);color:var(--y-ink);padding:3px 6px 2px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:14px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.hdr .tel{font-weight:700;font-size:15px;white-space:nowrap}
+.hdr .cta{background:var(--y);color:var(--y-ink);font-weight:800;font-size:14px;padding:10px 18px;white-space:nowrap;transition:transform .5s var(--ease)}
+.hdr .cta:hover{transform:translateY(-2px)}
+@media (max-width:980px){.nav{display:none}.hdr .tel{margin-left:auto}}
+@media (max-width:560px){.mark i{display:none}.mark{white-space:nowrap;font-size:16px}.hdr .tel{display:none}.hdr .cta{margin-left:auto;padding:9px 14px}}
+
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.lbl{font:700 12px/1.4 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lbl b{color:var(--y);font-weight:800}
+.h2{font:900 clamp(28px,7.6vw,84px)/.95 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+.h2 em{font-style:normal;color:var(--y)}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:calc(100vh - var(--rib) - 71px);max-width:1440px;margin:0 auto}
+.hero .l{padding:clamp(28px,3.4vw,52px) var(--pad);display:flex;flex-direction:column;gap:24px;border-right:1px solid var(--line);justify-content:space-between}
+.hero .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font:900 clamp(56px,8vw,136px)/.84 var(--disp);letter-spacing:-.05em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .ap{color:var(--y)}
+.hero h1 .s2{display:flex;align-items:flex-end;gap:.18em}
+.hero h1 small{font:700 clamp(12px,1.1vw,15px)/1.25 var(--text);letter-spacing:.14em;color:var(--mute);padding-bottom:.9em;max-width:9em;text-transform:uppercase}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:30ch;font-weight:500}
+.lead strong{font-weight:700;box-shadow:inset 0 -.42em 0 rgba(255,133,98,.34)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn-y{display:inline-flex;align-items:center;gap:12px;background:var(--y);color:var(--y-ink);font-weight:800;font-size:17px;padding:18px 26px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 0 0 0 var(--ink)}
+.btn-y:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 0 var(--ink)}
+.btn-y svg{width:20px;height:20px}
+.btn-o{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);font-weight:700;font-size:16px;padding:16px 22px;transition:background .5s var(--ease),color .5s var(--ease)}
+.btn-o:hover{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:7px 12px;font-size:13px;font-weight:600;color:#d7d4ca}
+.chip b{color:var(--y)}
+.hero .r{position:relative;overflow:hidden;background:#1a1a18}
+.hero .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05);transform:scale(1.04);transition:transform 1.4s var(--ease)}
+.hero.on .r img{transform:scale(1)}
+.rate{position:absolute;left:0;bottom:0;background:var(--y);color:var(--y-ink);padding:22px 26px;display:grid;gap:4px;min-width:min(320px,80%)}
+.rate .n{font:900 64px/.9 var(--disp);letter-spacing:-.04em}
+.rate .t{font-weight:700;font-size:14px;line-height:1.35}
+.stars{display:flex;gap:3px}
+.stars svg{width:16px;height:16px}
+.tag{position:absolute;top:18px;right:18px;background:var(--bg);border:1px solid var(--line);padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* marquee */
+.mq{background:var(--y);color:var(--y-ink);overflow:hidden;border-bottom:1px solid var(--y)}
+.mq .tr{display:flex;width:max-content;animation:mq 46s linear infinite}
+.mq span{font:900 clamp(18px,2.2vw,28px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.02em;padding:18px 0;white-space:nowrap}
+.mq span::after{content:"✕";font-size:.7em;margin:0 .9em;vertical-align:.12em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(72px,10vw,140px) 0;border-bottom:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.shead p{max-width:38ch;color:var(--mute);font-size:16px}
+@media (max-width:820px){.shead{grid-template-columns:1fr}}
+
+/* prices */
+.tabs{display:flex;gap:0;border:2px solid var(--ink);margin-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:none;border:0;border-right:2px solid var(--ink);padding:16px 20px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:baseline;transition:background .5s var(--ease),color .5s var(--ease)}
+.tab:last-child{border-right:0}
+.tab small{font-weight:700;font-size:11px;color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--y);color:var(--y-ink)}
+.tab[aria-selected="true"] small{color:var(--y-ink)}
+.tab:hover:not([aria-selected="true"]){background:#1c1c19}
+.panel{display:grid;grid-template-columns:.8fr 1.2fr;border:2px solid var(--ink);border-top:0}
+.panel[hidden]{display:none}
+.panel .ph{position:relative;min-height:420px;border-right:2px solid var(--ink);overflow:hidden;background:#1a1a18}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .ph .cap{position:absolute;left:0;bottom:0;right:0;padding:18px 20px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-weight:700;font-size:14px}
+.panel .ph .cap b{color:var(--y)}
+.rows{padding:clamp(18px,3vw,36px)}
+.row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed #3a3a34}
+.row:last-of-type{border-bottom:0}
+.row .nm{font-weight:600;font-size:17px}
+.row .nm small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-top:2px}
+.row .dots{flex:1;border-bottom:2px dotted #3a3a34;transform:translateY(-5px);min-width:16px}
+.row .pr{font:700 clamp(18px,1.8vw,24px)/1 var(--disp);white-space:nowrap;letter-spacing:-.02em}
+.rows .note{margin-top:18px;font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.rows .note a{color:var(--y);font-weight:700;border-bottom:1px solid currentColor}
+@media (max-width:860px){
+  .tabs{border-width:2px}
+  .tab{padding:14px 16px;font-size:14px}
+  .panel{grid-template-columns:1fr}
+  .panel .ph{min-height:220px;border-right:0;border-bottom:2px solid var(--ink)}
+  .row .nm{font-size:15.5px}
+}
+
+/* offers */
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(28px,4vw,48px);border:2px solid var(--y)}
+.offer{padding:clamp(22px,3vw,36px);display:flex;gap:22px;align-items:center}
+.offer+.offer{border-left:2px solid var(--y)}
+.offer .pc{flex-shrink:0;font:900 clamp(44px,6vw,84px)/.85 var(--disp);color:var(--y);letter-spacing:-.05em}
+.offer h3{font-size:19px;font-weight:800;line-height:1.25}
+.offer p{color:var(--mute);font-size:14px;margin-top:4px}
+@media (max-width:760px){.offers{grid-template-columns:1fr}.offer+.offer{border-left:0;border-top:2px solid var(--y)}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.cell{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;gap:14px;min-height:240px;position:relative}
+.cell .k{font:700 12px/1 var(--text);letter-spacing:.16em;color:var(--mute)}
+.cell h3{font:700 clamp(20px,1.9vw,27px)/1.12 var(--disp);letter-spacing:-.02em}
+.cell p{color:#c9c6bc;font-size:15px;margin-top:auto}
+.c1{grid-column:span 5;background:var(--y);color:var(--y-ink)}
+.c1 .k,.c1 p{color:var(--y-ink)}
+.c1 .big{font:900 clamp(80px,10vw,150px)/.8 var(--disp);letter-spacing:-.06em}
+.c2{grid-column:span 4}.c3{grid-column:span 3}
+.c4{grid-column:span 3}.c5{grid-column:span 4}.c6{grid-column:span 5;padding:0;overflow:hidden;min-height:280px}
+.c6 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.c6 .cap{position:absolute;left:16px;bottom:16px;background:var(--bg);padding:8px 12px;font-size:13px;font-weight:700}
+.brands{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.brands span{border:1px solid #45453e;padding:5px 9px;font-size:12.5px;font-weight:700}
+@media (max-width:1000px){.c1,.c2,.c3,.c4,.c5,.c6{grid-column:span 6}}
+@media (max-width:620px){.c1,.c2,.c3,.c4,.c5,.c6{grid-column:span 12;min-height:auto}.c6{min-height:260px}}
+
+/* booking */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:28px 26px 30px;border-top:2px solid var(--ink);position:relative}
+.step+.step{border-left:1px solid var(--line)}
+.step .no{font:900 54px/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--y);letter-spacing:-.04em}
+.step h3{font-size:19px;font-weight:800;margin:18px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.step+.step{border-left:0}.step{display:grid;grid-template-columns:84px 1fr;gap:0 12px;padding:22px 0}.step .no{font-size:34px;grid-row:span 2}.step h3{margin:4px 0 4px}}
+
+.book{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(40px,6vw,72px);border:2px solid var(--ink)}
+.book .bl{padding:clamp(24px,3.6vw,48px);background:var(--bg2);display:flex;flex-direction:column;gap:18px;border-right:2px solid var(--ink)}
+.book .bl h3{font:900 clamp(26px,3vw,40px)/1 var(--disp);letter-spacing:-.03em;text-transform:uppercase}
+.book .bl p{color:var(--mute)}
+.book .fast{display:grid;gap:10px;margin-top:auto}
+.fast a{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:16px 18px;font-weight:700;transition:border-color .5s var(--ease),background .5s var(--ease)}
+.fast a:hover{border-color:var(--y);background:#1b1b17}
+.fast a span{color:var(--mute);font-weight:600;font-size:14px}
+form.f{padding:clamp(24px,3.6vw,48px);display:grid;gap:14px;align-content:start}
+.f label{display:grid;gap:6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select{background:transparent;border:0;border-bottom:2px solid #3d3d37;padding:12px 0;font-size:17px;font-weight:600;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;letter-spacing:0;text-transform:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--y) 50%),linear-gradient(135deg,var(--y) 50%,transparent 50%);background-position:calc(100% - 14px) 22px,calc(100% - 8px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.f select option{background:#151513;color:var(--ink)}
+.f input:focus,.f select:focus{outline:0;border-bottom-color:var(--y)}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f button{margin-top:10px;background:var(--y);color:var(--y-ink);border:0;font-weight:800;font-size:17px;padding:18px;cursor:pointer;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.f button:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.f .msg{display:none;border:2px solid var(--y);padding:14px 16px;font-weight:700;color:var(--y)}
+.f .msg.show{display:block;animation:fi .8s var(--ease)}
+.f .fine{font-size:12.5px;color:#7d7a71}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.book{grid-template-columns:1fr}.book .bl{border-right:0;border-bottom:2px solid var(--ink)}}
+@media (max-width:420px){.f .two{grid-template-columns:1fr}}
+
+/* contacts */
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,64px);align-items:stretch}
+.ct .addr{font:900 clamp(30px,4.4vw,62px)/.98 var(--disp);letter-spacing:-.035em;text-transform:uppercase}
+.ct .addr em{font-style:normal;color:var(--y)}
+.kv{display:grid;margin-top:36px;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.kv dt{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.kv dd{font-weight:600;font-size:17px}
+.kv dd a{border-bottom:1px solid #4a4a42}
+.kv dd a:hover{border-color:var(--y)}
+@media (max-width:520px){.kv div{grid-template-columns:1fr;gap:4px}}
+.ct .side{display:flex;flex-direction:column;gap:12px}
+.mapcard{position:relative;flex:1;min-height:280px;border:2px solid var(--ink);overflow:hidden;background:#141412;display:block}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);background:var(--y);color:var(--y-ink);font-weight:800;font-size:13px;padding:8px 12px;white-space:nowrap}
+.mapcard .pin::after{content:"";position:absolute;left:50%;bottom:-8px;width:2px;height:8px;background:var(--y)}
+.mapcard .go{position:absolute;right:14px;bottom:14px;background:var(--bg);border:1px solid var(--line);padding:9px 13px;font-size:13px;font-weight:700}
+.mapcard:hover .go{border-color:var(--y);color:var(--y)}
+.msgr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msgr a{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;font-weight:800;border:2px solid var(--ink);transition:background .5s var(--ease),color .5s var(--ease)}
+.msgr a.wa{background:var(--y);color:var(--y-ink);border-color:var(--y)}
+.msgr a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msgr svg{width:20px;height:20px}
+@media (max-width:900px){.ct{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding:48px 0 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer .big{font:900 clamp(30px,7.6vw,150px)/.8 var(--disp);letter-spacing:-.06em;text-transform:uppercase;color:#231e1b;width:100%;margin-bottom:28px;white-space:nowrap;overflow:hidden}
+footer .big span{color:var(--y)}
+footer small{color:var(--mute);font-size:13px}
+footer .tw{color:#7c8b93;font-size:13px}
+footer .tw a{color:#22e0c8}
+
+/* sticky mobile cta */
+.mcta{display:none}
+@media (max-width:760px){
+  .mcta{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,11,10,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .9s var(--ease)}
+  .mcta.show{transform:none}
+  .mcta a{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;font-weight:800;font-size:15px}
+  .mcta .c{border:2px solid var(--ink)}
+  .mcta .w{background:var(--y);color:var(--y-ink)}
+  .mcta svg{width:18px;height:18px}
+  body{padding-bottom:78px}
+}
+
+/* hero mobile */
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr;min-height:0}
+  .hero .l{border-right:0;gap:24px;padding-top:30px;padding-bottom:32px}
+  .hero .r{height:min(78vw,440px)}
+  .hero h1 small{display:none}
+}
+@media (max-width:420px){
+  .hero h1{font-size:15.4vw}
+  .hero .lbl{letter-spacing:.1em;font-size:11px}
+  .why .cell h3{font-size:20px}
+  .btn-y{width:100%;justify-content:center}
+  .btn-o{width:100%;justify-content:center}
+  .rate{padding:16px 18px;min-width:0}
+  .rate .n{font-size:48px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.hl span{display:block;overflow:hidden}
+.hl span>i{display:block;font-style:normal;transform:translateY(102%);transition:transform 1.3s var(--ease)}
+.hero.on .hl span>i{transform:none}
+.hero.on .hl span:nth-child(2)>i{transition-delay:.1s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hl span>i{transform:none}
+  .hero .r img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rib" role="note">
+  <p>Концепт главной страницы для «Lady's Secret Studio (салон красоты)» от агентства TIDEWAY · не официальный сайт</p>
+  <a class="site" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="hdr">
+  <div class="in">
+    <a href="#top" class="mark" aria-label="Lady's Secret Studio — наверх">LADY’S SECRET <i>STUDIO</i></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#price">Цены</a>
+      <a href="#why">Почему мы</a>
+      <a href="#book">Запись</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+79853115055">+7 985 311-50-55</a>
+    <a class="cta" href="https://wa.me/79853115055?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="grid">
+    <div class="l">
+      <div class="top">
+        <span class="lbl"><b>●</b> Коммунарка · ТЦ «Коммунарка», 2 этаж</span>
+        <span class="lbl">Ежедневно 10:00–21:00</span>
+      </div>
+      <h1 class="hl" aria-label="Lady's Secret">
+        <span><i>Lady<span class="ap" style="display:inline;overflow:visible">’</span>s</i></span>
+        <span><i class="s2">Secret <small>студия красоты</small></i></span>
+      </h1>
+      <div style="display:grid;gap:26px">
+        <p class="lead rv">Самая гостеприимная студия красоты <strong>в&nbsp;сердце Новой Москвы</strong>: ногти, ресницы и&nbsp;брови, лазер, косметология и&nbsp;массаж — рядом с&nbsp;метро «Коммунарка».</p>
+        <div class="acts rv d1">
+          <a class="btn-y" href="https://wa.me/79853115055?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.3-.1-.5-.2Z"/></svg>
+            Записаться в WhatsApp
+          </a>
+          <a class="btn-o" href="#price">Смотреть цены</a>
+        </div>
+        <div class="chips rv d2">
+          <span class="chip"><b>−10%</b> на первый визит</span>
+          <span class="chip"><b>−10%</b> в день рождения</span>
+          <span class="chip">м. Коммунарка</span>
+        </div>
+      </div>
+    </div>
+    <div class="r">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1600&q=70&auto=format" alt="Маникюр с тёмным глянцевым покрытием" fetchpriority="high">
+      <span class="tag">Nails · Lash · Brows · Laser · Skin</span>
+      <div class="rate">
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </div>
+        <span class="n">5,0</span>
+        <span class="t">на Яндекс Картах<br>354 оценки · 255 отзывов</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr">
+  <span>Маникюр</span><span>Педикюр</span><span>Подология</span><span>Ресницы</span><span>Брови</span><span>Лазерная эпиляция</span><span>Косметология</span><span>Массаж</span><span>Курсы</span>
+  <span>Маникюр</span><span>Педикюр</span><span>Подология</span><span>Ресницы</span><span>Брови</span><span>Лазерная эпиляция</span><span>Косметология</span><span>Массаж</span><span>Курсы</span>
+</div></div>
+
+<section id="price">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <p class="lbl rv"><b>01</b> Прайс</p>
+        <h2 class="h2 rv d1" style="margin-top:18px">Секрет — в мастерах.<br><em>Цены — не секрет.</em></h2>
+      </div>
+      <p class="rv d2">Самые популярные услуги с ценами прямо на главной — без PDF и лишних кликов. Полный прайс — в онлайн-записи.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist" aria-label="Категории услуг">
+      <button class="tab" role="tab" id="t-n" aria-controls="p-n" aria-selected="true">Ногти <small>01</small></button>
+      <button class="tab" role="tab" id="t-l" aria-controls="p-l" aria-selected="false" tabindex="-1">Ресницы и брови <small>02</small></button>
+      <button class="tab" role="tab" id="t-z" aria-controls="p-z" aria-selected="false" tabindex="-1">Лазер <small>03</small></button>
+      <button class="tab" role="tab" id="t-s" aria-controls="p-s" aria-selected="false" tabindex="-1">Лицо и тело <small>04</small></button>
+      <button class="tab" role="tab" id="t-c" aria-controls="p-c" aria-selected="false" tabindex="-1">Курсы <small>05</small></button>
+    </div>
+
+    <div class="panel rv" role="tabpanel" id="p-n" aria-labelledby="t-n">
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=1200&q=70&auto=format" alt="Мастер делает маникюр"><div class="cap"><b>4/6 рук</b> — комплекс без доплат</div></div>
+      <div class="rows">
+        <div class="row"><span class="nm">Маникюр + гель-лак<small>снятие покрытия входит</small></span><span class="dots"></span><span class="pr">2 900 ₽</span></div>
+        <div class="row"><span class="nm">Маникюр с укреплением гелем</span><span class="dots"></span><span class="pr">3 300 ₽</span></div>
+        <div class="row"><span class="nm">Педикюр (пальчики) + гель-лак</span><span class="dots"></span><span class="pr">2 900 ₽</span></div>
+        <div class="row"><span class="nm">Снятие + педикюр + гель-лак<small>пальчики и стопы</small></span><span class="dots"></span><span class="pr">3 500 ₽</span></div>
+        <div class="row"><span class="nm">Наращивание ногтей, короткие</span><span class="dots"></span><span class="pr">4 500 ₽</span></div>
+        <div class="row"><span class="nm">Сложный педикюр<small>подология, гигиена</small></span><span class="dots"></span><span class="pr">3 700 ₽</span></div>
+        <div class="note"><span>Цены по данным онлайн-записи студии</span><a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Весь прайс →</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-l" aria-labelledby="t-l" hidden>
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&q=70&auto=format" alt="Выразительные ресницы и брови"><div class="cap"><b>Гарантия 3 дня</b> на наращивание</div></div>
+      <div class="rows">
+        <div class="row"><span class="nm">Наращивание ресниц, классика</span><span class="dots"></span><span class="pr">3 000 ₽</span></div>
+        <div class="row"><span class="nm">Наращивание ресниц 2D</span><span class="dots"></span><span class="pr">3 400 ₽</span></div>
+        <div class="row"><span class="nm">LED-наращивание, классика</span><span class="dots"></span><span class="pr">3 500 ₽</span></div>
+        <div class="row"><span class="nm">Ламинирование ресниц</span><span class="dots"></span><span class="pr">2 800 ₽</span></div>
+        <div class="row"><span class="nm">Ламинирование бровей<small>коррекция и окрашивание входят</small></span><span class="dots"></span><span class="pr">2 700 ₽</span></div>
+        <div class="row"><span class="nm">Комплекс: ламинирование ресниц + бровей<small>за один визит, около часа</small></span><span class="dots"></span><span class="pr">5 000 ₽</span></div>
+        <div class="note"><span>Цены по данным онлайн-записи студии</span><a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Весь прайс →</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-z" aria-labelledby="t-z" hidden>
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1200&q=70&auto=format" alt="Гладкая кожа, спа-процедура"><div class="cap"><b>Диодный лазер</b> Made in Germany</div></div>
+      <div class="rows">
+        <div class="row"><span class="nm">Подмышки</span><span class="dots"></span><span class="pr">900 ₽</span></div>
+        <div class="row"><span class="nm">Глубокое бикини</span><span class="dots"></span><span class="pr">1 900 ₽</span></div>
+        <div class="row"><span class="nm">Ноги полностью</span><span class="dots"></span><span class="pr">2 900 ₽</span></div>
+        <div class="row"><span class="nm">Ноги полностью + глубокое бикини + подмышки</span><span class="dots"></span><span class="pr">4 700 ₽</span></div>
+        <div class="row"><span class="nm">Всё тело<small>без лица</small></span><span class="dots"></span><span class="pr">6 500 ₽</span></div>
+        <div class="note"><span>Также шугаринг и воск · цены по данным онлайн-записи</span><a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Весь прайс →</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-s" aria-labelledby="t-s" hidden>
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=70&auto=format" alt="Уходовая маска для лица у косметолога"><div class="cap"><b>Космецевтика</b> премиум-уровня</div></div>
+      <div class="rows">
+        <div class="row"><span class="nm">Лимфодренажный массаж лица<small>60 минут</small></span><span class="dots"></span><span class="pr">3 500 ₽</span></div>
+        <div class="row"><span class="nm">Ультразвуковая чистка лица<small>очищение, чистка, маска</small></span><span class="dots"></span><span class="pr">2 500 ₽</span></div>
+        <div class="row"><span class="nm">Чистка лица у косметолога</span><span class="dots"></span><span class="pr">4 000 ₽</span></div>
+        <div class="row"><span class="nm">Классический массаж тела</span><span class="dots"></span><span class="pr">3 500 ₽</span></div>
+        <div class="row"><span class="nm">Антистрессовый массаж тела RENOS</span><span class="dots"></span><span class="pr">4 000 ₽</span></div>
+        <div class="note"><span>Цены по данным онлайн-записи студии</span><a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Весь прайс →</a></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-c" aria-labelledby="t-c" hidden>
+      <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&q=70&auto=format" alt="Кисти для макияжа"><div class="cap"><b>Мини-группы</b> — максимум практики</div></div>
+      <div class="rows">
+        <div class="row"><span class="nm">«Сам себе визажист»<small>3 часа, индивидуально или до 3 человек</small></span><span class="dots"></span><span class="pr">10 000 ₽</span></div>
+        <div class="row"><span class="nm">Бровист<small>теория и практика на моделях</small></span><span class="dots"></span><span class="pr">10 000 ₽</span></div>
+        <div class="row"><span class="nm">Ламимейкер: ламинирование ресниц с нуля<small>1 день, до 2 учениц</small></span><span class="dots"></span><span class="pr">10 000 ₽</span></div>
+        <div class="row"><span class="nm">LashMaker: наращивание ресниц<small>от классики до объёма</small></span><span class="dots"></span><span class="pr">30 000 ₽</span></div>
+        <div class="note"><span>Цены по данным онлайн-записи студии</span><a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Весь прайс →</a></div>
+      </div>
+    </div>
+
+    <div class="offers">
+      <div class="offer rv"><span class="pc">−10%</span><div><h3>Знакомство со студией</h3><p>Скидка на первый визит</p></div></div>
+      <div class="offer rv d1"><span class="pc">−10%</span><div><h3>Ко дню рождения</h3><p>Праздничная скидка для именинниц</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <p class="lbl rv"><b>02</b> Почему мы</p>
+        <h2 class="h2 rv d1" style="margin-top:18px">Без компромиссов<br><em>в деталях</em></h2>
+      </div>
+      <p class="rv d2">Стерильность, проверенные материалы и&nbsp;мастера, к&nbsp;которым возвращаются. Вот что говорят цифры и факты.</p>
+    </div>
+    <div class="why">
+      <div class="cell c1 rv">
+        <span class="k">ЯНДЕКС КАРТЫ</span>
+        <span class="big">5,0</span>
+        <p><strong>354 оценки и 255 отзывов.</strong> Максимальный рейтинг — лучшая рекомендация от наших гостей.</p>
+      </div>
+      <div class="cell c2 rv d1">
+        <span class="k">МАНИКЮР</span>
+        <h3>4 или 6 рук — без доплат</h3>
+        <p>Маникюр и педикюр одновременно, когда время дорого. Одноразовые расходники и стерильные инструменты.</p>
+      </div>
+      <div class="cell c3 rv d2">
+        <span class="k">ЛАЗЕР</span>
+        <h3>Диодный лазер из Германии</h3>
+        <p>Быстро и почти безболезненно — от одной мини-зоны до всего тела.</p>
+      </div>
+      <div class="cell c4 rv">
+        <span class="k">РЕСНИЦЫ</span>
+        <h3>Гарантия 3 дня</h3>
+        <p>Классика, объёмы и LED-наращивание. Удобные анатомические кушетки.</p>
+      </div>
+      <div class="cell c5 rv d1">
+        <span class="k">КОСМЕТОЛОГИЯ</span>
+        <h3>Косметолог-эстетист с медицинским образованием</h3>
+        <div class="brands"><span>Genosys</span><span>Image Skincare</span><span>Janssen</span><span>Jean D’arcel</span><span>Demax</span></div>
+      </div>
+      <div class="cell c6 rv d2">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=70&auto=format" alt="Массаж тела с маслом">
+        <span class="cap">Подолог в команде · массаж лица и тела</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <p class="lbl rv"><b>03</b> Запись</p>
+        <h2 class="h2 rv d1" style="margin-top:18px">Запись<br><em>за минуту</em></h2>
+      </div>
+      <p class="rv d2">Пишите как удобно: в WhatsApp, Telegram, по телефону или через онлайн-запись. Администратор подберёт мастера и время.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="no">01</span><h3>Выберите услугу</h3><p>Цены на главной — сразу понятно, сколько стоит визит.</p></div>
+      <div class="step rv d1"><span class="no">02</span><h3>Напишите нам</h3><p>WhatsApp, Telegram или звонок — как вам удобнее.</p></div>
+      <div class="step rv d2"><span class="no">03</span><h3>Подтвердим время</h3><p>Подберём мастера и удобное окно — ежедневно с 10 до 21.</p></div>
+      <div class="step rv d3"><span class="no">04</span><h3>Приходите</h3><p>ТЦ «Коммунарка», 2 этаж — рядом с&nbsp;метро.</p></div>
+    </div>
+
+    <div class="book">
+      <div class="bl rv">
+        <h3>Быстрая<br>запись</h3>
+        <p>Один тап — и вы в переписке со студией.</p>
+        <div class="fast">
+          <a href="https://wa.me/79853115055?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">WhatsApp <span>+7 985 311-50-55 →</span></a>
+          <a href="https://t.me/Ladyssss_studio" target="_blank" rel="noopener">Telegram <span>@Ladyssss_studio →</span></a>
+          <a href="tel:+79853115055">Позвонить <span>10:00–21:00 →</span></a>
+          <a href="https://b562791.yclients.com/company/531848/menu?o=" target="_blank" rel="noopener">Онлайн-запись <span>выбрать мастера →</span></a>
+        </div>
+      </div>
+      <form class="f rv d1" id="bookForm" novalidate>
+        <label>Услуга
+          <select name="service">
+            <option>Маникюр + гель-лак</option>
+            <option>Педикюр + гель-лак</option>
+            <option>Наращивание ресниц</option>
+            <option>Ламинирование ресниц / бровей</option>
+            <option>Лазерная эпиляция</option>
+            <option>Чистка или массаж лица</option>
+            <option>Массаж тела</option>
+            <option>Курсы</option>
+          </select>
+        </label>
+        <div class="two">
+          <label>Имя<input name="name" autocomplete="off" placeholder="Как к вам обращаться"></label>
+          <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7"></label>
+        </div>
+        <label>Когда удобно
+          <select name="when"><option>Сегодня</option><option>Завтра</option><option>На выходных</option><option>Подберите сами</option></select>
+        </label>
+        <button type="submit">Отправить заявку</button>
+        <p class="msg" role="status" aria-live="polite">Это концепт — в рабочей версии заявка придёт вам в WhatsApp</p>
+        <p class="fine">Концепт: форма никуда не отправляет данные.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <p class="lbl rv"><b>04</b> Контакты</p>
+    <div class="ct" style="margin-top:28px">
+      <div>
+        <p class="addr rv">Ясная, 5А.<br>ТЦ «Коммунарка»,<br><em>2 этаж</em></p>
+        <dl class="kv rv d1">
+          <div><dt>Метро</dt><dd>Коммунарка</dd></div>
+          <div><dt>Часы</dt><dd>Ежедневно, 10:00–21:00</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79853115055">+7 (985) 311-50-55</a></dd></div>
+          <div><dt>Адрес</dt><dd>Москва, пос. Коммунарка, ул. Ясная, 5А</dd></div>
+        </dl>
+      </div>
+      <div class="side rv d2">
+        <a class="mapcard" href="https://yandex.ru/maps/org/lady_s_secret/149154052500/" target="_blank" rel="noopener" aria-label="Открыть студию на Яндекс Картах">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="360" fill="#141412"/>
+            <g stroke="#24241f" stroke-width="1">
+              <path d="M0 40h600M0 90h600M0 140h600M0 190h600M0 240h600M0 290h600M0 340h600"/>
+              <path d="M40 0v360M110 0v360M180 0v360M250 0v360M320 0v360M390 0v360M460 0v360M530 0v360"/>
+            </g>
+            <path d="M-20 250 C 120 230, 220 180, 330 170 S 520 120, 640 90" stroke="#34342d" stroke-width="18" fill="none"/>
+            <path d="M210 -20 L 280 380" stroke="#2e2e28" stroke-width="12"/>
+            <path d="M420 -20 C 400 120, 380 220, 360 380" stroke="#2a2a24" stroke-width="8" fill="none"/>
+            <rect x="262" y="132" width="90" height="56" fill="#1f1f1b" stroke="#ff8562" stroke-width="2"/>
+            <circle cx="300" cy="166" r="6" fill="#ff8562"/>
+            <circle cx="300" cy="166" r="16" fill="none" stroke="#ff8562" stroke-opacity=".35"/>
+          </svg>
+          <span class="pin">Lady’s Secret · 2 этаж</span>
+          <span class="go">Открыть в Яндекс Картах →</span>
+        </a>
+        <div class="msgr">
+          <a class="wa" href="https://wa.me/79853115055" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.3-.1-.5-.2Z"/></svg>WhatsApp</a>
+          <a href="https://t.me/Ladyssss_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.5-7.1c.9-.3 1.6.2 1.4 1.2Z"/></svg>Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">Lady<span>’</span>s Secret</div>
+    <div class="in">
+      <small>© Lady’s Secret Studio · Коммунарка, ул. Ясная, 5А · <a href="tel:+79853115055" style="white-space:nowrap">+7 (985) 311-50-55</a></small>
+      <span class="tw">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="c" href="tel:+79853115055"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Позвонить</a>
+  <a class="w" href="https://wa.me/79853115055?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.3-.1-.5-.2Z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var hero=document.querySelector('.hero');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('on')})});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function sel(t){
+    tabs.forEach(function(x){
+      var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      var p=document.getElementById(x.getAttribute('aria-controls'));
+      p.hidden=!on; if(on){p.classList.add('rv','in')}
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}
+    });
+  });
+
+  // form: concept only, no data is sent
+  var f=document.getElementById('bookForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    f.querySelector('.msg').classList.add('show');
+    f.reset();
+  });
+
+  // sticky mobile CTA
+  var m=document.getElementById('mcta');
+  function chk(){m.classList.toggle('show',window.scrollY>window.innerHeight*.5)}
+  window.addEventListener('scroll',chk,{passive:true});chk();
+})();
+</script>
+</body>
+</html>

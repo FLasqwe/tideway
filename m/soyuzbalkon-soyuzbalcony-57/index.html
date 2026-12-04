@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>СоюзБалкон (SoyuzBalcony) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для «СоюзБалкон»: остекление и отделка балконов и лоджий в Москве. Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#f5f3ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2232; --ink-2:#465063; --ink-3:#636c7f;
+  --bg:#f5f3ef; --card:#ffffff; --line:rgba(27,34,50,.09);
+  --sky:#dce9fb; --sky-2:#b9d3f6; --peach:#fde4d4; --peach-2:#f6b996; --lilac:#e7e2f8; --mint:#dcf2ea;
+  --accent:#2f5fd8; --accent-2:#e9774a; --wa:#1faa59;
+  --r-xl:34px; --r-l:26px; --r-m:18px; --r-s:12px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:34px;
+  --shadow:0 1px 2px rgba(27,34,50,.04),0 12px 34px -14px rgba(27,34,50,.16);
+  --shadow-lg:0 2px 6px rgba(27,34,50,.05),0 30px 70px -28px rgba(27,34,50,.28);
+  --head:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+/* ribbon */
+.rib{position:fixed;top:0;left:0;right:0;z-index:100;background:#06101c;color:#cfe3ee;font-size:12px;line-height:1.35;min-height:var(--rib);display:flex;align-items:center}
+.rib__in{display:flex;align-items:center;gap:14px;width:100%;max-width:1240px;margin:0 auto;padding:6px 16px}
+.rib__t{flex:1;min-width:0}
+.rib__t b{color:#fff;font-weight:600}
+.rib a.rib__l{color:#22e0c8;white-space:nowrap}
+.rib a.rib__b{background:#22e0c8;color:#06101c;font-weight:700;border-radius:99px;padding:5px 12px;white-space:nowrap;font-size:12px}
+@media(max-width:640px){.rib{font-size:10.5px}.rib__l{display:none}.rib__in{gap:10px;padding:5px 12px}}
+
+/* header */
+.hdr{position:sticky;top:var(--rib);z-index:50;transition:background .6s var(--ease),box-shadow .6s var(--ease)}
+.hdr.is-s{background:rgba(245,243,239,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:500;font-size:17px;letter-spacing:-.02em}
+.logo__m{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#cfe0fb,#fde1cf);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.logo small{display:block;font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-top:1px}
+.nav{display:none;gap:28px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.nav a{transition:color .4s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.hdr__tel{display:none;font-weight:700;font-size:15px}
+.hdr__tel span{display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
+.hdr__call{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line),0 6px 16px -10px rgba(27,34,50,.3)}
+.hdr__call svg{width:19px;height:19px}
+@media(min-width:1000px){.nav{display:flex}.hdr__tel{display:block;text-align:right}.hdr__call{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;font-weight:700;font-size:15.5px;padding:16px 26px;border:0;cursor:pointer;transition:transform .8s var(--ease),box-shadow .8s var(--ease),background .5s var(--ease);white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--wa{background:var(--ink);color:#fff;box-shadow:0 14px 30px -14px rgba(27,34,50,.55)}
+.btn--wa:hover{transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(27,34,50,.6)}
+.btn--wa .dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--wa);display:grid;place-items:center}
+.btn--wa .dot svg{width:14px;height:14px}
+.btn--ghost{background:rgba(255,255,255,.75);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn--ghost:hover{background:#fff;transform:translateY(-2px)}
+
+/* hero */
+.hero{position:relative;padding:18px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;background:
+ radial-gradient(42% 46% at 82% 26%,rgba(185,211,246,.85),transparent 70%),
+ radial-gradient(36% 40% at 62% 78%,rgba(253,214,190,.75),transparent 70%),
+ radial-gradient(40% 40% at 8% 14%,rgba(231,226,248,.9),transparent 70%);
+ z-index:-1;pointer-events:none}
+.hero__g{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+@media(min-width:980px){.hero{padding:34px 0 80px}.hero__g{grid-template-columns:1.02fr .98fr;gap:56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.7);padding:7px 14px 7px 8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 6px 20px -12px rgba(27,34,50,.2)}
+.eyebrow i{font-style:normal;display:inline-grid;place-items:center;background:#ffd84d;color:#3a2a00;border-radius:99px;font-size:12px;font-weight:800;padding:3px 8px}
+h1{font-family:var(--head);font-weight:500;font-size:clamp(34px,8.6vw,58px);line-height:1.04;letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#2f5fd8 10%,#8a6be0 55%,#e9774a 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2.2vw,18.5px);color:var(--ink-2);max-width:540px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{width:17px;height:17px;color:var(--accent)}
+@media(max-width:520px){.hero__cta .btn{width:100%}}
+
+/* window visual */
+.win{position:relative;aspect-ratio:4/4.3;max-width:560px;width:100%;justify-self:center}
+.win__frame{position:absolute;inset:0;border-radius:200px 200px var(--r-xl) var(--r-xl);padding:12px;background:linear-gradient(160deg,#ffffff,#eef1f6);box-shadow:var(--shadow-lg)}
+.win__glass{position:relative;width:100%;height:100%;border-radius:190px 190px 24px 24px;overflow:hidden;background:var(--sky)}
+.win__glass img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.win__glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 60%,rgba(255,255,255,.16) 72%,rgba(255,255,255,0) 80%);pointer-events:none}
+.win__mull{position:absolute;inset:0;pointer-events:none}
+.win__mull::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:linear-gradient(90deg,#e6e9ef,#fff 40%,#e9ecf1);box-shadow:0 0 12px rgba(0,0,0,.08)}
+.win__mull::after{content:"";position:absolute;left:0;right:0;top:44%;height:10px;background:linear-gradient(180deg,#e6e9ef,#fff 40%,#e9ecf1);box-shadow:0 0 12px rgba(0,0,0,.08)}
+.win__handle{position:absolute;left:calc(50% + 14px);top:58%;width:7px;height:34px;border-radius:5px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.chip{position:absolute;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);font-size:13px;line-height:1.3;color:var(--ink-2);font-weight:600}
+.chip b{display:block;font-family:var(--head);font-weight:500;font-size:22px;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.chip--a{left:-6px;bottom:15%;animation:float 7s var(--ease) infinite alternate}
+.chip--b{right:-6px;top:20%;animation:float 8s var(--ease) -2s infinite alternate}
+.chip--b b{color:var(--accent-2)}
+.stars{color:#f5b301;letter-spacing:1px;font-size:13px}
+@media(min-width:980px){.chip--a{left:-34px}.chip--b{right:-26px}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* yandex price strip */
+.strip{margin-top:-8px}
+.strip__in{display:grid;gap:12px;background:linear-gradient(120deg,rgba(255,255,255,.9),rgba(255,255,255,.7));border-radius:var(--r-l);padding:12px;box-shadow:var(--shadow)}
+@media(min-width:820px){.strip__in{grid-template-columns:repeat(3,1fr) auto;align-items:center;padding:14px}}
+.sp{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r-m);background:var(--c,var(--sky))}
+.sp__i{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.75);display:grid;place-items:center;flex:none}
+.sp__i svg{width:22px;height:22px}
+.sp p{font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.3}
+.sp strong{display:block;font-family:var(--head);font-weight:500;font-size:19px;color:var(--ink);letter-spacing:-.02em}
+.sp strong small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--ink-2)}
+.strip__note{font-size:12.5px;color:var(--ink-3);padding:4px 10px;line-height:1.4;max-width:190px}
+
+/* sections */
+section{scroll-margin-top:132px}
+.sec{padding:84px 0}
+@media(min-width:900px){.sec{padding:120px 0}}
+.kicker{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-family:var(--head);font-weight:500;font-size:clamp(28px,5.4vw,46px);line-height:1.08;letter-spacing:-.03em;max-width:760px}
+.sub{color:var(--ink-2);font-size:17px;max-width:600px;margin-top:16px}
+.sec__h{margin-bottom:44px}
+@media(min-width:900px){.sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.sec__h .sub{margin-top:0;max-width:420px}}
+
+/* services */
+.svc{display:grid;gap:16px}
+@media(min-width:700px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.svc{grid-template-columns:repeat(3,1fr);gap:20px}}
+.card{position:relative;background:var(--card);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow);transition:transform 1s var(--ease),box-shadow 1s var(--ease);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card__img{height:200px;overflow:hidden;position:relative;background:var(--sky)}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover .card__img img{transform:scale(1.04)}
+.card__tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border-radius:99px;font-size:12px;font-weight:700;padding:5px 11px}
+.card__b{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--ink-2);flex:1}
+.card__f{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.price{font-family:var(--head);font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.price small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;margin-bottom:3px}
+.arr{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:background .6s var(--ease),transform .8s var(--ease);flex:none}
+.arr svg{width:18px;height:18px}
+.card:hover .arr{background:var(--sky);transform:translateX(3px)}
+.card--soft{background:linear-gradient(150deg,var(--c1),var(--c2))}
+.card--soft .card__b{padding:26px}
+.ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.75);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:26px;height:26px}
+.fine{font-size:13px;color:var(--ink-3);margin-top:20px;max-width:760px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:linear-gradient(140deg,#e9f0fc 0%,#f2ecfb 50%,#fdeee4 100%);border-radius:var(--r-xl);padding:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+@media(min-width:960px){.calc{grid-template-columns:1.1fr .9fr;padding:28px;gap:28px}}
+.calc__l{padding:12px 6px}
+@media(min-width:960px){.calc__l{padding:24px 20px}}
+.calc h2{font-size:clamp(26px,4.6vw,40px)}
+.field{margin-top:28px}
+.field__h{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;margin-bottom:12px;gap:10px}
+.field__h output{font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.55);padding:6px;border-radius:18px}
+.seg button{border:0;background:transparent;border-radius:13px;padding:12px 10px;font-weight:700;font-size:14.5px;cursor:pointer;transition:background .6s var(--ease),box-shadow .6s var(--ease);line-height:1.25;text-align:left}
+.seg button small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 6px 18px -10px rgba(27,34,50,.35)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--p,30%),rgba(255,255,255,.8) var(--p,30%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(47,95,216,.16),0 4px 10px rgba(27,34,50,.25);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(47,95,216,.16),0 4px 10px rgba(27,34,50,.25);border:0}
+.tog{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:600;font-size:15px;cursor:pointer;user-select:none}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog i{width:46px;height:28px;border-radius:99px;background:rgba(27,34,50,.15);position:relative;flex:none;transition:background .6s var(--ease)}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .6s var(--ease)}
+.tog input:checked+i{background:var(--accent)}
+.tog input:checked+i::after{transform:translateX(18px)}
+.tog input:focus-visible+i{outline:2px solid var(--accent);outline-offset:3px}
+.calc__r{background:#fff;border-radius:var(--r-l);padding:26px 22px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+@media(min-width:960px){.calc__r{padding:34px 32px}}
+.res__lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.res__sum{font-family:var(--head);font-weight:500;font-size:clamp(36px,7vw,52px);letter-spacing:-.04em;line-height:1.05;margin:10px 0 4px}
+.res__old{font-size:15px;color:var(--ink-3);text-decoration:line-through;min-height:22px}
+.rows{margin:22px 0;display:grid;gap:10px;font-size:14.5px}
+.rows div{display:flex;justify-content:space-between;gap:14px;color:var(--ink-2)}
+.rows div b{color:var(--ink);font-weight:700;white-space:nowrap}
+.rows .disc b{color:var(--accent-2)}
+.perks{list-style:none;display:grid;gap:10px;margin:0 0 20px;padding:18px;border-radius:var(--r-m);background:linear-gradient(140deg,#f1f6fe,#f7f2fd)}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.4}
+.perks i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none;box-shadow:0 2px 6px -2px rgba(27,34,50,.2)}
+.perks svg{width:13px;height:13px}
+.res__note{font-size:12.5px;color:var(--ink-3);line-height:1.45;margin-bottom:20px}
+.calc__r .btn{margin-top:auto;width:100%;white-space:normal;text-align:left;line-height:1.3}
+
+/* why */
+.why{display:grid;gap:16px}
+@media(min-width:760px){.why{grid-template-columns:repeat(6,1fr)}}
+.w{background:#fff;border-radius:var(--r-l);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+@media(min-width:760px){.w{grid-column:span 2}.w--big{grid-column:span 3}}
+.w h3{font-size:18px;font-weight:700;margin:14px 0 8px;letter-spacing:-.01em}
+.w p{font-size:14.5px;color:var(--ink-2)}
+.w__n{font-family:var(--head);font-weight:500;font-size:52px;letter-spacing:-.05em;line-height:1}
+.w__n small{font-size:20px;letter-spacing:-.02em}
+.w--rate{background:linear-gradient(150deg,#fff6d8,#fde4d4)}
+.w--year{background:linear-gradient(150deg,#e2edfc,#e7e2f8)}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brands span{font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:99px;background:var(--bg);color:var(--ink-2)}
+.brands span em{font-style:normal;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-left:4px}
+.ym{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2);margin-top:6px}
+.ym::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0 3px,#fc3f1d 3.5px)}
+
+/* steps */
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr);gap:18px}}
+.st{position:relative;background:rgba(255,255,255,.7);border-radius:var(--r-l);padding:26px 24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),var(--shadow)}
+.st__n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--head);font-weight:500;font-size:17px;background:var(--c);margin-bottom:22px}
+.st h3{font-size:17.5px;font-weight:700;margin-bottom:8px}
+.st p{font-size:14.5px;color:var(--ink-2)}
+.st__badge{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--accent-2);background:#fff1e8;border-radius:99px;padding:5px 11px}
+.steps-bg{position:relative}
+.steps-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 15% 30%,rgba(220,242,234,.9),transparent 70%),radial-gradient(40% 60% at 90% 70%,rgba(220,233,251,.9),transparent 70%);z-index:-1}
+
+/* band */
+.band{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:420px;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,38,.05) 0%,rgba(18,24,38,.35) 45%,rgba(18,24,38,.82) 100%),linear-gradient(90deg,rgba(18,24,38,.45),rgba(18,24,38,0) 70%)}
+.band__c{position:relative;z-index:1;padding:28px;color:#fff;max-width:720px}
+.band__c h2{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.band__c p{color:rgba(255,255,255,.86);margin-top:14px;font-size:16.5px}
+@media(min-width:900px){.band{min-height:520px}.band__c{padding:56px}}
+
+/* form + contacts */
+.cx{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:960px){.cx{grid-template-columns:1fr 1fr;gap:24px}}
+.panel{background:#fff;border-radius:var(--r-xl);padding:26px 22px;box-shadow:var(--shadow)}
+@media(min-width:900px){.panel{padding:40px}}
+.panel h2{font-size:clamp(26px,4.4vw,36px)}
+.frm{display:grid;gap:12px;margin-top:26px}
+.frm label{font-size:13px;font-weight:700;color:var(--ink-2);display:grid;gap:6px}
+.frm input,.frm select{width:100%;border:0;border-radius:14px;background:var(--bg);padding:15px 16px;font-size:16px;outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .5s var(--ease),background .5s var(--ease)}
+.frm select{-webkit-appearance:none;appearance:none;padding-right:44px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%231b2232' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 18px center}
+.frm input:focus,.frm select:focus{background-color:#fff;box-shadow:inset 0 0 0 2px var(--sky-2)}
+.frm .btn{margin-top:8px}
+.frm__ok{display:none;margin-top:6px;background:var(--mint);border-radius:14px;padding:14px 16px;font-weight:600;font-size:14.5px}
+.frm__ok.on{display:block}
+.frm__p{font-size:12px;color:var(--ink-3)}
+.panel--c{background:linear-gradient(160deg,#e3edfc,#efe9fb 55%,#fde9dd)}
+.ci{display:grid;gap:18px;margin:26px 0}
+.ci div{display:flex;gap:14px;align-items:flex-start}
+.ci svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
+.ci b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.ci p,.ci a{font-size:16px;font-weight:600}
+.ci a{display:block}
+.ci a:hover{color:var(--accent)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:520px){.cbtns .btn{width:100%}}
+
+/* footer */
+#contacts{padding-bottom:56px}
+@media(min-width:900px){#contacts{padding-bottom:72px}}
+.ftr{padding:28px 0 120px;font-size:13.5px;color:var(--ink-3)}
+@media(min-width:900px){.ftr{padding:32px 0 48px}}
+.ftr__in{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px}
+.ftr a{color:var(--ink-2);font-weight:600}
+.ftr a:hover{color:var(--accent)}
+
+/* sticky mobile CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;transform:translateY(140%);transition:transform 1s var(--ease)}
+.mcta.on{transform:none}
+.mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:18px;padding:15px 12px;font-weight:700;font-size:15px;box-shadow:0 14px 34px -12px rgba(27,34,50,.45)}
+.mcta .m-wa{background:var(--ink);color:#fff;flex:1.5}
+.mcta .m-tel{background:#fff;color:var(--ink)}
+.mcta svg{width:19px;height:19px}
+@media(min-width:900px){.mcta{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .chip--a,.chip--b{animation:none}
+  *{transition-duration:.01ms!important}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<div class="rib" id="rib" role="note">
+  <div class="rib__in">
+    <div class="rib__t">Концепт главной страницы для <b>«СоюзБалкон (SoyuzBalcony)»</b> от агентства TIDEWAY · не официальный сайт</div>
+    <a class="rib__l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+    <a class="rib__b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+  </div>
+</div>
+<div style="height:var(--rib)" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo" aria-label="СоюзБалкон — наверх">
+      <span class="logo__m" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b2232" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M12 1.5V21M4 12h16"/><path d="M2 21h20"/></svg>
+      </span>
+      <span>СоюзБалкон<small>балконы · окна · отделка</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги и цены</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#why">О компании</a>
+      <a href="#steps">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="hdr__tel" href="tel:+74951293777">+7 (495) 129-37-77<span>ежедневно 10:00–20:00</span></a>
+    <a class="hdr__call" href="tel:+74951293777" aria-label="Позвонить +7 (495) 129-37-77"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__g">
+    <div>
+      <span class="eyebrow rv"><i>−15%</i> при заказе в день замера</span>
+      <h1 class="rv" style="--d:.08s">Балкон, который станет <em>ещё одной комнатой</em></h1>
+      <p class="lead rv" style="--d:.16s">Остекление и отделка балконов и лоджий под ключ в&nbsp;Москве и&nbsp;области. Тёплое и&nbsp;холодное остекление, утепление, крыши и&nbsp;мебель — с&nbsp;гарантией 5&nbsp;лет на&nbsp;профильные системы.</p>
+      <div class="hero__cta rv" style="--d:.24s">
+        <a class="btn btn--wa" href="https://wa.me/79257418677?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%20%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%B0" target="_blank" rel="noopener">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>
+          Бесплатный замер в WhatsApp
+        </a>
+        <a class="btn btn--ghost" href="tel:+74951293777">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          +7 (495) 129-37-77
+        </a>
+      </div>
+      <div class="facts rv" style="--d:.32s">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Работаем с 2015 года</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Профиль VEKA</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Рассрочка 0%</span>
+      </div>
+    </div>
+
+    <div class="win rv" style="--d:.12s">
+      <div class="win__frame">
+        <div class="win__glass">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=70&auto=format" alt="Светлая комната с большими белыми окнами" fetchpriority="high">
+          <div class="win__mull" aria-hidden="true"></div>
+          <div class="win__handle" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="chip chip--a">
+        <b>5.0 <span class="stars">★★★★★</span></b>
+        Яндекс Карты · 173 оценки
+      </div>
+      <div class="chip chip--b">
+        <b>5 лет</b>
+        гарантии на<br>профильные системы
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="strip__in rv">
+      <div class="sp" style="--c:var(--sky)">
+        <span class="sp__i"><svg viewBox="0 0 24 24" fill="none" stroke="#2f5fd8" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
+        <p>Тёплое остекление<strong>7 850 ₽ <small>/ м²</small></strong></p>
+      </div>
+      <div class="sp" style="--c:var(--lilac)">
+        <span class="sp__i"><svg viewBox="0 0 24 24" fill="none" stroke="#6b55c9" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.2 5v14M14.8 5v14"/></svg></span>
+        <p>Холодное алюминиевое<strong>7 130 ₽ <small>/ м²</small></strong></p>
+      </div>
+      <div class="sp" style="--c:var(--peach)">
+        <span class="sp__i"><svg viewBox="0 0 24 24" fill="none" stroke="#d2643a" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20h16M6 20V8l6-4 6 4v12"/><path d="M9 20v-6h6v6"/></svg></span>
+        <p>Отделка «под ключ»<strong>2 830 ₽ <small>/ м²</small></strong></p>
+      </div>
+      <p class="strip__note">Цены за 1 м² — из карточки компании на Яндекс Картах</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec__h">
+      <div>
+        <span class="kicker rv">Услуги и цены</span>
+        <h2 class="rv" style="--d:.06s">Всё для балкона —<br> от&nbsp;первого окна до&nbsp;полки для&nbsp;рассады</h2>
+      </div>
+      <p class="sub rv" style="--d:.12s">Делаем полный цикл сами: замер, демонтаж, остекление, утепление, отделку, электрику и мебель. Без цепочки субподрядчиков.</p>
+    </div>
+
+    <div class="svc">
+      <article class="card rv">
+        <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1600&q=70&auto=format" alt="Панорамное остекление с видом на улицу"><span class="card__tag">Тёплое · холодное · панорамное</span></div>
+        <div class="card__b">
+          <h3>Остекление балконов и лоджий</h3>
+          <p>Тёплое остекление, чтобы пользоваться балконом круглый год, холодное алюминиевое — лёгкое и надёжное, и панорамное — от пола до потолка.</p>
+          <div class="card__f"><div class="price"><small>от</small>26 470 ₽</div><a class="arr" href="#calc" aria-label="Рассчитать стоимость остекления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" style="--d:.08s">
+        <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=70&auto=format" alt="Пластиковые окна в квартире"><span class="card__tag">VEKA · SIEGENIA</span></div>
+        <div class="card__b">
+          <h3>Пластиковые окна</h3>
+          <p>Немецкий профиль VEKA и фурнитура SIEGENIA — плавный ход и плотный прижим. Остекление квартир и коттеджей.</p>
+          <div class="card__f"><div class="price"><small>от</small>18 806 ₽</div><a class="arr" href="#contacts" aria-label="Заказать замер окон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" style="--d:.16s">
+        <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=70&auto=format" alt="Уютная светлая комната с мебелью и растениями"><span class="card__tag">Утепление · тёплый пол</span></div>
+        <div class="card__b">
+          <h3>Отделка и утепление</h3>
+          <p>Внутренняя отделка, утепление, тёплый пол и объединение балкона с комнатой — чтобы лоджия стала полноценной частью квартиры.</p>
+          <div class="card__f"><div class="price"><small>от</small>28 000 ₽</div><a class="arr" href="#calc" aria-label="Рассчитать стоимость отделки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=1600&q=70&auto=format" alt="Фасад жилого дома с балконами"><span class="card__tag">Сайдинг · парапет</span></div>
+        <div class="card__b">
+          <h3>Наружная отделка</h3>
+          <p>Защищает балкон от дождя, ветра и солнца, сохраняет перекрытия и помогает сделать утепление и гидроизоляцию правильно.</p>
+          <div class="card__f"><div class="price"><small>от</small>16 700 ₽</div><a class="arr" href="#contacts" aria-label="Заказать наружную отделку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card card--soft rv" style="--d:.08s;--c1:#e2edfc;--c2:#ece6fa">
+        <div class="card__b">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2f5fd8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10 12 4l10 6"/><path d="M5 9v11h14V9"/><path d="M2 20h20"/></svg></span>
+          <h3>Крыши и выносы</h3>
+          <p>Надёжная крыша защищает балкон последнего этажа, а вынос увеличивает полезную площадь балкона.</p>
+          <div class="card__f"><div class="price"><small>от</small>15 000 ₽</div><a class="arr" href="#contacts" aria-label="Заказать крышу или вынос"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card card--soft rv" style="--d:.16s;--c1:#fdeadf;--c2:#fdf3dd">
+        <div class="card__b">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#d2643a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16M8 8h.01M16 16h.01"/></svg></span>
+          <h3>Мебель для балкона</h3>
+          <p>Встроенные шкафы и тумбы под размер лоджии: удобное хранение и место для отдыха, которого так часто не хватает.</p>
+          <div class="card__f"><div class="price"><small>от</small>3 500 ₽</div><a class="arr" href="#contacts" aria-label="Заказать мебель для балкона"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+    <p class="fine rv">Цены «от» — из прайса компании. Итоговую стоимость инженер фиксирует в смете после бесплатного замера. Скидка 15% — при заказе в день замера, доступна рассрочка 0%.</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec" id="calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc rv">
+      <div class="calc__l">
+        <span class="kicker">Калькулятор</span>
+        <h2>Сколько стоит ваш балкон — за&nbsp;30&nbsp;секунд</h2>
+        <p class="sub" style="font-size:15.5px">Ориентир по ценам за 1 м². Точную смету с материалами составит инженер на замере.</p>
+
+        <div class="field">
+          <div class="field__h"><span>Тип остекления</span></div>
+          <div class="seg" role="group" aria-label="Тип остекления">
+            <button type="button" data-rate="7850" aria-pressed="true">Тёплое остекление<small>7 850 ₽ / м²</small></button>
+            <button type="button" data-rate="7130" aria-pressed="false">Холодное алюминиевое<small>7 130 ₽ / м²</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field__h"><label for="ga">Площадь остекления</label><output id="gaO">6 м²</output></div>
+          <input type="range" id="ga" min="2" max="20" step="0.5" value="6">
+        </div>
+
+        <label class="tog"><input type="checkbox" id="fin" checked><i></i>Добавить отделку «под ключ» · 2&nbsp;830&nbsp;₽/м²</label>
+        <div class="field" id="faWrap">
+          <div class="field__h"><label for="fa">Площадь отделки</label><output id="faO">14 м²</output></div>
+          <input type="range" id="fa" min="4" max="40" step="1" value="14">
+        </div>
+
+        <label class="tog"><input type="checkbox" id="day" checked><i></i>Заказываю в&nbsp;день замера · −15%</label>
+      </div>
+
+      <div class="calc__r" aria-live="polite">
+        <span class="res__lbl">Ориентировочно</span>
+        <div class="res__sum" id="sum">0 ₽</div>
+        <div class="res__old" id="old"></div>
+        <div class="rows">
+          <div><span id="gLbl">Тёплое остекление</span><b id="gV">0 ₽</b></div>
+          <div id="fRow"><span>Отделка под ключ</span><b id="fV">0 ₽</b></div>
+          <div class="disc" id="dRow"><span>Скидка в день замера</span><b id="dV">0 ₽</b></div>
+        </div>
+        <ul class="perks"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Бесплатный выезд инженера на замер</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Рассрочка 0% — платёж частями</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Договор и гарантия 5 лет на профильные системы</li></ul>
+        <p class="res__note">Расчёт по ценам за м² из карточки компании на Яндекс Картах. Не является офертой: итог зависит от конструкции, профиля, утепления и работ по демонтажу.</p>
+        <a class="btn btn--wa" id="calcWa" href="https://wa.me/79257418677" target="_blank" rel="noopener">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>
+          Отправить расчёт и записаться на замер
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__h">
+      <div>
+        <span class="kicker rv">Почему «СоюзБалкон»</span>
+        <h2 class="rv" style="--d:.06s">Отвечаем за&nbsp;результат по&nbsp;договору</h2>
+      </div>
+      <p class="sub rv" style="--d:.12s">Подбираем профиль под задачу, продумываем конструкцию и аккуратно монтируем — без перекосов и продуваний.</p>
+    </div>
+    <div class="why">
+      <div class="w w--rate w--big rv">
+        <div class="w__n">5.0 <span class="stars" style="font-size:20px;vertical-align:middle">★★★★★</span></div>
+        <span class="ym">Яндекс Карты</span>
+        <h3>173 оценки и 148 отзывов</h3>
+        <p>Клиенты продолжают оставлять отзывы и в 2026 году — рейтинг держится на максимуме.</p>
+      </div>
+      <div class="w w--year w--big rv" style="--d:.08s">
+        <div class="w__n">с 2015</div>
+        <h3>Работаем в остеклении</h3>
+        <p>По данным компании — более 55 000 установленных окон. Центральный офис у метро «Полежаевская»: образцы материалов и расчёт по вашим размерам.</p>
+      </div>
+      <div class="w rv">
+        <span class="ico" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="#2f5fd8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Гарантия 5 лет</h3>
+        <p>На профильные системы. Работы оформляются официально: договор и гарантийные обязательства.</p>
+      </div>
+      <div class="w rv" style="--d:.08s">
+        <span class="ico" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="#1f8a62" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7h6M9 11h6M9 15h4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></span>
+        <h3>Прозрачная смета</h3>
+        <p>После замера фиксируем состав работ, материалы, стоимость и понятные этапы.</p>
+      </div>
+      <div class="w rv" style="--d:.16s">
+        <span class="ico" style="background:var(--peach)"><svg viewBox="0 0 24 24" fill="none" stroke="#d2643a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Работа напрямую</h3>
+        <p>Без лишней цепочки подрядчиков — проще контролировать сроки, качество и итоговую стоимость.</p>
+      </div>
+      <div class="w rv" style="grid-column:1/-1">
+        <h3 style="margin-top:0">Комплектующие мировых производителей</h3>
+        <p>Стабильная геометрия профиля, плавный ход фурнитуры, тёплые и тихие стеклопакеты.</p>
+        <div class="brands"><span>VEKA<em>профиль</em></span><span>REHAU<em>профиль</em></span><span>SIEGENIA<em>фурнитура</em></span><span>Fornax<em>фурнитура</em></span><span>Pilkington<em>стекло</em></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="sec" style="padding-top:0" aria-label="Балкон как часть квартиры">
+  <div class="wrap">
+    <div class="band rv">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=70&auto=format" alt="Светлая гостиная с панорамными окнами">
+      <div class="band__c">
+        <h2>Тёплая лоджия — это тишина, свет и&nbsp;плюс несколько метров к&nbsp;квартире</h2>
+        <p>Кабинет, зона отдыха, место для растений или кладовая для вещей, которые боятся холода. Поможем продумать сценарий ещё на замере.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec steps-bg" id="steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__h">
+      <div>
+        <span class="kicker rv">Как работаем</span>
+        <h2 class="rv" style="--d:.06s">Четыре шага от&nbsp;заявки до&nbsp;готового балкона</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="st rv" style="--c:var(--sky)"><div class="st__n">1</div><h3>Заявка</h3><p>Напишите в WhatsApp или позвоните — ответим на вопросы и согласуем удобное время.</p></div>
+      <div class="st rv" style="--d:.08s;--c:var(--lilac)"><div class="st__n">2</div><h3>Бесплатный замер</h3><p>Инженер приедет, оценит объём работ, покажет варианты профиля и отделки.</p></div>
+      <div class="st rv" style="--d:.16s;--c:var(--peach)"><div class="st__n">3</div><h3>Смета и договор</h3><p>Фиксируем материалы, стоимость и этапы. Можно оформить рассрочку 0%.</p><span class="st__badge">−15% в день замера</span></div>
+      <div class="st rv" style="--d:.24s;--c:var(--mint)"><div class="st__n">4</div><h3>Монтаж и сдача</h3><p>Демонтаж, остекление, утепление, отделка и мебель — сдаём готовый результат.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM + CONTACTS -->
+<section class="sec" id="contacts" style="padding-top:0">
+  <div class="wrap cx">
+    <div class="panel rv">
+      <span class="kicker">Замер бесплатно</span>
+      <h2>Запишитесь на&nbsp;замер — перезвоним и&nbsp;подберём время</h2>
+      <form class="frm" id="frm" novalidate>
+        <label>Ваше имя<input type="text" name="n" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон<input type="tel" name="p" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+        <label>Что планируете
+          <select name="s">
+            <option>Остекление балкона, лоджии</option>
+            <option>Остекление и отделка под ключ</option>
+            <option>Пластиковые окна</option>
+            <option>Крыша или вынос</option>
+            <option>Мебель для балкона</option>
+          </select>
+        </label>
+        <button class="btn btn--wa" type="submit">Записаться на замер</button>
+        <div class="frm__ok" id="ok" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</div>
+        <p class="frm__p">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+
+    <div class="panel panel--c rv" style="--d:.08s">
+      <span class="kicker">Контакты</span>
+      <h2>Центральный офис в&nbsp;Москве</h2>
+      <div class="ci">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Адрес</b><p>Москва, 2-й Силикатный проезд, 14, корп.&nbsp;1, стр.&nbsp;20<br><span style="color:var(--ink-2);font-weight:500">м.&nbsp;Полежаевская</span></p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Режим работы</b><p>Ежедневно, 10:00–20:00 · Москва и область</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Телефоны</b><a href="tel:+74951293777">+7 (495) 129-37-77</a><a href="tel:+79153933777">+7 (915) 393-37-77</a><a href="tel:+79257418677">+7 (925) 741-86-77 · WhatsApp</a></span></div>
+      </div>
+      <div class="cbtns">
+        <a class="btn btn--wa" href="https://wa.me/79257418677" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>Написать в WhatsApp</a>
+        <a class="btn btn--ghost" href="https://yandex.ru/maps/?text=%D0%A1%D0%BE%D1%8E%D0%B7%20%D0%91%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%202-%D0%B9%20%D0%A1%D0%B8%D0%BB%D0%B8%D0%BA%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%2014%D0%BA1%D1%8120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Открыть на карте</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__in">
+      <span>© 2026 СоюзБалкон · остекление и&nbsp;отделка балконов в&nbsp;Москве</span>
+      <span>Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="m-wa" href="https://wa.me/79257418677" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#3ddc84"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Замер в WhatsApp</a>
+  <a class="m-tel" href="tel:+74951293777"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, rib=document.getElementById('rib');
+  function setRib(){root.style.setProperty('--rib',rib.offsetHeight+'px')}
+  setRib(); window.addEventListener('resize',setRib);
+
+  var hdr=document.getElementById('hdr'), m=document.getElementById('mcta');
+  function onScroll(){var y=window.scrollY;hdr.classList.toggle('is-s',y>10);m.classList.toggle('on',y>420)}
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});els.forEach(function(e){io.observe(e)})}
+
+  // calculator
+  var rate=7850, rateName='Тёплое остекление';
+  var ga=document.getElementById('ga'), fa=document.getElementById('fa'), fin=document.getElementById('fin'), day=document.getElementById('day');
+  var fmt=function(n){return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₽'};
+  var num=function(n){return String(n).replace('.',',')};
+  function fill(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')}
+  function calc(){
+    var g=ga.value*rate, f=fin.checked?fa.value*2830:0, base=g+f, d=day.checked?base*.15:0, total=base-d;
+    document.getElementById('gaO').textContent=num(ga.value)+' м²';
+    document.getElementById('faO').textContent=fa.value+' м²';
+    document.getElementById('gLbl').textContent=rateName+' · '+num(ga.value)+' м²';
+    document.getElementById('gV').textContent=fmt(g);
+    document.getElementById('fV').textContent=fmt(f);
+    document.getElementById('fRow').style.display=fin.checked?'':'none';
+    document.getElementById('faWrap').style.display=fin.checked?'':'none';
+    document.getElementById('dRow').style.display=day.checked?'':'none';
+    document.getElementById('dV').textContent='−'+fmt(d);
+    document.getElementById('sum').textContent=fmt(total);
+    document.getElementById('old').textContent=day.checked?fmt(base):'';
+    fill(ga); fill(fa);
+    var t='Здравствуйте! Посчитал на сайте: '+rateName.toLowerCase()+' '+num(ga.value)+' м²'+(fin.checked?', отделка '+fa.value+' м²':'')+', ориентир '+fmt(total)+'. Хочу записаться на бесплатный замер.';
+    document.getElementById('calcWa').href='https://wa.me/79257418677?text='+encodeURIComponent(t);
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true'); rate=+b.dataset.rate; rateName=rate===7850?'Тёплое остекление':'Холодное остекление'; calc();
+  })});
+  [ga,fa,fin,day].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  calc();
+
+  // concept form
+  document.getElementById('frm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('on')});
+})();
+</script>
+</body>
+</html>

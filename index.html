@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TIDEWAY — сайты без воды</title>
+<meta name="description" content="Агентство TIDEWAY: сайты и Telegram-боты, которые приводят клиентов. Бесплатный макет главной, запуск за 5–14 дней.">
+<meta name="theme-color" content="#0b2f38">
+<link rel="canonical" href="https://tideway.agency/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tideway.agency/">
+<meta property="og:title" content="TIDEWAY — сайты без воды">
+<meta property="og:description" content="Сайты и Telegram-боты, которые приводят клиентов. Бесплатный макет главной, запуск за 5–14 дней.">
+<meta property="og:image" content="https://tideway.agency/img/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23164a55'/%3E%3Cpath d='M6 18.5c3.3-3.8 6.7-3.8 10 0s6.7 3.8 10 0' stroke='%23ff6a45' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8 13c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0' stroke='%23eef3ef' stroke-width='2' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="/assets/vendor/three.module.min.js">
+<link rel="preload" href="/assets/vendor/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/vendor/fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/vendor/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"/assets/vendor/BufferGeometryUtils.js"}}</script>
+<style>
+:root{
+  --bg:#f4f2ee; --card:#fff; --ink:#111518; --ink-2:#2b3134; --mute:#6b7174; --line:rgba(17,21,24,.1);
+  --sea:#0c2a33; --sea-2:#1d5a64; --foam:#eef3ef; --coral:#ff6a45;
+  --r:20px; --ease:cubic-bezier(.22,1,.36,1); --gut:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{font-family:Onest,-apple-system,system-ui,"SF Pro Text",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 2*var(--gut));margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sea-2)}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--coral)}
+h2{font-size:clamp(32px,5vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:560px}
+section{padding:clamp(72px,10vw,128px) 0}
+.head{display:grid;gap:14px;margin-bottom:clamp(32px,5vw,56px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .4s var(--ease),background .3s,color .3s,box-shadow .3s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:var(--sea)}
+.btn--ghost{border:1px solid var(--line);background:var(--card)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--coral{background:var(--coral);color:#fff}
+.btn--coral:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,106,69,.35)}
+.btn:active{transform:scale(.97)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s}
+.hdr.solid{background:rgba(244,242,238,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.05em;font-size:17px}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:30px;font-size:15px;color:var(--ink-2)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:none}
+.hdr .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:55;background:var(--bg);padding:calc(96px + env(safe-area-inset-top)) var(--gut) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu-open .sheet{opacity:1;visibility:visible}
+.sheet nav{display:grid}
+.sheet nav a{font-size:34px;font-weight:700;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;transform:translateY(12px);opacity:0;transition:transform .5s var(--ease),opacity .5s}
+.sheet nav a small{font-size:14px;color:var(--mute);font-weight:500;letter-spacing:0}
+.menu-open .sheet nav a{transform:none;opacity:1}
+.menu-open .sheet nav a:nth-child(2){transition-delay:.04s}.menu-open .sheet nav a:nth-child(3){transition-delay:.08s}.menu-open .sheet nav a:nth-child(4){transition-delay:.12s}.menu-open .sheet nav a:nth-child(5){transition-delay:.16s}
+.sheet .btn{width:100%}
+.sheet__row{display:grid;gap:10px}
+
+/* hero */
+.hero{padding:calc(110px + env(safe-area-inset-top)) 0 clamp(56px,8vw,100px)}
+.hero__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.hero h1 span{color:var(--sea-2);position:relative;white-space:nowrap}
+.hero h1 span svg{position:absolute;left:-2%;bottom:-.08em;width:104%;height:.28em;overflow:visible}
+.hero h1 span path{stroke:var(--coral);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero__sub{margin-top:22px;font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:500px}
+.hero__cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.hero__facts{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--mute)}
+.hero__facts b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+
+/* wash: прилив смывает старый сайт */
+.wash-box{position:relative}
+.wash{position:relative;border-radius:22px;overflow:hidden;background:#ddd;box-shadow:0 1px 0 var(--line),0 30px 70px -20px rgba(12,42,51,.35);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;isolation:isolate}
+.wash__bar{position:relative;z-index:4;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#fff;border-bottom:1px solid var(--line)}
+.wash__bar i{width:9px;height:9px;border-radius:50%;background:#e2e0dc}
+.wash__bar b{margin-left:10px;font-weight:500;font-size:12px;color:var(--mute)}
+.wash__view{position:relative;aspect-ratio:16/10}
+.wash__new,.wash__old{position:absolute;inset:0}
+.wash__new{z-index:2}
+.wash__new img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wash__foam{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+.wash__tag{position:absolute;top:12px;z-index:3;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+.wash__tag--new{left:12px;background:var(--sea);color:#fff}
+.wash__tag--old{right:12px;background:#fff;color:#a33}
+.wash__knob{position:absolute;top:50%;left:0;z-index:5;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--sea);display:grid;place-items:center;box-shadow:0 8px 24px rgba(12,42,51,.3);touch-action:none;cursor:grab;transition:box-shadow .3s}
+.wash__knob:active{cursor:grabbing;box-shadow:0 4px 12px rgba(12,42,51,.3)}
+.wash__knob svg{width:22px;height:22px}
+.wash__hint{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--mute);text-align:center}
+.wash__hint svg{width:18px;height:18px;flex:none}
+
+/* карикатура «старого сайта» */
+.old{background:#ececec;font-family:"Times New Roman",Times,serif;color:#222;height:100%;overflow:hidden;font-size:clamp(9px,1.05vw,13px)}
+.old__top{background:linear-gradient(#3a6fb0,#1d4a86);color:#ff0;font-weight:bold;padding:.9em 1.2em;display:flex;justify-content:space-between;gap:1em;font-size:1.25em;white-space:nowrap;overflow:hidden}
+.old__top em{color:#fff;font-weight:normal;font-style:italic;animation:old-run 9s linear infinite}
+@keyframes old-run{from{transform:translateX(60%)}to{transform:translateX(-120%)}}
+.old__nav{background:#c8c8c8;padding:.5em 1.2em;color:#00e;white-space:nowrap;overflow:hidden}
+.old__nav u{margin-right:.6em}
+.old__body{display:grid;grid-template-columns:38% 1fr;gap:1.2em;padding:1.2em}
+.old__img{background:repeating-linear-gradient(45deg,#bbb 0 6px,#c9c9c9 6px 12px);border:2px outset #999;display:grid;place-items:center;color:#666;min-height:9em;font-size:.95em}
+.old h4{font-size:1.5em;color:#800;text-decoration:underline;margin-bottom:.3em}
+.old p{margin-bottom:.5em;line-height:1.3}
+.old .red{color:red;font-weight:bold;font-size:1.3em;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.old table{margin:0 1.2em;border-collapse:collapse;width:calc(100% - 2.4em);font-size:.95em}
+.old td{border:1px solid #999;padding:.3em .5em;background:#f7f7f7}
+.old__foot{padding:1em 1.2em;color:#777;font-size:.9em}
+
+
+/* кораблик */
+.ship{position:relative;height:clamp(360px,42vw,560px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ship:active{cursor:grabbing}
+.ship canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity 1s var(--ease)}
+.ship.ready canvas{opacity:1}
+.ship__sea{position:absolute;left:-4%;width:108%;pointer-events:none;-webkit-mask-image:radial-gradient(60% 100% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 100% at 50% 40%,#000 55%,transparent 100%)}
+.ship__sea path{animation:swell 7s ease-in-out infinite alternate}
+.ship__sea--back{bottom:20%;height:24%;z-index:1}
+.ship__sea--back path{fill:#cfe0de}
+.ship__sea--front{bottom:0;height:40%;z-index:3}
+.ship__sea--front path{fill:#1d5a64;opacity:.86;animation-duration:5.5s;animation-direction:alternate-reverse}
+@keyframes swell{from{transform:translateX(0)}to{transform:translateX(-3%)}}
+.ship__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;transition:opacity .8s var(--ease);-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 52%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 52%,rgba(0,0,0,.6) 75%,transparent 100%)}
+.ship.ready .ship__poster{opacity:0}
+.ship__hint{position:absolute;left:50%;bottom:6%;z-index:4;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:#fff;background:rgba(12,42,51,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px;transition:opacity .5s;pointer-events:none}
+.ship__hint.off{opacity:0}
+.ship__ring{position:absolute;left:50%;bottom:30%;z-index:3;width:120px;height:26px;margin-left:-60px;border:2px solid rgba(255,255,255,.8);border-radius:50%;animation:ring 1.1s var(--ease) forwards;pointer-events:none}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+.washsec .wash-box{max-width:980px;margin-inline:auto}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.work:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(12,42,51,.35)}
+.work__img{aspect-ratio:16/10;overflow:hidden;background:#e8e6e1}
+.work__img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.work:hover .work__img img{transform:scale(1.04)}
+.work__b{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work__t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.work h3{font-size:22px;letter-spacing:-.02em}
+.work__niche{font-size:13px;color:var(--mute);white-space:nowrap}
+.work p{color:var(--ink-2);font-size:15px;flex:1}
+.work__go{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--sea-2)}
+.work__go svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.work:hover .work__go svg{transform:translateX(4px)}
+.works__note{margin-top:18px;font-size:14px;color:var(--mute)}
+.dots{display:none}
+
+/* services */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:28px;max-width:100%}
+.seg button{min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute);white-space:nowrap;transition:background .35s var(--ease),color .35s}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.srv{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.srv[hidden]{display:none}
+.srv h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.025em;line-height:1.12}
+.srv__pain{margin-top:14px;color:var(--mute)}
+.srv__term{margin-top:24px;display:inline-flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px 16px;font-size:15px}
+.srv__term b{font-size:20px;letter-spacing:-.02em}
+.srv ul{list-style:none;display:grid;gap:2px}
+.srv li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.srv li:last-child{border:0}
+.srv li svg{width:22px;height:22px;flex:none;color:var(--sea-2);margin-top:1px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;position:relative}
+.step__n{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--sea-2)}
+.step__time{font-size:13px;font-weight:600;color:var(--coral)}
+.step h3{font-size:21px;letter-spacing:-.02em}
+.step p{color:var(--ink-2);font-size:15px}
+.step__out{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.step__out b{color:var(--ink);font-weight:600}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;align-items:center;gap:18px}
+.ava{width:60px;height:60px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.person h3{font-size:20px;letter-spacing:-.01em}
+.person p{color:var(--mute);font-size:15px}
+.person a{display:inline-flex;margin-top:4px;color:var(--sea-2);font-weight:600;font-size:15px}
+
+/* faq */
+.faq{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:0 clamp(20px,3vw,36px)}
+.q{border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q button{width:100%;min-height:64px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:-.01em}
+.q button i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);position:relative;transition:transform .5s var(--ease),background .3s}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.q button i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.open button i{transform:rotate(45deg);background:var(--coral)}
+.q.open button i::before,.q.open button i::after{background:#fff}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{color:var(--ink-2);padding-bottom:20px;max-width:720px}
+
+/* contact */
+.contact{background:var(--sea);color:var(--foam);border-radius:clamp(28px,4vw,44px) clamp(28px,4vw,44px) 0 0}
+.contact .eyebrow{color:#9fc6c4}
+.contact__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.contact h2{font-size:clamp(38px,5.6vw,72px)}
+.contact__p{margin-top:16px;color:#b9cfcd;max-width:420px}
+.tg-card{margin-top:28px;display:flex;align-items:center;gap:14px;background:rgba(238,243,239,.08);border:1px solid rgba(238,243,239,.14);border-radius:18px;padding:16px 18px;max-width:420px;transition:background .3s}
+.tg-card:hover{background:rgba(238,243,239,.14)}
+.tg-card .ic{width:46px;height:46px;border-radius:50%;background:#2aabee;display:grid;place-items:center;flex:none}
+.tg-card .ic svg{width:24px;height:24px;fill:#fff}
+.tg-card b{display:block;font-size:17px}
+.tg-card span{font-size:14px;color:#b9cfcd}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(238,243,239,.3);font-weight:500;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.chip[aria-pressed=true]{background:var(--foam);color:var(--sea);border-color:var(--foam)}
+form{display:grid;gap:10px}
+.fld{width:100%;min-height:56px;background:rgba(238,243,239,.08);border:1px solid rgba(238,243,239,.16);border-radius:16px;padding:16px 18px;color:var(--foam);font:inherit;font-size:16px;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none}
+.fld::placeholder{color:#8eaaa9}
+.fld:focus{border-color:var(--coral);background:rgba(238,243,239,.12)}
+textarea.fld{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
+.status{min-height:22px;font-size:15px;color:#cfe3e1}
+.status.err{color:#ffb39f}
+.status a{color:#fff;font-weight:600;text-decoration:underline}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--sea);color:#8eaaa9;font-size:14px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(238,243,239,.1)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+/* нижняя панель на телефоне */
+.dock{display:none}
+
+
+/* ───── тона: ночное море / тёмный / светлый ───── */
+.tone-sea{background:radial-gradient(80% 70% at 72% 62%,#15525d 0,#0b2f38 52%,#071f26 100%);color:#eef3ef;--ink:#eef3ef;--ink-2:#c3d3d3;--mute:#8fb0b1;--line:rgba(238,243,239,.14);--card:rgba(238,243,239,.06)}
+.tone-dark{background:#0e1517;color:#eef3ef;--ink:#eef3ef;--ink-2:#c3cfcf;--mute:#8a9a9c;--line:rgba(238,243,239,.1);--card:#151e21}
+.tone-sea .eyebrow,.tone-dark .eyebrow{color:#8fd0c8}
+.tone-dark .work__go,.tone-dark .srv li svg{color:#8fd0c8}
+.tone-dark .seg button[aria-selected=true]{color:#0e1517}
+.tone-dark .srv__term{background:rgba(238,243,239,.06)}
+.tone-dark .dots i{background:rgba(238,243,239,.25)}
+.tone-dark .dots i.on{background:#eef3ef}
+.tone-dark .work:hover{box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.hero.tone-sea h1 span{color:#8fd0c8}
+.hero{position:relative;overflow:hidden}
+.hero__grid{position:relative;z-index:2}
+.hdr{color:#eef3ef}
+.hdr .nav{color:#c9d6d6}
+.hdr .nav a::after{background:currentColor}
+.hdr.solid{background:rgba(7,31,38,.86);box-shadow:0 1px 0 rgba(238,243,239,.08)}
+.hdr .btn--ink{background:#eef3ef;color:#0b2f38}
+.hdr .btn--ink:hover{background:#fff}
+.burger{background:rgba(238,243,239,.08);border-color:rgba(238,243,239,.18)}
+.burger span{background:#eef3ef}
+.sheet{background:#0b2f38;color:#eef3ef}
+.sheet nav a{border-color:rgba(238,243,239,.12)}
+.sheet nav a small{color:#8fb0b1}
+.sheet .btn--ghost{background:transparent;border-color:rgba(238,243,239,.3);color:#eef3ef}
+footer{background:#071f26}
+
+/* ───── надпись кистью на фоне + фонарик под курсором ───── */
+.paint{position:absolute;inset:0;z-index:0;pointer-events:none;--mx:72%;--my:62%}
+.paint img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;user-select:none}
+.paint__base{opacity:.11}
+.paint__spot{opacity:.55;-webkit-mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.5) 45%,transparent 72%);mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.5) 45%,transparent 72%)}
+.contact{position:relative;overflow:hidden}
+.contact .contact__grid{position:relative;z-index:2}
+
+/* ───────── телефон ───────── */
+@media (max-width:860px){
+  .nav,.hdr .btn{display:none}
+  .burger{display:block}
+  .hero{padding-top:calc(92px + env(safe-area-inset-top))}
+  .hero__grid{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:clamp(44px,13vw,64px)}
+  .hero__sub{margin-top:16px}
+  .hero__cta{margin-top:24px;display:grid;grid-template-columns:1fr}
+  .hero__cta .btn{width:100%}
+  .hero__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+  .hero__facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:12px;line-height:1.3}
+  .paint__spot{opacity:.38;-webkit-mask-image:radial-gradient(200px circle at 50% 78%,#000 0,transparent 75%);mask-image:radial-gradient(200px circle at 50% 78%,#000 0,transparent 75%)}
+  .paint__base{opacity:.09}
+  .hero__facts b{font-size:18px;margin-bottom:2px}
+  .ship{height:min(92vw,380px);margin:-24px calc(-1*var(--gut)) -10px}
+  .ship__hint{font-size:12px}
+  /* окно-смартфон */
+  .wash{width:min(300px,82vw);margin-inline:auto;border-radius:38px;border:8px solid #111;background:#111}
+  .wash__bar{display:none}
+  .wash__view{aspect-ratio:9/15.5;border-radius:30px;overflow:hidden}
+  .wash::before{content:"";position:absolute;top:8px;left:50%;z-index:6;width:76px;height:20px;margin-left:-38px;border-radius:12px;background:#111}
+  .old{font-size:11px}
+  .old__body{grid-template-columns:1fr}
+  .old__img{min-height:7em}
+  .old__top{flex-direction:column;gap:.3em;padding-top:2.6em}
+  .old__nav{white-space:normal;line-height:1.6}
+  .wash__tag{top:40px}
+  /* работы: карусель */
+  .works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .works::-webkit-scrollbar{display:none}
+  .work{flex:0 0 78%;scroll-snap-align:center}
+  .work__img{aspect-ratio:3/3.6}
+  .work:hover{transform:none;box-shadow:none}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(17,21,24,.2);transition:width .4s var(--ease),background .3s}
+  .dots i.on{width:22px;background:var(--ink)}
+  .works__note{text-align:center}
+  /* услуги */
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:0 8px;font-size:14px}
+  .srv{grid-template-columns:1fr;border-radius:24px}
+  /* процесс: вертикальная лента */
+  .steps{grid-template-columns:1fr;gap:0;position:relative}
+  .step{background:none;border:0;border-radius:0;padding:0 0 28px 54px}
+  .step__n{position:absolute;left:0;top:0;background:var(--card);border:1px solid var(--line);z-index:1}
+  .step::before{content:"";position:absolute;left:17.5px;top:36px;bottom:0;width:1px;background:var(--line)}
+  .step:last-child::before{display:none}
+  .step__out{border-top:0;padding-top:0}
+  .team{grid-template-columns:1fr;gap:10px}
+  .person{padding:18px}
+  .faq{border-radius:24px}
+  .contact__grid{grid-template-columns:1fr;gap:28px}
+  .chip{flex:1 1 calc(50% - 8px)}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .dock{display:flex;gap:10px;position:fixed;left:var(--gut);right:var(--gut);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;padding:8px;border-radius:999px;background:rgba(17,21,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .5s var(--ease)}
+  .dock.on{transform:none}
+  .dock a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
+  .dock .d-main{flex:1;background:var(--coral);color:#fff}
+  .dock .d-ic{width:48px;flex:none}
+  .dock .d-ic svg{width:24px;height:24px}
+  .dock .d-tg{background:#2aabee}.dock .d-wa{background:#25d366}
+  .dock svg{fill:#fff}
+}
+
+
+/* производительность на сенсорных экранах: без размытия под шапкой, панелью и подсказкой */
+@media (pointer:coarse){
+  .hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,31,38,.97)}
+  .dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0e1517!important}
+  .ship__hint{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,31,38,.85)}
+  .old__top em,.old .red{animation:none}
+}
+/* очень узкие телефоны */
+@media (max-width:360px){
+  .hero h1{font-size:40px}
+  .hero__cta .btn{font-size:15px;padding:0 18px}
+  .hero__facts{gap:6px}
+  .hero__facts div{padding:10px 9px;font-size:11px}
+  .hero__facts b{font-size:15px}
+  .seg button{font-size:13px}
+  .chip{font-size:14px;padding:0 12px}
+}
+/* телефон боком: первый экран в две колонки, без гигантских кнопок */
+@media (max-width:960px) and (orientation:landscape) and (max-height:500px){
+  .hero{padding-top:84px;padding-bottom:40px}
+  .hero__grid{grid-template-columns:1fr 1fr;gap:20px}
+  .hero h1{font-size:44px}
+  .hero__sub{font-size:15px;margin-top:10px}
+  .hero__cta{display:flex;flex-wrap:wrap;margin-top:16px}
+  .hero__cta .btn{width:auto;min-height:46px;font-size:14px;padding:0 18px}
+  .hero__facts{display:none}
+  .ship{height:300px;margin:0}
+  .wash{width:min(260px,40vw)}
+  .work{flex-basis:44%}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="TIDEWAY, наверх">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#164a55"/><path d="M6 18.5c3.3-3.8 6.7-3.8 10 0s6.7 3.8 10 0" stroke="#ff6a45" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0" stroke="#eef3ef" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+      TIDEWAY
+    </a>
+    <nav class="nav" aria-label="Разделы"><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn btn--ink" href="#contact">Обсудить проект</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav aria-label="Меню">
+    <a href="#work">Работы <small>01</small></a>
+    <a href="#services">Услуги <small>02</small></a>
+    <a href="#process">Как работаем <small>03</small></a>
+    <a href="#faq">Вопросы <small>04</small></a>
+    <a href="#contact">Заявка <small>05</small></a>
+  </nav>
+  <div class="sheet__row">
+    <a class="btn btn--coral" href="https://t.me/Makeways" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="btn btn--ghost" href="https://wa.me/79818758620" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero tone-sea" id="hero">
+    <div class="paint" aria-hidden="true">
+      <img class="paint__base" src="/assets/img/paint-hero.webp" alt="" width="1200" height="600" decoding="async">
+      <img class="paint__spot" src="/assets/img/paint-hero.webp" alt="" width="1200" height="600" decoding="async">
+    </div>
+    <div class="wrap hero__grid">
+      <div>
+        <h1>Сайты<br><span>без воды.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C30 2 50 18 80 10S140 4 198 11"/></svg></span></h1>
+        <p class="hero__sub">Делаем сайты и Telegram-ботов, которые приводят клиентов. Только то, что помогает продавать.</p>
+        <div class="hero__cta">
+          <a class="btn btn--coral" href="#contact">Бесплатный макет главной <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="#work">Смотреть работы</a>
+        </div>
+        <div class="hero__facts">
+          <div><b>в тот же день</b>бриф и оценка</div>
+          <div><b>2–3 дня</b>макет главной</div>
+          <div><b>5–14 дней</b>сайт под ключ</div>
+        </div>
+      </div>
+
+      <div class="ship" id="ship" aria-label="Корабль TIDEWAY: можно покрутить, нажатие даёт полный ход">
+        <canvas aria-hidden="true"></canvas>
+        <img class="ship__poster" src="/assets/img/yacht.webp" alt="" width="1200" height="900" decoding="async">
+        <span class="ship__hint">Покрутите корабль · нажмите — полный ход</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="washsec tone-dark" id="wash-sec">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Было → стало</span><h2>Прилив смывает старый сайт.</h2><p class="lead">Потяните волну и сравните: так обычно выглядит сайт, который теряет заявки, и так выглядит сайт от TIDEWAY.</p></div>
+      <div class="wash-box rv">
+        <div class="wash" id="wash" aria-label="Сравнение: старый сайт и новый сайт">
+          <div class="wash__bar"><i></i><i></i><i></i><b>ваш-сайт.ru</b></div>
+          <div class="wash__view" id="washView">
+            <div class="wash__old" aria-hidden="true">
+              <div class="old">
+                <div class="old__top">ООО «ВАША КОМПАНИЯ» <em>Добро пожаловать на наш сайт!!!</em></div>
+                <div class="old__nav"><u>Главная</u> | <u>О компании</u> | <u>Услуги</u> | <u>Прайс-лист</u> | <u>Контакты</u></div>
+                <div class="old__body">
+                  <div class="old__img">[ фото ]</div>
+                  <div><h4>Наши услуги</h4><p>Наша компания осуществляет полный комплекс услуг на высоком профессиональном уровне по доступным ценам.</p><p>Индивидуальный подход к каждому клиенту.</p><p class="red">ЗВОНИТЕ!!!</p></div>
+                </div>
+                <table><tr><td>Услуга</td><td>Цена</td></tr><tr><td>Консультация</td><td>по запросу</td></tr><tr><td>Выезд</td><td>договорная</td></tr></table>
+                <div class="old__foot">© 2014 · Счётчик посещений: 000127</div>
+              </div>
+            </div>
+            <div class="wash__new" id="washNew">
+              <picture>
+                <source media="(max-width:860px)" srcset="/assets/img/veresk-m.jpg">
+                <img src="/img/veresk-ru.jpg" alt="Новый сайт: концепт VERESK от TIDEWAY" width="1440" height="900">
+              </picture>
+            </div>
+            <svg class="wash__foam" id="washFoam" aria-hidden="true"><path id="foamPath" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path id="foamPath2" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="8" stroke-linecap="round"/></svg>
+            <span class="wash__tag wash__tag--new">Стало</span>
+            <span class="wash__tag wash__tag--old">Было</span>
+            <button class="wash__knob" id="knob" type="button" role="slider" aria-label="Сдвинуть волну" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="wash__hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3-1.5 3-1.5"/></svg>Потяните волну: прилив смывает старый сайт</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone-dark" id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Работы</span><h2>Сайты, которые можно потрогать.</h2><p class="lead">Концепт-сайты для разных ниш. Каждый открывается и работает: калькуляторы, запись, подбор.</p></div>
+      <div class="works" id="works">
+        <a class="work rv" href="https://flasqwe.github.io/veresk/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/veresk-m.jpg"><img src="/img/veresk-ru.jpg" alt="VERESK" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>VERESK</h3><span class="work__niche">Дома под ключ</span></div><p>Покупатель сам собирает дом, цена и срок пересчитываются сразу.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="work rv" href="https://flasqwe.github.io/monolit/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/monolit-m.jpg"><img src="/img/monolit-ru.jpg" alt="MONOLIT" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>MONOLIT</h3><span class="work__niche">Строительство</span></div><p>Мгновенная смета: площадь и тип работ, и сразу видна стоимость.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="work rv" href="https://flasqwe.github.io/serein/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/serein-m.jpg"><img src="/img/serein-ru.jpg" alt="SEREIN Residences" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>SEREIN</h3><span class="work__niche">Недвижимость</span></div><p>Квартиру выбирают прямо по окнам фасада и записываются на показ.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="work rv" href="https://flasqwe.github.io/luma/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/luma-m.jpg"><img src="/img/luma-ru.jpg" alt="LUMA Dental" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>LUMA</h3><span class="work__niche">Стоматология</span></div><p>Цены сразу, свободные окна на сегодня и запись в пару касаний.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="work rv" href="https://flasqwe.github.io/obsid/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/obsid-m.jpg"><img src="/img/obsid-ru.jpg" alt="OBSID" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>OBSID</h3><span class="work__niche">Защита кузова</span></div><p>Конфигуратор плёнки с живой ценой и записью в бокс.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="work rv" href="https://flasqwe.github.io/ognivo/" target="_blank" rel="noopener"><div class="work__img"><picture><source media="(max-width:860px)" srcset="/assets/img/ognivo-m.jpg"><img src="/img/ognivo-ru.jpg" alt="OGNIVO" loading="lazy" width="1440" height="900"></picture></div><div class="work__b"><div class="work__t"><h3>OGNIVO</h3><span class="work__niche">Ресторан</span></div><p>Настроение, меню и бронь столика без звонка.</p><span class="work__go">Открыть демо <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="works__note rv">Все работы — концепт-сайты, сделанные нами для портфолио.</p>
+    </div>
+  </section>
+
+  <section class="tone-dark" id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Услуги</span><h2>Что мы делаем.</h2></div>
+      <div class="seg rv" role="tablist" aria-label="Услуги">
+        <button role="tab" aria-selected="true" aria-controls="s1" id="tb1">Сайт</button>
+        <button role="tab" aria-selected="false" aria-controls="s2" id="tb2">Редизайн</button>
+        <button role="tab" aria-selected="false" aria-controls="s3" id="tb3">Telegram-бот</button>
+      </div>
+      <div class="srv rv" role="tabpanel" id="s1" aria-labelledby="tb1">
+        <div><h3>Сайт, который объясняет, чем вы лучше, и приводит заявки.</h3><p class="srv__pain">Когда сайта нет, клиент идёт к тому, кого нашёл в поиске первым.</p><div class="srv__term">Срок <b>5–14 дней</b></div></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Первый экран, понятный за пару секунд</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Цены, калькулятор и примеры работ</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Быстрая мобильная версия</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Заявки на почту или в Telegram</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Домен, запуск и все доступы вам</li>
+        </ul>
+      </div>
+      <div class="srv" role="tabpanel" id="s2" aria-labelledby="tb2" hidden>
+        <div><h3>Старый сайт, который стыдно показывать, становится новым.</h3><p class="srv__pain">Сайт не открывается с телефона, выглядит как в 2014-м или вовсе отключён за неуплату.</p><div class="srv__term">Срок <b>5–10 дней</b></div></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Сохраняем домен и всё полезное</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Переносим тексты, фото и объекты</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Новый дизайн и мобильная версия</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Переезд без потери заявок</li>
+        </ul>
+      </div>
+      <div class="srv" role="tabpanel" id="s3" aria-labelledby="tb3" hidden>
+        <div><h3>Бот, который принимает заявки и записи, пока вы заняты.</h3><p class="srv__pain">Клиент написал вечером, ответа не дождался и ушёл к другому.</p><div class="srv__term">Срок <b>3–4 дня</b></div></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Запись, каталог и ответы на частые вопросы</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Уведомления вам и менеджерам</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Связка с сайтом или таблицей</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Как работаем</span><h2>Четыре шага до запуска.</h2><p class="lead">На каждом шаге вы видите живую ссылку, а не картинки.</p></div>
+      <div class="steps">
+        <div class="step rv"><span class="step__n">1</span><span class="step__time">в тот же день</span><h3>Бриф</h3><p>Короткий разговор о бизнесе, клиентах и задаче.</p><p class="step__out">На выходе: <b>срок и цена</b></p></div>
+        <div class="step rv"><span class="step__n">2</span><span class="step__time">2–3 дня</span><h3>Макет</h3><p>Главная страница на ваших фото и текстах. Бесплатно.</p><p class="step__out">На выходе: <b>ссылка на макет</b></p></div>
+        <div class="step rv"><span class="step__n">3</span><span class="step__time">5–14 дней</span><h3>Сборка</h3><p>Все страницы, мобильная версия, формы и интеграции.</p><p class="step__out">На выходе: <b>сайт на проверку</b></p></div>
+        <div class="step rv"><span class="step__n">4</span><span class="step__time">запуск</span><h3>Запуск</h3><p>Домен, проверка заявок и передача всех доступов.</p><p class="step__out">На выходе: <b>работающий сайт</b></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Команда</span><h2>С вами говорят те, кто делает.</h2></div>
+      <div class="team rv">
+        <div class="person"><div class="ava">ГЕ</div><div><h3>Григорий Екимов</h3><p>Основатель · дизайн и разработка</p><a href="https://t.me/Makeways" target="_blank" rel="noopener">Telegram @Makeways</a></div></div>
+        <div class="person"><div class="ava">СВ</div><div><h3>Сергей Водяков</h3><p>CEO · ведёт проекты и клиентов</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Вопросы</span><h2>Коротко о главном.</h2></div>
+      <div class="faq rv">
+        <div class="q"><button aria-expanded="false">Сколько стоит сайт?<i></i></button><div class="a"><div><p>Зависит от объёма: лендинг, сайт из нескольких страниц или каталог стоят по-разному. Цену называем после короткого разговора и до начала работы. По ходу она не меняется.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Что значит бесплатный макет?<i></i></button><div class="a"><div><p>Мы собираем главную страницу на ваших материалах и присылаем живую ссылку. Понравится — делаем сайт целиком. Нет — вы ничего не должны.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Что нужно от нас?<i></i></button><div class="a"><div><p>Ссылка на текущий сайт или соцсети, фото работ и ответы на несколько вопросов о клиентах. Тексты соберём из разговора.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Можно переделать мой сайт?<i></i></button><div class="a"><div><p>Да. Сохраним домен и всё полезное, перенесём контент и сделаем так, чтобы заявки не потерялись во время переезда.</p></div></div></div>
+        <div class="q"><button aria-expanded="false">Что после запуска?<i></i></button><div class="a"><div><p>Передаём все доступы и проверяем, что заявки доходят. Если нужно, остаёмся на связи: добавляем страницы и правим тексты.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="paint" aria-hidden="true">
+      <img class="paint__base" src="/assets/img/paint-contact.webp" alt="" width="1200" height="600" decoding="async">
+      <img class="paint__spot" src="/assets/img/paint-contact.webp" alt="" width="1200" height="600" decoding="async">
+    </div>
+    <div class="wrap contact__grid">
+      <div>
+        <span class="eyebrow">Заявка</span>
+        <h2 style="margin-top:14px">Расскажите о проекте.</h2>
+        <p class="contact__p">Ответим в течение часа в рабочее время и предложим, с чего начать. Макет главной сделаем бесплатно.</p>
+        <a class="tg-card" href="https://t.me/Makeways" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4zM8.6 14.1l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-4.9z"/></svg></span>
+          <span><b>Написать в Telegram</b><span>@Makeways · отвечаем быстрее всего</span></span>
+        </a>
+      </div>
+      <div>
+        <div class="chips" role="group" aria-label="Что нужно">
+          <button type="button" class="chip" aria-pressed="true">Новый сайт</button>
+          <button type="button" class="chip" aria-pressed="false">Редизайн</button>
+          <button type="button" class="chip" aria-pressed="false">Telegram-бот</button>
+          <button type="button" class="chip" aria-pressed="false">Бесплатный макет</button>
+        </div>
+        <form id="form" novalidate>
+          <input class="fld" name="name" placeholder="Как вас зовут" autocomplete="name" enterkeyhint="next" required>
+          <input class="fld" name="contact" placeholder="Телефон или Telegram" autocomplete="tel" inputmode="text" enterkeyhint="next" required>
+          <input class="fld" name="company" placeholder="Сайт или ниша, если есть" enterkeyhint="next">
+          <textarea class="fld" name="message" placeholder="Что нужно сделать" enterkeyhint="send"></textarea>
+          <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--coral" id="send">Отправить заявку</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© TIDEWAY · агентство</span>
+    <nav><a href="https://t.me/Makeways" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79818758620" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:ekimovgregory9@gmail.com">Почта</a><a href="#top">Наверх</a></nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="d-main" href="#contact">Бесплатный макет</a>
+  <a class="d-ic d-tg" href="https://t.me/Makeways" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4zM8.6 14.1l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-4.9z"/></svg></a>
+  <a class="d-ic d-wa" href="https://wa.me/79818758620" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Прилив смывает старый сайт: волнистая шторка ── */
+  const view = $('#washView'), wash = $('#wash'), nw = $('#washNew'), knob = $('#knob'), fp = $('#foamPath'), fp2 = $('#foamPath2'), foam = $('#washFoam');
+  let W = 0, H = 0, pos = 0, target = 0, t = 0, onScreen = true, dragging = false, touched = false;
+  const measure = () => { W = view.clientWidth; H = view.clientHeight; foam.setAttribute('viewBox', `0 0 ${W} ${H}`); };
+  measure(); addEventListener('resize', measure);
+  const edge = y => { const amp = Math.min(14, W * .03); return pos * W + Math.sin(y * .022 + t * 2.2) * amp + Math.sin(y * .051 - t * 1.4) * amp * .45; };
+  function render() {
+    const pts = []; let d = '';
+    for (let y = 0; y <= H + 8; y += 8) { const x = edge(y); pts.push(`${x.toFixed(1)}px ${y}px`); d += (y ? 'L' : 'M') + x.toFixed(1) + ' ' + y; }
+    nw.style.clipPath = `polygon(0 0, ${pts.join(',')}, 0 ${H}px)`;
+    const show = pos > .005 && pos < .995;
+    fp.setAttribute('d', show ? d : ''); fp2.setAttribute('d', show ? d : '');
+    knob.style.transform = `translateX(${edge(H / 2)}px)`;
+    knob.setAttribute('aria-valuenow', Math.round(pos * 100));
+  }
+  let still = 0;
+  function loop() {
+    if (onScreen) {
+      const moving = dragging || Math.abs(target - pos) > .0008;
+      // когда волна стоит, рисуем лёгкое колыхание 15 раз в секунду, а не 60
+      still = moving ? 0 : still + 1;
+      if (moving || still % 4 === 0) { if (!reduce) t += moving ? .016 : .064; pos += (target - pos) * (dragging ? .35 : .07); render(); }
+    }
+    requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(([e]) => onScreen = e.isIntersecting).observe(wash);
+  loop();
+  const setX = x => { const r = view.getBoundingClientRect(); target = Math.max(0, Math.min(1, (x - r.left) / r.width)); };
+  let sx = 0, sy = 0, armed = false;
+  wash.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; armed = true; touched = true; if (e.target.closest('#knob')) { dragging = true; knob.setPointerCapture(e.pointerId); } else if (e.pointerType === 'mouse') { dragging = true; setX(e.clientX); } });
+  addEventListener('pointermove', e => {
+    if (!armed) return;
+    // на тач-экране двигаем волну только при горизонтальном жесте, вертикальный остаётся прокруткой
+    if (!dragging && Math.abs(e.clientX - sx) > 8 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) dragging = true;
+    if (dragging) setX(e.clientX);
+  });
+  const end = () => { armed = false; dragging = false; };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  knob.addEventListener('keydown', e => { if (e.key === 'ArrowRight') target = Math.min(1, target + .1); if (e.key === 'ArrowLeft') target = Math.max(0, target - .1); });
+  // сам показывает идею: волна накатывает, немного отходит и останавливается посередине
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (touched) return; target = .78; setTimeout(() => { if (!touched) target = .56; }, 1500); }, 300); }, { threshold: .5 }).observe(wash);
+
+
+  /* ── Фонарик по надписи: следует за курсором на компьютере ── */
+  if (matchMedia('(pointer: fine)').matches) $$('.paint').forEach(pt => {
+    const host = pt.parentElement; let raf = 0, x = 0, y = 0;
+    host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(() => { raf = 0; pt.style.setProperty('--mx', x + 'px'); pt.style.setProperty('--my', y + 'px'); }); }, { passive: true });
+  });
+
+  /* ── Меню ── */
+  const burger = $('#burger'), sheet = $('#sheet');
+  const setMenu = open => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); sheet.setAttribute('aria-hidden', !open); document.documentElement.style.overflow = open ? 'hidden' : ''; };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('.sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+  /* ── Карусель работ: точки ── */
+  const works = $('#works'), cards = $$('.work'), dots = $('#dots');
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  const di = $$('#dots i');
+  const syncDots = () => { const c = works.scrollLeft + works.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((el, i) => { const m = el.offsetLeft + el.offsetWidth / 2, dd = Math.abs(m - c); if (dd < bd) { bd = dd; best = i; } }); di.forEach((d, i) => d.classList.toggle('on', i === best)); };
+  works.addEventListener('scroll', () => requestAnimationFrame(syncDots), { passive: true }); syncDots();
+
+  /* ── Табы услуг ── */
+  $$('.seg button').forEach(b => b.addEventListener('click', () => {
+    $$('.seg button').forEach(x => x.setAttribute('aria-selected', x === b));
+    $$('.srv').forEach(p => p.hidden = p.id !== b.getAttribute('aria-controls'));
+  }));
+
+  /* ── FAQ ── */
+  $$('.q button').forEach(b => b.addEventListener('click', () => { const q = b.parentElement, o = !q.classList.contains('open'); q.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
+
+  /* ── Появление (только на компьютере) ── */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .1 });
+  $$('.rv').forEach(el => rio.observe(el));
+
+  /* ── Шапка и нижняя панель ── */
+  const hdr = $('#hdr'), dock = $('#dock'), contact = $('#contact');
+  let contactVisible = false;
+  new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; onScroll(); }, { threshold: .05 }).observe(contact);
+  function onScroll() { const y = scrollY; hdr.classList.toggle('solid', y > 10); dock.classList.toggle('on', y > innerHeight * .7 && !contactVisible); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ── Заявка ── */
+  let need = 'Новый сайт';
+  $$('.chip').forEach(c => c.addEventListener('click', () => { $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); need = c.textContent; }));
+  const form = $('#form'), status = $('#status'), send = $('#send');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) return;
+    if (!d.name.trim() || d.contact.trim().length < 3) { status.className = 'status err'; status.textContent = 'Оставьте имя и контакт, чтобы мы могли ответить.'; (d.name.trim() ? form.contact : form.name).focus(); return; }
+    send.disabled = true; send.textContent = 'Отправляем…'; status.className = 'status'; status.textContent = '';
+    const payload = { name: d.name, contact: d.contact, company: d.company, message: `[${need}] ${d.message || 'Без описания'}`, lang: 'ru', page: location.pathname };
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/ekimovgregory9@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ 'Имя': payload.name, 'Контакт': payload.contact, 'Компания': payload.company || '—', 'Сообщение': payload.message, _subject: 'Заявка TIDEWAY: ' + payload.name, _template: 'table', _captcha: 'false' }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      status.textContent = 'Заявка у нас. Ответим в течение часа в рабочее время.'; form.reset();
+    } catch {
+      status.className = 'status err';
+      status.innerHTML = 'Не получилось отправить. Напишите в Telegram: <a href="https://t.me/Makeways" target="_blank" rel="noopener">@Makeways</a>';
+    } finally { send.disabled = false; send.textContent = 'Отправить заявку'; }
+  });
+})();
+</script>
+<script type="module">
+  const stage = document.getElementById('ship');
+  let tries = 0;
+  const go = () => import('/assets/ship.js').then(m => m.mountShip(stage)).catch(err => { if (++tries < 2) return setTimeout(go, 1500); console.warn('ship fallback', err); stage.classList.add('nogl'); });
+  try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 300)); } catch (e) {}
+</script>
+</body>
+</html>

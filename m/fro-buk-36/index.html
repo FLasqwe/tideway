@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fro.Buk — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для студии сложного окрашивания и Total Blond Fro.Buk на проспекте Мира. Подготовлен агентством TIDEWAY.">
+<meta name="theme-color" content="#e6eff8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1a2c;
+  --ink-2:#2b3d55;
+  --muted:#5b6e86;
+  --line:rgba(12,26,44,.10);
+  --ice:#e6eff8;
+  --ice-2:#d6e4f2;
+  --steel:#2c5b8c;
+  --steel-d:#1d4471;
+  --frost:#9cc3e6;
+  --lilac:#c9c6ef;
+  --glass:rgba(255,255,255,.46);
+  --glass-2:rgba(255,255,255,.66);
+  --glass-b:rgba(255,255,255,.78);
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 20px 50px -24px rgba(22,52,92,.35), 0 2px 8px -2px rgba(22,52,92,.10);
+  --r:22px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ribbon:36px;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--ice);
+  line-height:1.55;font-size:16px;overflow-x:hidden;
+  padding-top:var(--ribbon);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px;border-radius:8px}
+
+/* ---------- ambient depth layers ---------- */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, #f6faff 0%, transparent 60%),
+    linear-gradient(180deg,#eef4fb 0%, #e3edf7 40%, #dbe7f3 100%);}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.orb.a{width:520px;height:520px;left:-140px;top:120px;background:radial-gradient(circle,#b9d6f2 0%,transparent 70%);animation:drift 22s var(--ease) infinite alternate}
+.orb.b{width:460px;height:460px;right:-120px;top:40%;background:radial-gradient(circle,#d4d0f4 0%,transparent 70%);animation:drift 26s var(--ease) infinite alternate-reverse}
+.orb.c{width:600px;height:600px;left:30%;bottom:-260px;background:radial-gradient(circle,#c6e2f5 0%,transparent 70%);animation:drift 30s var(--ease) infinite alternate}
+@keyframes drift{to{transform:translate3d(40px,-30px,0) scale(1.06)}}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:100;min-height:var(--ribbon);
+  background:#06101c;color:#cfe3ee;font:500 12.5px/1.3 var(--sans);
+  display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;
+  border-bottom:1px solid rgba(34,224,200,.25)}
+.ribbon p{opacity:.92}
+.ribbon .rt{color:#fff;font-weight:700;border-bottom:1px solid rgba(34,224,200,.5)}
+.ribbon .rl{color:#22e0c8;font-weight:600;white-space:nowrap}
+.ribbon .rb{background:#22e0c8;color:#06101c;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;font-size:12px;transition:transform .5s var(--ease)}
+.ribbon .rb:hover{transform:translateY(-1px)}
+
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+
+/* ---------- glass primitives ---------- */
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r);
+  box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15.5px;letter-spacing:.01em;transition:transform .7s var(--ease), box-shadow .7s var(--ease), background .5s var(--ease)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-main{color:#fff;background:linear-gradient(180deg,#36689c 0%,#1d4471 100%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 30px -12px rgba(29,68,113,.6)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 20px 36px -14px rgba(29,68,113,.7)}
+.btn-ghost{background:var(--glass-2);border:1px solid var(--glass-b);color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.01em;margin-top:14px}
+.h2 em{font-style:italic;color:var(--steel)}
+.lead{color:var(--ink-2);font-size:17px;max-width:560px;margin-top:16px}
+section{position:relative;padding:110px 0}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:var(--ribbon);z-index:50;padding:14px 0;transition:padding .6s var(--ease)}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 24px;border-radius:999px}
+.mark{font-family:var(--serif);font-weight:600;font-style:italic;font-size:30px;letter-spacing:-.01em;line-height:1}
+.mark b{font-weight:600;color:var(--steel)}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--steel);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{height:44px;padding:0 20px;font-size:14.5px}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(76px,10.5vw,152px);line-height:.86;letter-spacing:-.025em;margin:22px 0 10px;
+  background:linear-gradient(100deg,#0c1a2c 0%,#24466e 45%,#6f97c0 75%,#0c1a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 9s var(--ease) infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.hero h1 span{font-style:normal}
+.hero .sub{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.12;font-weight:500;max-width:520px}
+.hero .lead{margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.chip .star{color:#e0a929}
+.chip i{font-style:normal;color:var(--muted);font-weight:500}
+
+.visual{position:relative;aspect-ratio:4/4.6;}
+.photo{position:absolute;inset:0 0 0 8%;border-radius:200px 200px 28px 28px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(22,52,92,.55)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:28% 30%;transform:scale(1.04);transition:transform 1.4s var(--ease)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(214,228,242,0) 55%,rgba(12,26,44,.28) 100%)}
+.ring{position:absolute;inset:-18px -18px -18px calc(8% - 18px);border-radius:220px 220px 40px 40px;border:1px solid rgba(255,255,255,.8);pointer-events:none}
+.float{position:absolute;padding:16px 18px;border-radius:20px;animation:bob 8s ease-in-out infinite}
+.float.f1{left:-4%;bottom:12%;max-width:250px}
+.float.f2{right:-3%;top:9%;animation-delay:-3s;text-align:center;padding:14px 18px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.f1 .pr,.f2 .big,.promo .pct,.w .k,.step .num,.h2,.t h3{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.f1 small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.f1 .pr{font-family:var(--serif);font-size:38px;line-height:1;font-weight:600;margin-top:6px}
+.f1 .pr s{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
+.f1 p{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.f2 .big{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
+.f2 p{font-size:12px;color:var(--ink-2);font-weight:600;line-height:1.3;margin-top:4px}
+
+/* ---------- promo ---------- */
+.promo{padding:0 0 20px}
+.promo .in{display:flex;align-items:center;gap:26px;padding:22px 28px;border-radius:26px;position:relative;overflow:hidden}
+.promo .in::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(156,195,230,.35),rgba(201,198,239,.35));z-index:-1}
+.promo .pct{font-family:var(--serif);font-size:64px;font-weight:600;line-height:.9;color:var(--steel-d);flex:none}
+.promo h3{font-size:18px;font-weight:700}
+.promo p{color:var(--ink-2);font-size:14px;margin-top:3px}
+.promo .btn{margin-left:auto;flex:none;height:48px}
+
+/* ---------- techniques: strand swatches ---------- */
+.tech-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.tech-head .lead{max-width:440px}
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.t{display:flex;flex-direction:column;align-items:flex-start;padding:16px 16px 22px;border-radius:24px;transition:transform .9s var(--ease), box-shadow .9s var(--ease)}
+.t:hover{transform:translateY(-4px)}
+.strand{align-self:stretch;height:150px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.strand::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(96deg,rgba(255,255,255,.0) 0 5px,rgba(255,255,255,.16) 5px 6px,rgba(0,0,0,.04) 6px 9px);
+  mix-blend-mode:soft-light}
+.t h3{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.05;margin-top:18px}
+.t p{font-size:14px;color:var(--ink-2);margin:8px 0 16px;line-height:1.5}
+.t .from{display:inline-block;margin-top:auto;font-size:13px;font-weight:700;color:var(--steel-d);background:rgba(255,255,255,.7);border:1px solid var(--glass-b);padding:6px 11px;border-radius:999px}
+/* strand palettes: root → ends */
+.s-air{background:linear-gradient(180deg,#5b4636 0%,#8b7056 22%,#cdb89a 52%,#efe6d6 78%,#f7f3ec 100%)}
+.s-bal{background:linear-gradient(180deg,#3f3128 0%,#5e4a3b 34%,#a88866 62%,#e2cfae 100%)}
+.s-sha{background:linear-gradient(180deg,#4b3a2e 0%,#6b5545 40%,#b49a7c 72%,#d9c6a8 100%)}
+.s-mel{background:linear-gradient(180deg,rgba(60,44,32,.35),rgba(255,255,255,0) 60%),repeating-linear-gradient(90deg,#7d634e 0 10px,#d9c9ae 10px 13px,#8a6f58 13px 22px,#eadfcb 22px 25px,#806650 25px 33px,#cdbb9d 33px 35px)}
+.s-tb{background:linear-gradient(180deg,#b9ad9a 0%,#d9d1c3 16%,#ece7de 42%,#f6f3ee 72%,#fdfcfa 100%)}
+.s-tb::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(201,198,239,.35),rgba(156,195,230,.25) 60%,transparent)}
+.s-rst{background:linear-gradient(180deg,#2e2a2a 0%,#5a4a44 40%,#8d7466 75%,#a88c7c 100%)}
+.s-con{background:linear-gradient(180deg,rgba(58,42,32,.45) 0%,rgba(58,42,32,0) 30%),linear-gradient(90deg,#efe4d0 0%,#e2d2b6 14%,#a3866b 30%,#6b5444 42%,#634d3e 58%,#a3866b 70%,#e2d2b6 86%,#efe4d0 100%)}
+.s-root{background:linear-gradient(180deg,#4f3d30 0%,#5a4637 12%,#9c8268 22%,#d3c2a6 32%,#e4d7c0 70%,#efe6d6 100%)}
+
+/* ---------- prices ---------- */
+.prices .panelwrap{margin-top:44px;padding:10px;border-radius:30px}
+.tabs{display:flex;gap:6px;padding:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--ink-2);transition:background .6s var(--ease), color .6s var(--ease)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab:not([aria-selected="true"]):hover{background:rgba(255,255,255,.7)}
+.panel{display:none;padding:10px 22px 22px}
+.panel.on{display:block;animation:fadeup .9s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ptable{width:100%;border-collapse:collapse}
+.ptable th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:14px 0 10px;white-space:nowrap}
+.ptable th:first-child{text-align:left}
+.ptable th+th{padding-left:14px;width:170px}
+.ptable .sh{display:none}
+.ptable td{padding:16px 0;border-top:1px solid var(--line);vertical-align:top}
+.ptable td:first-child{padding-right:16px}
+.ptable td.n{text-align:right;white-space:nowrap;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;padding-left:18px}
+.ptable td.n s{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.ptable .nm{font-weight:600;font-size:16px}
+.ptable .ds{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--steel);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.pnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13.5px;color:var(--muted);padding:6px 24px 16px}
+
+/* ---------- portfolio demo ---------- */
+.pf-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.ba{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(22,52,92,.5);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ba .before{filter:sepia(.55) saturate(1.25) brightness(.92) hue-rotate(-8deg)}
+.ba .after{filter:saturate(.8) brightness(1.05) contrast(1.02) hue-rotate(4deg);clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:rgba(255,255,255,.9);transform:translateX(-1px)}
+.ba .knob{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center}
+.ba .knob svg{width:22px;height:22px}
+.ba .lbl{position:absolute;bottom:16px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ba .lbl.l{left:16px}.ba .lbl.r{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.demo-note{display:inline-flex;gap:10px;align-items:flex-start;margin-top:26px;padding:14px 16px;border-radius:16px;font-size:13.5px;color:var(--ink-2);max-width:480px}
+.list{list-style:none;margin-top:28px;display:grid;gap:14px}
+.list li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:var(--ink-2)}
+.list li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:linear-gradient(135deg,var(--frost),var(--steel))}
+
+/* ---------- why us ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:50px}
+.w{padding:30px;border-radius:26px;position:relative;overflow:hidden}
+.w .k{font-family:var(--serif);font-size:72px;line-height:.9;font-weight:600;letter-spacing:-.02em}
+.w .k small{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
+.w h3{font-size:18px;font-weight:700;margin-top:14px}
+.w p{font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.w1{grid-column:span 5}
+.w2{grid-column:span 7;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.w2 .tx{padding:30px}
+.w2 .im{position:relative;min-height:260px}
+.w2 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.w3,.w4,.w5{grid-column:span 4}
+.stars{display:flex;gap:3px;color:#e0a929;margin-top:12px}
+.stars svg{width:18px;height:18px}
+.award{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.05}
+.amen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.amen span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--glass-b);color:var(--ink-2)}
+
+/* ---------- booking ---------- */
+.book{padding-top:70px}
+.book-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:50px;align-items:stretch}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px;border-radius:24px;align-items:start}
+.step .num{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-weight:600;color:var(--steel-d);background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(214,228,242,.8));border:1px solid var(--glass-b)}
+.step h3{font-size:18px;font-weight:700}
+.step p{font-size:14.5px;color:var(--ink-2);margin-top:5px}
+.form{padding:32px;border-radius:30px;position:relative;overflow:hidden}
+.form h3{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.05}
+.form > p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.field{display:block;margin-top:16px}
+.field span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:7px}
+.field input,.field select{width:100%;height:52px;border-radius:14px;border:1px solid rgba(12,26,44,.12);background:rgba(255,255,255,.75);padding:0 16px;font:500 15.5px var(--sans);color:var(--ink);appearance:none;-webkit-appearance:none;transition:border-color .5s var(--ease), box-shadow .5s var(--ease)}
+.field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%232b3d55' stroke-width='1.6'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+.field input:focus,.field select:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 4px rgba(44,91,140,.12)}
+.form .btn{width:100%;margin-top:22px}
+.form .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.ok{display:none;margin-top:18px;padding:16px;border-radius:16px;background:rgba(44,91,140,.10);border:1px solid rgba(44,91,140,.25);color:var(--steel-d);font-weight:600;font-size:14.5px}
+.ok.on{display:block;animation:fadeup .8s var(--ease)}
+
+/* ---------- contacts ---------- */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:50px}
+.ct{padding:34px;border-radius:30px}
+.ct dl{display:grid;gap:22px}
+.ct dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ct dd{font-size:19px;font-weight:600;margin-top:4px}
+.ct dd small{display:block;font-size:14px;color:var(--ink-2);font-weight:500;margin-top:2px}
+.ct dd a{border-bottom:1px solid rgba(44,91,140,.35);transition:border-color .5s var(--ease)}
+.ct dd a:hover{border-color:var(--steel)}
+.ct .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ct .row .btn{height:50px;font-size:15px}
+.mapcard{position:relative;border-radius:30px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;padding:22px;
+  background:linear-gradient(160deg,#dbe8f4,#c9dbee)}
+.mapcard svg.map{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:44%;transform:translate(-50%,-100%)}
+.pin .dot{width:18px;height:18px;border-radius:50%;background:var(--steel);border:3px solid #fff;box-shadow:0 0 0 0 rgba(44,91,140,.4);animation:pulse 2.8s var(--ease) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(44,91,140,0)}100%{box-shadow:0 0 0 0 rgba(44,91,140,0)}}
+.pin .lab{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:12px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px}
+.mapcard .go{position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-radius:20px}
+.mapcard .go b{display:block;font-size:15px}
+.mapcard .go span{font-size:13px;color:var(--muted)}
+.mapcard .go .btn{height:46px;padding:0 18px;font-size:14px}
+
+/* ---------- footer ---------- */
+footer{padding:50px 0 120px;color:var(--muted);font-size:13.5px}
+footer .fin{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer .mark{font-size:26px;color:var(--ink)}
+footer a.td{color:var(--steel-d);font-weight:600}
+
+/* ---------- sticky mobile CTA ---------- */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;border-radius:999px;
+  transform:translateY(140%);transition:transform .9s var(--ease)}
+.sticky.show{transform:none}
+.sticky .btn{height:50px;flex:1;padding:0 14px;font-size:15px}
+.sticky .btn-ghost{flex:0 0 50px;padding:0}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ease), transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .tech{grid-template-columns:repeat(2,1fr)}
+  .w1,.w2{grid-column:span 12}
+  .w3,.w4,.w5{grid-column:span 6}
+  .w5{grid-column:span 12}
+}
+@media (max-width:900px){
+  section{padding:80px 0}
+  .hero-grid,.pf-grid,.book-grid,.ct-grid{grid-template-columns:1fr}
+  .hero-grid{gap:44px}
+  .visual{max-width:520px;width:100%;margin-inline:auto}
+  .pf-grid .ba{max-width:520px;width:100%;margin-inline:auto}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .ribbon{font-size:11px;gap:8px;padding:6px 10px;justify-content:space-between;text-align:left}
+  .ribbon .rl{display:none}
+  .ribbon .rb{padding:5px 10px;font-size:11px}
+  .nav{padding:10px 0}
+  .nav .bar{padding:8px 8px 8px 18px}
+  .mark{font-size:26px}
+  .nav .btn{height:40px;padding:0 14px;font-size:13.5px}
+  .nav .btn .lbl-long{display:none}
+  .hero{padding:20px 0 60px}
+  .hero-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .hero .visual,.hero .ctas,.hero .lead,.hero .chips{align-self:stretch}
+  .hero-copy{display:contents}
+  .hero .eyebrow{order:1;font-size:11.5px;letter-spacing:.12em}
+  .hero h1{order:2;font-size:88px;margin:14px 0 6px}
+  .hero .sub{order:3}
+  .hero .visual{order:4;margin:26px 0 0}
+  .hero .ctas{order:5;margin-top:24px}
+  .hero .lead{order:6;margin-top:24px}
+  .hero .chips{order:7}
+  .hero .sub{font-size:27px}
+  .lead{font-size:16px}
+  .ctas .btn{width:100%}
+  .chips{margin-top:26px;gap:8px}
+  .chip{font-size:12.5px;padding:9px 13px}
+  .visual{aspect-ratio:4/3.3}
+  .photo{inset:0;border-radius:150px 150px 24px 24px}
+  .photo img{object-position:22% 28%}
+  .ring{inset:-8px;border-radius:158px 158px 30px 30px}
+  .float.f1{left:auto;right:-6px;bottom:-14px;max-width:200px;padding:12px 14px;border-radius:16px}
+  .f1 small{font-size:10.5px}
+  .f1 .pr{font-size:28px}
+  .f1 .pr s{font-size:12px;margin-left:4px}
+  .f1 p{font-size:11.5px}
+  .float.f2{right:auto;left:-6px;top:auto;bottom:-14px;padding:10px 14px;border-radius:16px}
+  .f2 .big{font-size:30px}
+  .f2 p{font-size:11px}
+  .promo .in{flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
+  .promo .pct{font-size:54px}
+  .promo .btn{margin-left:0;width:100%}
+  .tech{grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+  .t{padding:10px 10px 16px;border-radius:20px}
+  .strand{height:110px;border-radius:13px}
+  .t h3{font-size:22px;margin-top:12px}
+  .t p{font-size:13px}
+  .t .from{font-size:12px;padding:5px 9px}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}
+  .panel{padding:4px 12px 16px}
+  .ptable .nm{font-size:15px}
+  .ptable td.n{font-size:15px;padding-left:10px}
+  .ptable th{font-size:10.5px;letter-spacing:.06em}
+  .pnote{padding:6px 12px 12px}
+  .w3,.w4,.w5{grid-column:span 12}
+  .w{padding:24px}
+  .w2{grid-template-columns:1fr;padding:0}
+  .ptable th+th{width:auto}
+  .ptable .lg{display:none}.ptable .sh{display:inline}
+  .panelwrap{padding:6px}
+  .w2 .im{min-height:240px}
+  .w2 .tx{padding:24px}
+  .w .k{font-size:62px}
+  .step{grid-template-columns:52px 1fr;gap:14px;padding:20px}
+  .step .num{width:52px;height:52px;font-size:28px;border-radius:16px}
+  .form{padding:24px}
+  .ct{padding:24px}
+  .ct .row .btn{flex:1 1 auto}
+  .mapcard{min-height:340px;padding:14px}
+  .mapcard .go{flex-direction:column;align-items:flex-start}
+  .mapcard .go .btn{width:100%}
+  .sticky{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon" id="ribbon">
+  <p>Концепт главной страницы для «Fro.Buk» от агентства <a class="rt" href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a> · не официальный сайт</p>
+  <a class="rl" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="rb" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<div class="sky" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="grain"></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="bar glass">
+      <a href="#top" class="mark" aria-label="Fro.Buk — на главную">Fro<b>.</b>Buk</a>
+      <ul>
+        <li><a href="#tech">Техники</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#why">О студии</a></li>
+        <li><a href="#book">Запись</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a class="btn btn-main" href="https://wa.me/79912469316" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+        <span><span class="lbl-long">Записаться в </span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow rv">Проспект Мира, 108 · ежедневно 10–22</span>
+      <h1 class="rv d1">Fro<span>.</span>Buk</h1>
+      <p class="sub rv d2">Студия сложного окрашивания и&nbsp;Total&nbsp;Blond</p>
+      <p class="lead rv d3">Airtouch, балаяж, шатуш, мелирование и растяжки цвета. Перед сложным окрашиванием оцениваем исходную базу, историю и&nbsp;состояние волос — и&nbsp;только потом подбираем технику. В&nbsp;команде работает технолог.</p>
+      <div class="ctas rv d4">
+        <a class="btn btn-main" href="https://wa.me/79912469316" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+          Записаться в WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="tel:+79912469316">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          +7 991 246-93-16
+        </a>
+      </div>
+      <div class="chips rv d4">
+        <span class="chip glass"><span class="star">★</span> 5.0 <i>· 324 оценки на Яндекс Картах</i></span>
+        <span class="chip glass">«Хорошее место 2026»</span>
+      </div>
+    </div>
+
+    <div class="visual rv d2">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1485875437342-9b39470b3d95?w=1600&q=70&auto=format" alt="Девушка с мягким переходом цвета от тёмных корней к светлым длинам" fetchpriority="high">
+      </div>
+      <div class="float f1 glass">
+        <small>Балаяж · акция</small>
+        <div class="pr">12 000 ₽<s>15 000 ₽</s></div>
+        <p>Техника, тонирование и&nbsp;укладка — в&nbsp;стоимости</p>
+      </div>
+      <div class="float f2 glass">
+        <div class="big">−20%</div>
+        <p>на первый<br>визит</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="promo">
+  <div class="wrap">
+    <div class="in glass rv">
+      <div class="pct">−20%</div>
+      <div>
+        <h3>Скидка на знакомство для новых клиентов — до 28 февраля 2027</h3>
+        <p>Не действует на услуги бровиста, перманентный макияж и кератиновое выпрямление.</p>
+      </div>
+      <a class="btn btn-main" href="https://wa.me/79912469316" target="_blank" rel="noopener">Записаться со скидкой</a>
+    </div>
+  </div>
+</div>
+
+<!-- TECHNIQUES -->
+<section id="tech">
+  <div class="wrap">
+    <div class="tech-head">
+      <div>
+        <span class="eyebrow rv">Специализация</span>
+        <h2 class="h2 rv d1">Сложный цвет — <em>наша основная работа</em></h2>
+      </div>
+      <p class="lead rv d2">Восемь техник, на&nbsp;которых специализируется студия. В&nbsp;карточках — цена работы мастера; у&nbsp;арт-директора дороже, полный прайс ниже.</p>
+    </div>
+    <div class="tech">
+      <article class="t glass rv"><div class="strand s-air"></div><h3>Airtouch</h3><p>Тонкие светлые пряди с растушёванным, почти незаметным переходом от корня.</p><span class="from">12 000 ₽ по акции</span></article>
+      <article class="t glass rv d1"><div class="strand s-bal"></div><h3>Балаяж</h3><p>Мягкий градиент: глубина у корней и светлые, «солнечные» длины.</p><span class="from">12 000 ₽ по акции</span></article>
+      <article class="t glass rv d2"><div class="strand s-sha"></div><h3>Шатуш</h3><p>Эффект естественно выгоревших прядей без резких границ.</p><span class="from">12 000 ₽ по акции</span></article>
+      <article class="t glass rv d3"><div class="strand s-tb"></div><h3>Total Blond</h3><p>Обесцвечивание, тонирование и укладка — чистый, ровный блонд.</p><span class="from">12 000 ₽ по акции</span></article>
+      <article class="t glass rv"><div class="strand s-mel"></div><h3>Мелирование</h3><p>Классика осветления прядей — с тонированием и укладкой в стоимости.</p><span class="from">12 000 ₽ по акции</span></article>
+      <article class="t glass rv d1"><div class="strand s-rst"></div><h3>Растяжка цвета</h3><p>Плавный переход из одного цвета в другой — без обесцвечивания.</p><span class="from">7 990 ₽</span></article>
+      <article class="t glass rv d2"><div class="strand s-con"></div><h3>Контуринг</h3><p>Светлые акценты у лица, которые освежают образ. Техника + тонирование.</p><span class="from">10 000 ₽</span></article>
+      <article class="t glass rv d3"><div class="strand s-root"></div><h3>Корни и блонд</h3><p>Окрашивание корней до 2 см и обновление отросшего Total Blond.</p><span class="from">4 500 ₽ по акции</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="prices" style="padding-top:30px">
+  <div class="wrap">
+    <span class="eyebrow rv">Прайс</span>
+    <h2 class="h2 rv d1">Открытый прайс — <em>без&nbsp;«от»</em></h2>
+    <p class="lead rv d2">Две колонки — работа мастера и&nbsp;арт-директора. В&nbsp;сложные окрашивания уже входят тонирование и&nbsp;укладка — состав указан под каждой услугой.</p>
+
+    <div class="panelwrap glass rv d2">
+      <div class="tabs" role="tablist" aria-label="Категории услуг">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Окрашивание</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Стрижки и укладки</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Уход</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Брови</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">Перманент</button>
+      </div>
+
+      <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
+        <table class="ptable">
+          <thead><tr><th>Услуга</th><th>Мастер</th><th><span class="lg">Арт-директор</span><span class="sh">Арт-дир.</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">Балаяж</span><span class="ds">Техника + тонирование + укладка</span></td><td class="n">12 000 ₽<s>15 000 ₽</s></td><td class="n">15 000 ₽<s>18 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Airtouch</span><span class="ds">Техника + тонирование + укладка</span></td><td class="n">12 000 ₽<s>15 000 ₽</s></td><td class="n">15 000 ₽<s>18 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Шатуш</span><span class="ds">Техника + тонирование + укладка</span></td><td class="n">12 000 ₽<s>15 000 ₽</s></td><td class="n">15 000 ₽<s>18 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Мелирование</span><span class="ds">Техника + тонирование + укладка</span></td><td class="n">12 000 ₽<s>15 000 ₽</s></td><td class="n">15 000 ₽<s>18 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Total Blond</span><span class="ds">Обесцвечивание + тонирование + укладка</span></td><td class="n">12 000 ₽<s>15 000 ₽</s></td><td class="n">15 000 ₽<s>18 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Total Blond — отросшие корни</span><span class="ds">Обесцвечивание + тонирование + укладка</span></td><td class="n">10 000 ₽</td><td class="n">12 000 ₽</td></tr>
+            <tr><td><span class="nm">Контуринг</span><span class="ds">Техника + тонирование</span></td><td class="n">10 000 ₽</td><td class="n">12 000 ₽</td></tr>
+            <tr><td><span class="nm">Растяжка цвета</span><span class="ds">Плавный переход, без обесцвечивания</span></td><td class="n">7 990 ₽</td><td class="n">8 990 ₽</td></tr>
+            <tr><td><span class="nm">Окрашивание в один тон</span></td><td class="n">6 500 ₽<s>8 000 ₽</s></td><td class="n">8 000 ₽<s>10 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Окрашивание корней</span><span class="ds">До 2 см</span></td><td class="n">4 500 ₽<s>5 500 ₽</s></td><td class="n">5 500 ₽<s>7 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Тонирование</span></td><td class="n">5 000 ₽</td><td class="n">6 500 ₽</td></tr>
+            <tr><td><span class="nm">Смывка цвета</span><span class="ds">Снятие искусственного пигмента</span></td><td class="n">5 000 ₽</td><td class="n">6 000 ₽</td></tr>
+            <tr><td><span class="nm">Шитьё седины</span><span class="ds">Техника + тонирование + укладка</span></td><td class="n">—</td><td class="n">15 000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <table class="ptable">
+          <thead><tr><th>Услуга</th><th>Мастер</th><th><span class="lg">Арт-директор</span><span class="sh">Арт-дир.</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">Женская стрижка</span><span class="ds">Мытьё + укладка</span></td><td class="n">2 500 ₽</td><td class="n">3 500 ₽<s>4 500 ₽</s></td></tr>
+            <tr><td><span class="nm">Мужская стрижка</span><span class="ds">Стрижка + мытьё + укладка</span></td><td class="n">1 500 ₽<s>2 000 ₽</s></td><td class="n">2 500 ₽</td></tr>
+            <tr><td><span class="nm">Стрижка по одной длине</span><span class="ds">Без мытья головы</span></td><td class="n">1 000 ₽</td><td class="n">1 500 ₽</td></tr>
+            <tr><td><span class="nm">Стрижка чёлки</span><span class="ds">Без мытья головы</span></td><td class="n">1 000 ₽</td><td class="n">1 500 ₽</td></tr>
+            <tr><td><span class="nm">Полировка волос</span><span class="ds">Без мытья головы</span></td><td class="n">2 000 ₽</td><td class="n">3 000 ₽</td></tr>
+            <tr><td><span class="nm">Укладка по форме</span></td><td class="n">2 000 ₽</td><td class="n">3 500 ₽</td></tr>
+            <tr><td><span class="nm">Локоны или выпрямление</span></td><td class="n">3 000 ₽</td><td class="n">4 500 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+        <table class="ptable">
+          <thead><tr><th>Услуга</th><th>Мастер</th><th><span class="lg">Арт-директор</span><span class="sh">Арт-дир.</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">Ботокс / кератин для волос</span></td><td class="n">6 500 ₽<s>8 000 ₽</s></td><td class="n">8 000 ₽<s>10 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Восстановление волос</span><span class="ds">Против сухости, ломкости и обезвоженности</span></td><td class="n">3 000 ₽</td><td class="n">4 500 ₽</td></tr>
+            <tr><td><span class="nm">Экспресс-уход «Здесь и сейчас»</span><span class="ds">Когда результат нужен сразу</span></td><td class="n">1 000 ₽<s>1 500 ₽</s></td><td class="n">1 500 ₽<s>2 000 ₽</s></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+        <table class="ptable">
+          <thead><tr><th>Услуга</th><th colspan="2">Бровист</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">Коррекция бровей</span><span class="ds">Воск или пинцет</span></td><td class="n" colspan="2">1 000 ₽</td></tr>
+            <tr><td><span class="nm">Окрашивание бровей</span><span class="ds">Краска или хна</span></td><td class="n" colspan="2">1 000 ₽</td></tr>
+            <tr><td><span class="nm">Мужская коррекция бровей</span></td><td class="n" colspan="2">1 000 ₽</td></tr>
+            <tr><td><span class="nm">Коррекция + окрашивание</span><span class="tag">акция</span></td><td class="n" colspan="2">1 500 ₽<s>1 800 ₽</s></td></tr>
+            <tr><td><span class="nm">Долговременная укладка + коррекция</span><span class="tag">акция</span><span class="ds">Форма держится 4–6 недель</span></td><td class="n" colspan="2">2 500 ₽<s>3 000 ₽</s></td></tr>
+            <tr><td><span class="nm">Полный комплекс для бровей</span><span class="tag">акция</span></td><td class="n" colspan="2">2 900 ₽<s>3 500 ₽</s></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+        <table class="ptable">
+          <thead><tr><th>Услуга</th><th colspan="2">Стоимость</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">Брови — пудровое напыление</span></td><td class="n" colspan="2">13 000 ₽</td></tr>
+            <tr><td><span class="nm">Брови — волосковая техника</span></td><td class="n" colspan="2">15 000 ₽</td></tr>
+            <tr><td><span class="nm">Губы</span><span class="ds">Акварель или контур с растушёвкой</span></td><td class="n" colspan="2">15 000 ₽</td></tr>
+            <tr><td><span class="nm">Межресничное пространство</span></td><td class="n" colspan="2">10 000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pnote"><span>Зачёркнутая цена — без акции. Цены актуальны на октябрь 2026.</span><span>Оплата картой · подарочные сертификаты</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO DEMO -->
+<section id="portfolio">
+  <div class="wrap pf-grid">
+    <div class="ba glass rv" id="ba" style="--x:50%">
+      <img class="before" src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=1600&q=70&auto=format" alt="" aria-hidden="true">
+      <img class="after" src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=1600&q=70&auto=format" alt="Пример блока до и после">
+      <div class="handle"><div class="knob glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></div></div>
+      <span class="lbl l glass">До</span><span class="lbl r glass">После</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+    </div>
+    <div>
+      <span class="eyebrow rv">Портфолио</span>
+      <h2 class="h2 rv d1">Для блонда главный аргумент — <em>до&nbsp;и&nbsp;после</em></h2>
+      <p class="lead rv d2">Клиентка, которая выбирает студию для Total Blond, хочет увидеть результат своими глазами. На сайте ваши работы будут собраны в одном месте — по техникам, с ползунком сравнения.</p>
+      <ul class="list rv d3">
+        <li>Фильтр по технике: Airtouch, балаяж, шатуш, Total Blond</li>
+        <li>Кнопка «Хочу так же» под каждой работой — сразу в WhatsApp</li>
+        <li>Удобно показывать с&nbsp;телефона прямо на&nbsp;консультации</li>
+      </ul>
+      <div class="demo-note glass rv d4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;margin-top:1px;color:var(--steel)" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Это демонстрация механики на стоковом фото с цветокоррекцией. В рабочей версии здесь будут ваши реальные работы.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow rv">О студии</span>
+    <h2 class="h2 rv d1">Студия <em>в&nbsp;цифрах и&nbsp;деталях</em></h2>
+    <div class="why-grid">
+      <div class="w w1 glass rv">
+        <div class="k">5.0</div>
+        <div class="stars" aria-label="5 из 5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7L12 2Z"/></svg>
+        </div>
+        <h3>Рейтинг на Яндекс Картах</h3>
+        <p>324 оценки и&nbsp;242 отзыва. Последние отзывы оставлены в&nbsp;октябре 2026 — их можно прочитать в&nbsp;карточке студии.</p>
+      </div>
+      <div class="w w2 glass rv d1">
+        <div class="tx">
+          <div class="award">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--steel)" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>
+            «Хорошее место 2026»
+          </div>
+          <h3>Награда Яндекс Карт</h3>
+          <p>Студия получила знак «Хорошее место 2026» — его дают местам, которые высоко оценивают посетители.</p>
+        </div>
+        <div class="im"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=1600&q=70&auto=format" alt="Мастер моет волосы клиентке после окрашивания"></div>
+      </div>
+      <div class="w w3 glass rv">
+        <div class="k" style="font-size:52px">Технолог</div>
+        <h3>Сначала диагностика, потом цвет</h3>
+        <p>При сложных окрашиваниях оцениваем исходную базу, историю и состояние волос — и подбираем технику под них.</p>
+      </div>
+      <div class="w w4 glass rv d1">
+        <div class="k" style="font-size:52px">2 уровня</div>
+        <h3>Мастер или арт-директор</h3>
+        <p>Выбирайте специалиста под задачу и&nbsp;бюджет — цены обоих уровней открыты в&nbsp;прайсе.</p>
+      </div>
+      <div class="w w5 glass rv d2">
+        <div class="k" style="font-size:52px">Комфорт</div>
+        <h3>Детали, о которых спрашивают</h3>
+        <div class="amen"><span>Можно с собакой</span><span>Wi-Fi</span><span>Оплата картой</span><span>Подарочный сертификат</span><span>Онлайн-запись</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="book">
+  <div class="wrap">
+    <span class="eyebrow rv">Запись</span>
+    <h2 class="h2 rv d1">Три шага <em>до нового цвета</em></h2>
+    <div class="book-grid">
+      <div class="steps">
+        <div class="step glass rv"><div class="num">1</div><div><h3>Напишите нам</h3><p>В WhatsApp или Telegram. Приложите фото волос при дневном свете и референс — так мастер сразу поймёт задачу.</p></div></div>
+        <div class="step glass rv d1"><div class="num">2</div><div><h3>Консультация</h3><p>Оценим базу, историю окрашиваний и состояние волос, предложим технику и подберём мастера или арт-директора.</p></div></div>
+        <div class="step glass rv d2"><div class="num">3</div><div><h3>Визит в студию</h3><p>Проспект Мира, 108, ежедневно с 10:00 до 22:00. В окрашивания уже входят тонирование и укладка.</p></div></div>
+      </div>
+      <form class="form glass rv d1" id="form" novalidate>
+        <h3>Заявка на запись</h3>
+        <p>Перезвоним или напишем, чтобы подобрать удобное время.</p>
+        <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="off" placeholder="Как к вам обращаться"></label>
+        <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="off" placeholder="+7 ___ ___-__-__"></label>
+        <label class="field"><span>Услуга</span>
+          <select name="service">
+            <option>Балаяж / Airtouch / шатуш</option>
+            <option>Total Blond</option>
+            <option>Мелирование</option>
+            <option>Окрашивание корней</option>
+            <option>Стрижка или укладка</option>
+            <option>Уход за волосами</option>
+            <option>Брови или перманент</option>
+            <option>Нужна консультация</option>
+          </select>
+        </label>
+        <button class="btn btn-main" type="submit">Отправить заявку</button>
+        <p class="fine">Новым клиентам — скидка 20% до 28.02.2027</p>
+        <div class="ok" id="ok" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <span class="eyebrow rv">Контакты</span>
+    <h2 class="h2 rv d1">Ждём вас <em>на проспекте Мира</em></h2>
+    <div class="ct-grid">
+      <div class="ct glass rv">
+        <dl>
+          <div><dt>Адрес</dt><dd>Москва, проспект Мира, 108<small>530 м от метро «Алексеевская»</small></dd></div>
+          <div><dt>Часы работы</dt><dd>Ежедневно, 10:00–22:00</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79912469316">+7 991 246-93-16</a></dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn btn-main" href="https://wa.me/79912469316" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://t.me/FroBuk_Studio" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-ghost" href="tel:+79912469316">Позвонить</a>
+        </div>
+      </div>
+      <div class="mapcard glass rv d1">
+        <svg class="map" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="rv" x1="0" x2="1"><stop offset="0" stop-color="#b5d0ea"/><stop offset="1" stop-color="#cfe0f1"/></linearGradient></defs>
+          <g fill="none" stroke="#fff" stroke-linecap="round">
+            <path d="M300 -10 C 315 120, 322 220, 330 440" stroke-width="22" opacity=".9"/>
+            <path d="M-20 300 C 150 270, 420 250, 620 210" stroke-width="12" opacity=".8"/>
+            <path d="M-20 120 C 140 150, 260 160, 620 130" stroke-width="8" opacity=".7"/>
+            <path d="M120 -10 L 170 440" stroke-width="6" opacity=".6"/>
+            <path d="M470 -10 C 440 140, 470 300, 450 440" stroke-width="6" opacity=".6"/>
+            <path d="M-20 380 C 200 360, 380 400, 620 360" stroke-width="5" opacity=".5"/>
+          </g>
+          <path d="M-20 70 C 120 40, 260 80, 360 50 S 560 20, 620 40" stroke="url(#rv)" stroke-width="16" fill="none" opacity=".7"/>
+          <g fill="#fff" opacity=".35"><rect x="200" y="175" width="70" height="50" rx="8"/><rect x="360" y="160" width="80" height="60" rx="8"/><rect x="200" y="320" width="80" height="40" rx="8"/><rect x="370" y="290" width="60" height="50" rx="8"/><rect x="30" y="180" width="70" height="70" rx="8"/><rect x="500" y="230" width="70" height="60" rx="8"/></g>
+          <text x="338" y="400" font-family="Manrope, sans-serif" font-size="13" fill="#5b6e86" transform="rotate(-86 338 400)">проспект Мира</text>
+          <g transform="translate(360 30)"><circle r="9" fill="#f28b24"/><text x="16" y="5" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#2b3d55">Алексеевская</text></g>
+        </svg>
+        <div class="pin" aria-hidden="true"><div class="lab glass">Fro.Buk</div><div class="dot"></div></div>
+        <div class="go glass">
+          <div><b>Проспект Мира, 108</b><span>Схема условная</span></div>
+          <a class="btn btn-main" href="https://yandex.ru/maps/?text=Fro.Buk%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B8%D1%80%D0%B0%2C%20108%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fin">
+      <span class="mark">Fro<b>.</b>Buk</span>
+      <span>Студия сложного окрашивания и Total Blond · проспект Мира, 108</span>
+    </div>
+    <p style="margin-top:18px">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a class="td" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  </div>
+</footer>
+
+<div class="sticky glass" id="sticky">
+  <a class="btn btn-main" href="https://wa.me/79912469316" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+    Записаться в WhatsApp
+  </a>
+  <a class="btn btn-ghost" href="tel:+79912469316" aria-label="Позвонить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  // ribbon height -> body offset
+  var rb=document.getElementById('ribbon');
+  function setR(){document.documentElement.style.setProperty('--ribbon',rb.offsetHeight+'px')}
+  setR();window.addEventListener('resize',setR);
+
+  // reveals
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).classList.remove('on')});
+    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
+  })});
+
+  // before/after
+  var ba=document.getElementById('ba'),rng=ba.querySelector('input');
+  rng.addEventListener('input',function(){ba.style.setProperty('--x',rng.value+'%')});
+
+  // concept form
+  var f=document.getElementById('form'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){e.preventDefault();ok.classList.add('on');});
+
+  // sticky CTA after hero
+  var st=document.getElementById('sticky'),hero=document.querySelector('.hero .ctas');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){st.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(hero);
+  }else{st.classList.add('show')}
+
+  // gentle parallax on hero photo
+  var ph=document.querySelector('.photo img'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm&&ph){window.addEventListener('scroll',function(){var y=Math.min(window.scrollY,800);ph.style.transform='scale(1.04) translateY('+(y*0.04)+'px)'},{passive:true})}
+})();
+</script>
+</body>
+</html>

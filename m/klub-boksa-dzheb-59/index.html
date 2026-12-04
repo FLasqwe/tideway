@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Клуб бокса «Джеб» — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для клуба бокса «Джеб» (Москва, ЮЗАО) от агентства TIDEWAY.">
+<meta name="theme-color" content="#24160f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6eee2;
+  --sand:#ead9c0;
+  --sand-2:#e0c9a8;
+  --clay:#d4956a;
+  --terra:#b4512c;
+  --terra-d:#8e3b1d;
+  --esp:#24160f;
+  --esp-2:#3a251a;
+  --ink:#2b1c14;
+  --muted:#6f5848;
+  --line:rgba(43,28,20,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rib:34px;
+  --r-lg:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,sans-serif;overflow-x:hidden;padding-top:var(--rib)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.tw-ribbon{position:fixed;inset:0 0 auto 0;height:var(--rib);z-index:100;background:#06101c;color:#cfe9e5;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;font:500 12.5px/1.2 Manrope,sans-serif;border-bottom:1px solid rgba(34,224,200,.25)}
+.tw-ribbon .tw-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tw-ribbon a.tw-link{color:#22e0c8;text-decoration:none;white-space:nowrap}
+.tw-ribbon a.tw-btn{flex:none;background:#22e0c8;color:#06101c;text-decoration:none;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.tw-short{display:none}
+@media(max-width:760px){:root{--rib:48px}.tw-ribbon{justify-content:space-between;font-size:10.5px;gap:10px;padding:0 10px 0 14px}.tw-ribbon .tw-txt{white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.tw-ribbon a.tw-link{display:none}.tw-ribbon a.tw-btn{padding:6px 12px}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:var(--rib);z-index:50;background:rgba(246,238,226,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark-glove{width:38px;height:38px;border-radius:46% 54% 50% 50%/55% 52% 48% 45%;background:var(--terra);display:grid;place-items:center;color:var(--cream);font:900 15px Unbounded,sans-serif}
+.mark-txt{display:flex;flex-direction:column;line-height:1}
+.mark-txt small{font:600 10px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mark-txt b{font:900 21px/1 Unbounded,sans-serif;letter-spacing:.02em}
+.nav-links{display:none;gap:28px;font-weight:600;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.8;transition:opacity .4s}
+.nav-links a:hover{opacity:1}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-tel{display:none;font-weight:700;text-decoration:none;font-size:15px}
+@media(min-width:1000px){.nav-links{display:flex}.nav-tel{display:inline}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:15px 26px;font:700 16px/1 Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .8s var(--ease),background-color .5s var(--ease),box-shadow .8s var(--ease)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-terra{background:var(--terra);color:#fff8f0;box-shadow:0 10px 30px -12px rgba(180,81,44,.7)}
+.btn-terra:hover{background:var(--terra-d);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(43,28,20,.25)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px)}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:36px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg .blob1{position:absolute;width:720px;height:720px;right:-220px;top:-160px;background:radial-gradient(closest-side,rgba(212,149,106,.45),rgba(212,149,106,0));border-radius:50%}
+.hero-bg .word{position:absolute;left:-10px;bottom:-40px;font:900 clamp(140px,26vw,360px)/.8 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(180,81,44,.09);letter-spacing:-.04em;white-space:nowrap}
+.hero-grid{position:relative;display:grid;gap:40px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}.hero{padding:56px 0 100px}}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--terra);border-radius:2px}
+.hero h1{font-size:clamp(40px,5.6vw,76px);margin:20px 0 24px;font-weight:900;letter-spacing:-.04em;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--terra);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:540px}
+.hero .lead b{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14.5px;color:var(--muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:16px;height:16px;color:var(--terra)}
+.stars{color:#e0a43a;letter-spacing:1px}
+
+.hero-visual{position:relative;max-width:560px;width:100%;justify-self:center}
+.hero-photo{position:relative;aspect-ratio:4/4.6;border-radius:58% 42% 48% 52%/46% 50% 50% 54%;overflow:hidden;box-shadow:0 40px 80px -40px rgba(60,30,15,.55);background:var(--sand-2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;filter:saturate(.9) contrast(1.02)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(180,81,44,0) 55%,rgba(36,22,15,.35));mix-blend-mode:multiply}
+.hero-ring{position:absolute;inset:-18px -14px auto auto;width:130px;height:130px;animation:spin 40s linear infinite}
+.hero-ring text{font:700 10.5px Manrope,sans-serif;letter-spacing:.24em;fill:var(--terra-d);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{position:absolute;background:#fffaf3;border-radius:20px;padding:14px 16px;box-shadow:0 22px 50px -24px rgba(60,30,15,.5);display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
+.float-card b{display:block;font:700 15px Unbounded,sans-serif;letter-spacing:-.01em}
+.float-card .ic{width:40px;height:40px;border-radius:14px;background:var(--sand);display:grid;place-items:center;color:var(--terra);flex:none}
+.float-card .ic svg{width:22px;height:22px}
+.fc-1{left:-14px;bottom:56px}
+.fc-2{right:-6px;bottom:-14px}
+@media(max-width:520px){.fc-1{left:-4px;bottom:44px}.fc-2{right:-2px}.hero-ring{width:100px;height:100px;inset:-12px -4px auto auto}.float-card{padding:11px 13px;font-size:13px}.float-card b{font-size:13.5px}}
+
+/* ---------- facts strip ---------- */
+.facts{background:var(--esp);color:#f4e7d6;position:relative}
+.facts .wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(244,231,214,.08);padding:0}
+.fact{background:var(--esp);padding:28px 22px}
+.fact .n{font:900 clamp(28px,3.4vw,42px)/1 Unbounded,sans-serif;color:var(--clay);letter-spacing:-.03em}
+.fact .n small{font-size:.5em;color:#f4e7d6;opacity:.8;margin-left:4px;font-weight:700}
+.fact p{margin-top:10px;font-size:14.5px;line-height:1.45;color:rgba(244,231,214,.75)}
+@media(min-width:900px){.facts .wrap{grid-template-columns:repeat(4,1fr);padding:0 40px;background:none}.fact{padding:42px 28px;border-left:1px solid rgba(244,231,214,.1)}.fact:last-child{border-right:1px solid rgba(244,231,214,.1)}}
+
+/* ---------- section basics ---------- */
+section{position:relative}
+.sec{padding:84px 0}
+@media(min-width:900px){.sec{padding:120px 0}}
+.sec-head{display:grid;gap:18px;margin-bottom:44px}
+@media(min-width:900px){.sec-head{grid-template-columns:1.1fr .9fr;align-items:end;gap:60px;margin-bottom:60px}}
+.sec-head h2{font-size:clamp(30px,4.4vw,54px);letter-spacing:-.03em}
+.sec-head p{color:var(--muted);font-size:17px;max-width:480px}
+
+/* ---------- programs ---------- */
+.programs{background:var(--cream)}
+.prog-grid{display:grid;gap:16px}
+@media(min-width:720px){.prog-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.prog-grid{grid-template-columns:repeat(6,1fr)}.prog:nth-child(1),.prog:nth-child(2){grid-column:span 3}.prog:nth-child(n+3){grid-column:span 2}}
+.prog{position:relative;background:#fffaf3;border-radius:var(--r-lg);padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);overflow:hidden;transition:transform 1s var(--ease),box-shadow 1s var(--ease)}
+.prog:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(60,30,15,.45)}
+.prog .tag{align-self:flex-start;font:700 12px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:var(--sand);color:var(--terra-d)}
+.prog h3{font-size:22px;letter-spacing:-.02em}
+.prog p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.prog ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.prog li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line)}
+.price{margin-top:auto;padding-top:16px;border-top:1px dashed rgba(43,28,20,.2);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price b{font:900 28px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.price span{font-size:14px;color:var(--muted)}
+.price i{font-style:normal;font-size:13px;color:var(--terra-d);font-weight:700;width:100%}
+.prog.feat{background:var(--terra);color:#fff6ec;border-color:transparent}
+.prog.feat .tag{background:rgba(255,246,236,.16);color:#fff6ec}
+.prog.feat p,.prog.feat .price span{color:rgba(255,246,236,.92)}
+.prog.feat li{border-color:rgba(255,246,236,.3)}
+.prog.feat .price{border-color:rgba(255,246,236,.35)}
+.prog.feat .price b{color:#fff}
+.prog.feat .price i{color:#ffd9bd}
+.prog .blob{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:rgba(255,246,236,.08)}
+.prog-photo{grid-column:1/-1;position:relative;min-height:180px;border-radius:var(--r-lg);overflow:hidden}
+.note{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.note svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--terra)}
+
+/* ---------- parents / club ---------- */
+.club{background:var(--sand);overflow:hidden}
+.club::before{content:"";position:absolute;left:-200px;top:-180px;width:560px;height:560px;border-radius:44% 56% 60% 40%/50% 42% 58% 50%;background:rgba(246,238,226,.6)}
+.club-grid{position:relative;display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.club-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+.club-photos{position:relative;aspect-ratio:1/1.05;max-width:520px;width:100%}
+.club-photos .p1{position:absolute;left:0;top:0;width:72%;height:78%;border-radius:48% 52% 42% 58%/55% 45% 55% 45%;overflow:hidden}
+.club-photos .p2{position:absolute;right:0;bottom:0;width:52%;height:52%;border-radius:50% 50% 46% 54%/42% 58% 42% 58%;overflow:hidden;border:8px solid var(--sand)}
+.club-photos img{width:100%;height:100%;object-fit:cover}
+.club-photos .p1 img{filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.club-photos .p1{background:var(--clay)}
+.club h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:-.03em;margin:16px 0 22px}
+.club .lead{color:var(--muted);font-size:17px;max-width:560px}
+.points{display:grid;gap:14px;margin-top:30px}
+@media(min-width:620px){.points{grid-template-columns:1fr 1fr}}
+.point{background:rgba(255,250,243,.7);border-radius:22px;padding:20px 20px 18px;display:flex;gap:14px}
+.point .ic{width:42px;height:42px;border-radius:14px;background:var(--terra);color:#fff6ec;display:grid;place-items:center;flex:none}
+.point .ic svg{width:21px;height:21px}
+.point b{display:block;font-size:16px;margin-bottom:4px}
+.point p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.quote{margin-top:28px;padding:22px 24px;border-left:3px solid var(--terra);background:rgba(255,250,243,.5);border-radius:0 18px 18px 0}
+.quote q{font:600 19px/1.4 Manrope,sans-serif;quotes:"«" "»"}
+.quote small{display:block;margin-top:8px;color:var(--muted);font-size:13.5px}
+
+/* ---------- path ---------- */
+.path{background:var(--esp);color:#f4e7d6;overflow:hidden}
+.path .sec-head p{color:rgba(244,231,214,.7)}
+.path .kicker{color:var(--clay)}
+.path .kicker::before{background:var(--clay)}
+.steps{display:grid;gap:16px;position:relative}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:20px}}
+.step{position:relative;padding:28px 24px;border-radius:var(--r-lg);background:var(--esp-2);border:1px solid rgba(244,231,214,.08);transition:background-color .8s var(--ease)}
+.step:hover{background:#452d20}
+.step .num{font:900 54px/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--clay);letter-spacing:-.04em}
+.step h3{font-size:19px;margin:18px 0 10px;color:#fff3e4}
+.step p{font-size:15px;color:rgba(244,231,214,.72);line-height:1.55}
+.path-band{margin-top:56px;display:grid;gap:16px}
+@media(min-width:900px){.path-band{grid-template-columns:1.3fr 1fr}}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:300px;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,22,15,.05) 18%,rgba(36,22,15,.6) 52%,rgba(36,22,15,.94))}
+.band .in{position:relative;z-index:1;padding:28px}
+.band h3{font-size:clamp(22px,2.4vw,30px);color:#fff3e4}
+.band p{margin-top:8px;color:rgba(244,231,214,.82);font-size:15.5px;max-width:460px}
+.band .pill{display:inline-block;margin-bottom:14px;font:700 12px/1 Manrope;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:var(--terra);color:#fff6ec}
+
+/* ---------- booking ---------- */
+.book{background:var(--cream)}
+.book-grid{display:grid;gap:40px}
+@media(min-width:960px){.book-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+.how{display:grid;gap:0;counter-reset:s;margin-top:34px}
+.how li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how li::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:50% 46% 54% 50%/48% 54% 46% 52%;background:var(--sand);color:var(--terra-d);display:grid;place-items:center;font:900 18px Unbounded,sans-serif}
+.how b{display:block;font-size:17.5px;margin-bottom:4px}
+.how p{color:var(--muted);font-size:15.5px}
+.how{padding:0;margin-bottom:0}
+.form{background:#fffaf3;border:1px solid var(--line);border-radius:32px;padding:30px 24px;box-shadow:0 40px 80px -50px rgba(60,30,15,.5);position:relative;overflow:hidden}
+@media(min-width:620px){.form{padding:38px 36px}}
+.form::before{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:55% 45% 50% 50%/45% 55% 45% 55%;background:var(--sand);opacity:.7}
+.form h3{position:relative;font-size:26px;letter-spacing:-.02em}
+.form > p{position:relative;color:var(--muted);margin:8px 0 22px;font-size:15.5px}
+.field{display:block;margin-bottom:14px;position:relative}
+.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(--muted)}
+.field input{width:100%;font:500 16px Manrope,sans-serif;padding:15px 16px;border-radius:16px;border:1.5px solid rgba(43,28,20,.16);background:var(--cream);color:var(--ink);outline:none;transition:border-color .4s var(--ease)}
+.field input:focus{border-color:var(--terra)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label span{display:inline-block;margin:0;padding:10px 14px;border-radius:99px;border:1.5px solid rgba(43,28,20,.16);font-size:14px;font-weight:600;color:var(--ink);transition:all .4s var(--ease)}
+.chips input:checked + span{background:var(--esp);border-color:var(--esp);color:#f6eee2}
+.chips input:focus-visible + span{outline:2px solid var(--terra);outline-offset:2px}
+.form .btn{width:100%;margin-top:10px}
+.form-msg{display:none;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--esp);color:#f6eee2;font-size:14.5px;line-height:1.45}
+.form-msg.show{display:block;animation:fadeUp .8s var(--ease)}
+.form-alt{margin-top:16px;font-size:14px;color:var(--muted);text-align:center}
+.form-alt a{font-weight:700;color:var(--terra-d)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- contacts ---------- */
+.contacts{background:var(--terra);color:#fff6ec;overflow:hidden}
+.contacts::before{content:"";position:absolute;right:-180px;bottom:-220px;width:620px;height:620px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:rgba(36,22,15,.12)}
+.ct-grid{position:relative;display:grid;gap:40px}
+@media(min-width:960px){.ct-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.contacts h2{font-size:clamp(32px,4.6vw,58px);letter-spacing:-.03em}
+.contacts .kicker{color:#ffe1cb}
+.contacts .kicker::before{background:#ffe1cb}
+.ct-list{display:grid;gap:0;margin-top:30px}
+.ct-row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(255,246,236,.22);font-size:16.5px}
+.ct-row:last-child{border-bottom:1px solid rgba(255,246,236,.22)}
+.ct-row dt{color:rgba(255,246,236,.86);font-size:14px;padding-top:2px}
+.ct-row dd{margin:0;font-weight:600}
+.ct-row a{text-decoration:none;border-bottom:1px solid rgba(255,246,236,.4)}
+@media(max-width:480px){.ct-row{grid-template-columns:1fr;gap:4px}}
+.ct-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn-cream{background:#fff6ec;color:var(--terra-d)}
+.btn-cream:hover{transform:translateY(-2px);background:#fff}
+.btn-line{background:transparent;color:#fff6ec;box-shadow:inset 0 0 0 1.5px rgba(255,246,236,.5)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff6ec;transform:translateY(-2px)}
+.map{position:relative;aspect-ratio:1/0.86;border-radius:36px;overflow:hidden;background:#e9d5b9;box-shadow:0 40px 80px -40px rgba(36,22,15,.6);display:block;text-decoration:none;color:var(--ink)}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin .lbl{background:var(--esp);color:#f6eee2;font:700 13px/1.25 Manrope;padding:10px 14px;border-radius:14px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);text-align:center}
+.map .pin .lbl small{display:block;font-weight:500;opacity:.75;font-size:11.5px}
+.map .pin .dot{width:18px;height:18px;border-radius:50%;background:var(--terra);border:4px solid #fff6ec;margin-top:8px;box-shadow:0 0 0 0 rgba(180,81,44,.5);animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,81,44,.45)}80%,100%{box-shadow:0 0 0 22px rgba(180,81,44,0)}}
+.map .open{position:absolute;left:16px;bottom:16px;background:#fff6ec;border-radius:99px;padding:10px 16px;font:700 14px Manrope;display:inline-flex;gap:8px;align-items:center;color:var(--terra-d)}
+.map .open svg{width:16px;height:16px}
+
+/* ---------- footer ---------- */
+footer{background:var(--esp);color:rgba(244,231,214,.7);padding:44px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .mark-txt b{color:#f4e7d6}
+footer .mark-txt small{color:rgba(244,231,214,.55)}
+footer .tw{width:100%;padding-top:22px;margin-top:6px;border-top:1px solid rgba(244,231,214,.1);font-size:13px}
+footer .tw a{color:#22e0c8;text-decoration:none}
+
+/* ---------- mobile sticky CTA ---------- */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(36,22,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transform:translateY(140%);transition:transform 1s var(--ease)}
+.mcta.on{transform:none}
+.mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;text-decoration:none;font:700 15px Manrope;color:#f6eee2}
+.mcta a.wa{background:var(--terra);color:#fff6ec}
+.mcta svg{width:18px;height:18px}
+@media(min-width:900px){.mcta{display:none}}
+@media(max-width:899px){footer{padding-bottom:110px}}
+
+.ct-grid>*,.club-grid>*,.book-grid>*,.hero-grid>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word}
+/* ---------- mobile hero ---------- */
+@media(max-width:520px){.hero{padding-top:28px}.hero h1{margin:16px 0 18px}.hero .lead{font-size:16px}.hero-cta{margin-top:24px;gap:10px}.hero-cta .btn{padding:14px 20px;font-size:15px}.hero-cta .btn-ghost{flex:1}.hero-meta{display:none}.hero-grid{gap:34px}.kicker{font-size:12px;letter-spacing:.12em}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+.hero-photo img{transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.loaded .hero-photo img{transform:scale(1)}
+.hero h1 em path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s var(--ease) .5s}
+.loaded .hero h1 em path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero-photo img{transform:none}
+  .hero h1 em path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- TIDEWAY concept ribbon -->
+<div class="tw-ribbon" role="note">
+  <span class="tw-txt"><span class="tw-long">Концепт главной страницы для «Клуб бокса «Джеб»» от агентства TIDEWAY · не официальный сайт</span><span class="tw-short">Концепт от TIDEWAY · не официальный сайт</span></span>
+  <a class="tw-link" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="tw-btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Клуб бокса «Джеб»">
+      <span class="mark-glove" aria-hidden="true">Д</span>
+      <span class="mark-txt"><small>Клуб бокса</small><b>ДЖЕБ</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#programs">Тренировки и цены</a>
+      <a href="#club">О клубе</a>
+      <a href="#path">Путь боксёра</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-tel" href="tel:+79774440898">+7 977 444-08-98</a>
+      <a class="btn btn-terra btn-sm" href="#book">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="blob1"></div><div class="word">ДЖЕБ</div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rv">Дети и взрослые · ЮЗАО Москвы</span>
+      <h1 class="rv d1">Бокс от&nbsp;новичка до&nbsp;<em>мастера<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11" fill="none" stroke="#d4956a" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <p class="lead rv d2">Групповые и персональные тренировки для детей и&nbsp;взрослых. Ведут <b>тренеры высшей категории и&nbsp;мастера спорта</b>, клуб входит в&nbsp;Федерацию бокса Москвы.</p>
+      <div class="hero-cta rv d3">
+        <a class="btn btn-terra" href="https://wa.me/79774440898" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Записаться в WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="tel:+79774440898">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          +7 977 444-08-98
+        </a>
+      </div>
+      <div class="hero-meta rv d4">
+        <span><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 119 отзывов на Яндекс Картах</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ежедневно 10:00–21:00</span>
+      </div>
+    </div>
+
+    <div class="hero-visual rv d2">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1517438322307-e67111335449?w=1600&q=70&auto=format" alt="Тренер работает с боксёром на лапах" fetchpriority="high">
+      </div>
+      <svg class="hero-ring" viewBox="0 0 130 130" aria-hidden="true">
+        <defs><path id="circ" d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+        <circle cx="65" cy="65" r="64" fill="#f6eee2"/>
+        <text><textPath href="#circ">Федерация бокса Москвы · клуб Джеб ·</textPath></text>
+        <text x="65" y="74" text-anchor="middle" style="font:900 26px Unbounded,sans-serif;letter-spacing:0;fill:#b4512c">Д</text>
+      </svg>
+      <div class="float-card fc-1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+        <span><b>5.0 из 5</b>119 отзывов на Яндекс Картах</span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 14.4A4.8 4.8 0 0 1 21 19"/></svg></span>
+        <span><b>Дети 10–18 лет</b>12 тренировок — 7 000 ₽</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts" aria-label="Клуб в фактах">
+  <div class="wrap">
+    <div class="fact rv"><div class="n">5.0<small>★</small></div><p>рейтинг на Яндекс Картах по 119 отзывам</p></div>
+    <div class="fact rv d1"><div class="n">ФБМ</div><p>клуб входит в состав Федерации бокса Москвы</p></div>
+    <div class="fact rv d2"><div class="n">МС</div><p>в штате — тренеры высшей категории и мастера спорта</p></div>
+    <div class="fact rv d3"><div class="n">РФ<small>и Москва</small></div><p>спортсмены клуба — победители чемпионатов и первенств</p></div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="sec programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv">Тренировки и цены</span>
+        <h2 class="rv d1" style="margin-top:16px">Группа или тренер один на&nbsp;один</h2>
+      </div>
+      <p class="rv d2">Группы для новичков и действующих спортсменов, персональные занятия под вашу цель. Цены открыты — выбрать формат можно ещё до звонка.</p>
+    </div>
+
+    <div class="prog-grid">
+      <article class="prog feat rv">
+        <div class="blob" aria-hidden="true"></div>
+        <span class="tag">Дети и подростки · 10–18 лет</span>
+        <h3>Групповые тренировки для детей</h3>
+        <p>Для новичков и действующих спортсменов. Готовим к&nbsp;соревнованиям разного уровня, ведут тренеры с&nbsp;многолетним стажем и&nbsp;мастера спорта.</p>
+        <ul><li>Новички</li><li>Спортсмены</li><li>Соревнования</li></ul>
+        <div class="price"><b>7 000 ₽</b><span>абонемент на 12 тренировок</span><i>≈ 583 ₽ за тренировку</i></div>
+      </article>
+      <article class="prog rv d1">
+        <span class="tag">Взрослые</span>
+        <h3>Групповые тренировки для взрослых</h3>
+        <p>Школа бокса для новичков и профессионалов: работа на мешках, отработка в парах, условно-вольные бои, подготовка к соревнованиям.</p>
+        <ul><li>Мешки</li><li>Работа в парах</li><li>Условно-вольные бои</li></ul>
+        <div class="price"><b>7 000 ₽</b><span>абонемент на 12 тренировок</span><i>≈ 583 ₽ за тренировку</i></div>
+      </article>
+      <article class="prog rv">
+        <span class="tag">Персонально</span>
+        <h3>Персональная тренировка</h3>
+        <p>С действующими спортсменами и мастерами спорта: постановка удара, работа на лапах, ОФП и СФП.</p>
+        <div class="price"><b>3 500 ₽</b><span>60 минут</span></div>
+      </article>
+      <article class="prog rv d1">
+        <span class="tag">Выгодно · 8 + 1</span>
+        <h3>Блок с мастер-тренером</h3>
+        <p>Персональные тренировки с мастерами спорта и чемпионами: индивидуальная программа и удобное для вас время.</p>
+        <div class="price"><b>24 000 ₽</b><span>блок «8 + 1»</span><i>выгоднее разовых занятий</i></div>
+      </article>
+      <article class="prog rv d2">
+        <span class="tag">Для девушек</span>
+        <h3>Персональные тренировки для девушек</h3>
+        <p>Свой план занятий и график. Сила, выносливость, координация — и техника бокса на лапах с тренером.</p>
+        <div class="price"><b>3 500 ₽</b><span>60 минут</span></div>
+      </article>
+    </div>
+    <p class="note rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Цены — из каталога клуба на Яндекс Картах. Актуальную стоимость и свободные места в группах подскажем в WhatsApp.</p>
+  </div>
+</section>
+
+<!-- CLUB / PARENTS -->
+<section class="sec club" id="club">
+  <div class="wrap club-grid">
+    <div class="club-photos rv">
+      <div class="p1"><img src="https://images.unsplash.com/photo-1591117207239-788bf8de6c3b?w=1600&q=70&auto=format" alt="Удар в боксёрской перчатке" loading="lazy"></div>
+      <div class="p2"><img src="https://images.unsplash.com/photo-1590556409324-aa1d726e5c3c?w=1600&q=70&auto=format" alt="Девушки на тренировке по боксу" loading="lazy"></div>
+    </div>
+    <div>
+      <span class="kicker rv">О клубе</span>
+      <h2 class="rv d1">Растим не только удар, но и&nbsp;характер</h2>
+      <p class="lead rv d2">«Джеб» развивает и популяризирует бокс среди подростков и молодёжи Москвы и ведёт физкультурно-оздоровительную работу в ЮЗАО. За долгую историю клуб накопил опыт, который тренеры передают воспитанникам.</p>
+      <div class="points">
+        <div class="point rv">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><b>Федерация бокса Москвы</b><p>Клуб входит в&nbsp;её состав и&nbsp;готовит спортсменов к&nbsp;стартам разного уровня.</p></div>
+        </div>
+        <div class="point rv d1">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+          <div><b>Тренеры-мастера спорта</b><p>Тренеры высшей категории ведут и&nbsp;новичков, и&nbsp;действующих спортсменов.</p></div>
+        </div>
+        <div class="point rv d2">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>
+          <div><b>Соревнования</b><p>Клуб сам организует и проводит соревнования.</p></div>
+        </div>
+        <div class="point rv d3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/></svg></span>
+          <div><b>Летние выездные сборы</b><p>Летом клуб организует тренировочные выезды: команда, режим, нагрузка.</p></div>
+        </div>
+      </div>
+      <figure class="quote rv" style="margin-inline:0">
+        <q>Единственное место, где я спокойна за своего ребенка</q>
+        <small>Ольга, мама спортсмена · отзыв на Яндекс Картах, март 2026</small>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="sec path" id="path">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv">Путь боксёра</span>
+        <h2 class="rv d1" style="margin-top:16px">От первой тренировки до&nbsp;ринга</h2>
+      </div>
+      <p class="rv d2">Можно прийти «с нуля» — в клубе есть группы для новичков. Дальше всё зависит от вашей цели: форма, техника или соревнования.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">01</div><h3>Группа новичков</h3><p>Стойка, передвижение, базовые удары. Подбираем группу по возрасту и уровню.</p></div>
+      <div class="step rv d1"><div class="num">02</div><h3>Техника</h3><p>Постановка удара, работа на лапах с тренером и на мешках, ОФП и СФП.</p></div>
+      <div class="step rv d2"><div class="num">03</div><h3>Работа в парах</h3><p>Отработка в парах и условно-вольные бои — учимся применять технику.</p></div>
+      <div class="step rv d3"><div class="num">04</div><h3>Соревнования</h3><p>Подготовка к стартам разного уровня — для тех, кто хочет на ринг.</p></div>
+    </div>
+    <div class="path-band">
+      <div class="band rv">
+        <img src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?w=1600&q=70&auto=format" alt="Боксёр выходит к рингу" loading="lazy">
+        <div class="in"><span class="pill">Соревнования</span><h3>Клуб готовит к стартам и сам проводит турниры</h3><p>Действующие спортсмены «Джеба» — победители чемпионатов и первенств России и Москвы.</p></div>
+      </div>
+      <div class="band rv d1">
+        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=1600&q=70&auto=format" alt="Боксёрские перчатки" loading="lazy">
+        <div class="in"><span class="pill">Летом</span><h3>Выездные сборы</h3><p>Летом клуб организует тренировочные выезды для спортсменов.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="kicker rv">Как записаться</span>
+      <h2 class="rv d1" style="font-size:clamp(30px,4.4vw,54px);letter-spacing:-.03em;margin-top:16px">Три шага до&nbsp;первой тренировки</h2>
+      <ol class="how">
+        <li class="rv"><div><b>Оставьте заявку или напишите</b><p>Через форму, в WhatsApp или по телефону — как удобнее.</p></div></li>
+        <li class="rv d1"><div><b>Подберём группу и время</b><p>Учтём возраст, опыт и цель: дети или взрослые, группа или персонально.</p></div></li>
+        <li class="rv d2"><div><b>Приходите в зал</b><p>Старокалужское шоссе, 62 — клуб открыт ежедневно с&nbsp;10:00 до&nbsp;21:00.</p></div></li>
+      </ol>
+    </div>
+    <form class="form rv d1" id="form" novalidate>
+      <h3>Запись на тренировку</h3>
+      <p>Ответим в WhatsApp и подберём удобное время.</p>
+      <div class="field"><span>Кто будет заниматься</span>
+        <div class="chips" role="radiogroup" aria-label="Кто будет заниматься">
+          <label><input type="radio" name="who" value="child" checked><span>Ребёнок 10–18</span></label>
+          <label><input type="radio" name="who" value="adult"><span>Взрослый</span></label>
+          <label><input type="radio" name="who" value="personal"><span>Персонально</span></label>
+        </div>
+      </div>
+      <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="off" placeholder="Как к вам обращаться"></label>
+      <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="off" placeholder="+7 (___) ___-__-__"></label>
+      <button class="btn btn-terra" type="submit">Записаться на тренировку</button>
+      <div class="form-msg" id="formMsg" role="status" aria-live="polite">Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</div>
+      <p class="form-alt">Или сразу: <a href="https://wa.me/79774440898" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+79774440898">позвонить</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec contacts" id="contacts">
+  <div class="wrap ct-grid">
+    <div>
+      <span class="kicker rv">Контакты</span>
+      <h2 class="rv d1" style="margin-top:16px">Ждём вас в&nbsp;зале</h2>
+      <dl class="ct-list">
+        <div class="ct-row rv"><dt>Адрес</dt><dd>Москва, Старокалужское шоссе, 62, стр.&nbsp;1, корп.&nbsp;9</dd></div>
+        <div class="ct-row rv d1"><dt>Режим</dt><dd>Ежедневно 10:00–21:00</dd></div>
+        <div class="ct-row rv d2"><dt>Телефон</dt><dd><a href="tel:+79774440898">+7 977 444-08-98</a></dd></div>
+        <div class="ct-row rv d3"><dt>Telegram</dt><dd><a href="https://t.me/boxingjab" target="_blank" rel="noopener">@boxingjab</a> — канал клуба</dd></div>
+      </dl>
+      <div class="ct-btns rv">
+        <a class="btn btn-cream" href="https://wa.me/79774440898" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</a>
+        <a class="btn btn-line" href="https://t.me/boxingjab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.3 13.4l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2z"/></svg>Telegram</a>
+        <a class="btn btn-line" href="tel:+79774440898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
+      </div>
+    </div>
+    <a class="map rv d1" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BA%D0%B0%D0%BB%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2062%2C%20%D1%81%D1%82%D1%80.%201%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%209" target="_blank" rel="noopener" aria-label="Открыть адрес клуба на Яндекс Картах">
+      <svg class="m" viewBox="0 0 400 344" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="344" fill="#ecd9bd"/>
+        <path d="M-20 260 C 80 230, 140 250, 220 200 S 360 120, 430 130" stroke="#f8efe2" stroke-width="26" fill="none"/>
+        <path d="M-20 260 C 80 230, 140 250, 220 200 S 360 120, 430 130" stroke="#d9b991" stroke-width="2" stroke-dasharray="8 10" fill="none"/>
+        <path d="M120 -10 C 140 80, 180 140, 230 360" stroke="#f8efe2" stroke-width="14" fill="none"/>
+        <path d="M300 -10 C 280 90, 300 200, 260 360" stroke="#f8efe2" stroke-width="10" fill="none"/>
+        <path d="M-10 90 C 90 110, 200 70, 410 60" stroke="#f8efe2" stroke-width="9" fill="none"/>
+        <path d="M30 20 h70 v50 h-70z M160 100 h60 v40 h-60z M300 200 h70 v60 h-70z M40 290 h60 v40 h-60z M320 20 h60 v24 h-60z" fill="#e2caa6"/>
+        <path d="M250 260 c30-20 70-10 90 20 s-10 60-50 60 -70-50-40-80z" fill="#cfd2a9" opacity=".7"/>
+        <path d="M20 140 c20-30 70-30 80 0 s-20 50-50 46 -40-26-30-46z" fill="#cfd2a9" opacity=".7"/>
+        <text x="236" y="186" transform="rotate(-24 236 186)" style="font:700 10px Manrope,sans-serif;fill:#a07a55;letter-spacing:.1em">СТАРОКАЛУЖСКОЕ Ш.</text>
+      </svg>
+      <div class="pin"><div class="lbl">Клуб бокса «Джеб»<small>Старокалужское ш., 62</small></div><div class="dot"></div></div>
+      <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Открыть в Яндекс Картах</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark"><span class="mark-glove" aria-hidden="true">Д</span><span class="mark-txt"><small>Клуб бокса</small><b>ДЖЕБ</b></span></span>
+    <span>Москва, Старокалужское шоссе, 62 · <a href="tel:+79774440898" style="color:#f4e7d6;text-decoration:none">+7 977 444-08-98</a></span>
+    <p class="tw">Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></p>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="wa" href="https://wa.me/79774440898" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Записаться</a>
+  <a href="tel:+79774440898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
+</div>
+
+<script>
+(function(){
+  var d=document;
+  requestAnimationFrame(function(){d.documentElement.classList.add('loaded')});
+  var rv=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+  var nav=d.getElementById('nav'),m=d.getElementById('mcta');
+  function onS(){var y=window.scrollY;nav.classList.toggle('scrolled',y>8);m.classList.toggle('on',y>320)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  d.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=d.getElementById('formMsg');msg.classList.remove('show');void msg.offsetWidth;msg.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

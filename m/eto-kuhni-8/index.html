@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Это кухни — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы для «Это кухни» — кухни и корпусная мебель на заказ в Лефортово. Подготовлен агентством TIDEWAY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#f5f1ea;
+  --paper:#fbf9f5;
+  --birch:#ece4d7;
+  --oak:#c49a6c;
+  --oak-d:#9c7146;
+  --ink:#1e211f;
+  --ink-2:#4a4d49;
+  --mute:#7b7d77;
+  --line:rgba(30,33,31,.12);
+  --sage:#56685c;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --rb:48px;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--linen);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+/* ribbon */
+.tw{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--rb);background:#06101c;color:#cfe9e5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;font-size:11px;line-height:1.35;letter-spacing:.005em}
+.tw p{min-width:0}
+.tw a.l{color:#22e0c8;text-decoration:underline;text-underline-offset:2px}
+.tw a.b{flex:none;background:#22e0c8;color:#06101c;font-weight:700;padding:4px 11px;border-radius:999px;font-size:11.5px}
+.tw .full{display:none}
+@media(min-width:760px){:root{--rb:36px}.tw{justify-content:center;gap:14px;font-size:12px}.tw p{white-space:nowrap}.tw .full{display:inline}}
+
+/* header */
+header.top{position:sticky;top:var(--rb);z-index:50;margin-top:var(--rb);background:rgba(245,241,234,.86);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+header.top.sc{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.mark{display:flex;align-items:baseline;gap:2px;font-weight:600;font-size:22px;letter-spacing:-.03em;line-height:1}
+.mark i{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--oak);margin:0 3px 0 4px;transform:translateY(-1px)}
+.mark small{font-weight:400;color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-left:12px;display:none}
+@media(min-width:1100px){.mark small{display:inline}}
+nav.menu{display:none;gap:30px;font-size:14.5px;color:var(--ink-2)}
+nav.menu a{position:relative}
+nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+nav.menu a:hover::after{transform:scaleX(1)}
+@media(min-width:900px){nav.menu{display:flex}}
+.top-cta{display:flex;align-items:center;gap:14px}
+.top-cta .tel{display:none;font-weight:600;font-size:15px;letter-spacing:-.01em}
+@media(min-width:640px){.top-cta .tel{display:inline}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.005em;transition:transform .8s var(--ease),background .6s var(--ease),color .6s var(--ease),box-shadow .8s var(--ease);white-space:nowrap;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#2f3430;transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(30,33,31,.6)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(30,33,31,.25)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-2px)}
+.btn-oak{background:var(--oak);color:#fff}
+.btn-oak:hover{background:var(--oak-d);transform:translateY(-2px)}
+.btn-sm{height:42px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{padding:16px 0 56px}
+@media(min-width:900px){.hero{padding:48px 0 96px}}
+.hero-grid{display:grid;gap:34px}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--oak-d)}
+h1{font-weight:300;text-wrap:balance;font-size:clamp(40px,10.6vw,80px);line-height:.98;letter-spacing:-.045em;margin:20px 0 22px}
+h1 .serif{font-size:1.08em;color:var(--oak-d);letter-spacing:-.01em}
+.lead{font-size:16px;color:var(--ink-2);max-width:500px;line-height:1.6}
+@media(min-width:900px){.lead{font-size:18.5px}}
+.lead b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta .btn{flex:1 1 auto}
+@media(min-width:520px){.hero-cta .btn{flex:0 0 auto}}
+.proof{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.proof-i{display:flex;align-items:center;gap:12px}
+.proof-i .big{font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.proof-i .sm{font-size:12.5px;line-height:1.35;color:var(--mute)}
+.proof-i .sm b{color:var(--ink);font-weight:600}
+.stars{display:flex;gap:2px;margin-bottom:3px}
+.stars svg{width:12px;height:12px;fill:var(--oak)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;line-height:1.3}
+.badge svg{width:26px;height:26px;flex:none}
+
+.hero-media{position:relative}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.3;background:var(--birch)}
+@media(min-width:980px){.hero-img{aspect-ratio:4/4.6}}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.045);transition:transform 1.4s var(--ease)}
+.loaded .hero-img img{transform:scale(1)}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(251,249,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.3;box-shadow:0 20px 40px -24px rgba(30,33,31,.45)}
+.tag b{display:block;font-weight:600;font-size:14px}
+.tag .dot{width:9px;height:9px;border-radius:50%;background:#5f8f6a;box-shadow:0 0 0 4px rgba(95,143,106,.18);flex:none}
+.tag-a{left:14px;bottom:14px}
+.tag-b{right:14px;top:14px;display:none}
+@media(min-width:520px){.tag-b{display:flex}}
+@media(max-width:519px){.tag{padding:10px 13px;font-size:12px}.tag b{font-size:13px}}
+@media(min-width:980px){.tag-a{left:-28px;bottom:42px}.tag-b{right:-18px;top:40px}}
+
+@media(max-width:979px){.hero-media{order:-1}.hero-media .hero-img{aspect-ratio:auto;width:100%;height:min(60vw,420px);border-radius:22px}.hero-img img{object-position:50% 70%}}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:900px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+.strip-i{padding:22px 0 22px;display:flex;flex-direction:column;gap:4px}
+.strip-i:nth-child(odd){padding-right:14px}
+.strip-i:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.strip-i:nth-child(n+3){border-top:1px solid var(--line)}
+@media(min-width:900px){.strip-i{padding:28px 24px!important;border-left:1px solid var(--line);border-top:0!important}.strip-i:first-child{border-left:0;padding-left:0!important}}
+.strip-i .sk{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.strip-i .v{font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+@media(min-width:900px){.strip-i .v{font-size:20px}}
+
+/* sections */
+section{scroll-margin-top:110px}
+.sec{padding:80px 0}
+@media(min-width:900px){.sec{padding:120px 0}}
+.sec-head{display:grid;gap:18px;margin-bottom:40px}
+@media(min-width:900px){.sec-head{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:56px}}
+h2{font-weight:300;font-size:clamp(34px,8vw,62px);line-height:1.02;letter-spacing:-.04em}
+h2 .serif{color:var(--oak-d);font-size:1.08em}
+.sec-head p{color:var(--ink-2);max-width:480px;font-size:16.5px}
+
+/* collection */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 26px;padding:2px 20px}
+.filters::-webkit-scrollbar{display:none}
+@media(min-width:900px){.filters{margin:0 0 30px;padding:2px 0}}
+.f{flex:none;height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;transition:all .6s var(--ease)}
+.f:hover{box-shadow:inset 0 0 0 1px rgba(30,33,31,.4)}
+.f.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.f span{opacity:.55;margin-left:4px;font-weight:400}
+.grid-k{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:640px){.grid-k{gap:14px}}
+@media(min-width:1000px){.grid-k{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1180px){.grid-k{grid-template-columns:repeat(5,1fr);gap:16px}.k h3{font-size:22px}}
+.k{position:relative;background:var(--paper);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line);transition:transform .9s var(--ease),box-shadow .9s var(--ease),opacity .6s var(--ease)}
+.k:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(30,33,31,.18),0 24px 44px -30px rgba(30,33,31,.45)}
+.k.hide{display:none}
+.sw{position:relative;height:118px;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.0) 40%,rgba(0,0,0,.06))}
+.sw .lines{position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3px;padding:0}
+.sw .lines i{display:block;border-right:3px solid rgba(255,255,255,.0)}
+.sw .gola{position:absolute;left:0;right:0;top:34%;height:5px;background:rgba(30,33,31,.55)}
+.sw .seam{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(30,33,31,.16)}
+.sw .num{position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.14em;color:rgba(30,33,31,.6);font-weight:600}
+.t-enamel2 .num{color:rgba(255,255,255,.6)!important}
+.t-mdf{background:linear-gradient(135deg,#ddd5c8,#cfc6b8)}
+.t-mdf2{background:linear-gradient(135deg,#c9cfc6,#b7beb4)}
+.t-mdf3{background:linear-gradient(135deg,#e2dbd1,#d4cabc)}
+.t-enamel{background:linear-gradient(120deg,#f4f1ec 0%,#e7e2da 45%,#fbfaf7 55%,#e4dfd6 100%)}
+.t-enamel2{background:linear-gradient(120deg,#3b403c 0%,#2c302d 45%,#4a504b 55%,#2a2e2b 100%)}
+.t-eco{background:
+  repeating-linear-gradient(90deg,rgba(120,80,40,.10) 0 2px,transparent 2px 7px,rgba(120,80,40,.06) 7px 8px,transparent 8px 15px),
+  linear-gradient(90deg,#d7b48b,#c99f72 40%,#d4ae84 70%,#c7996a)}
+.t-eco2{background:
+  repeating-linear-gradient(90deg,rgba(90,60,30,.12) 0 1px,transparent 1px 6px,rgba(90,60,30,.07) 6px 8px,transparent 8px 13px),
+  linear-gradient(90deg,#b98c5f,#a77a4e 50%,#b58858)}
+.t-ldsp{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px),
+  linear-gradient(135deg,#d9d3ca,#cbc4b9)}
+.t-wood{background:
+  repeating-linear-gradient(90deg,rgba(70,45,20,.14) 0 1px,transparent 1px 5px,rgba(70,45,20,.08) 5px 7px,transparent 7px 12px),
+  linear-gradient(90deg,#9f774f,#8d663f 50%,#a07850)}
+.k h3{font-weight:500;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.k .fac{font-size:13.5px;color:var(--ink-2);margin-top:6px;min-height:40px}
+.k .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--birch);color:var(--ink-2);letter-spacing:.01em}
+.pill.g{background:#e3e7e1;color:var(--sage)}
+.k .bottom{margin-top:auto;padding-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.price{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.price small{display:block;font-size:12px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:5px}
+.k .go{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--linen);box-shadow:inset 0 0 0 1px var(--line);transition:all .7s var(--ease);flex:none}
+.k .go svg{width:16px;height:16px}
+.k:hover .go{background:var(--ink);color:var(--paper);box-shadow:none}
+@media(max-width:639px){.k{padding:10px 10px 12px;border-radius:18px}.sw{height:74px;margin-bottom:12px;border-radius:11px}.k h3{font-size:19px}.k .fac{font-size:12.5px;min-height:36px;line-height:1.4}.pill{font-size:10.5px;padding:3px 7px}.k .meta{margin-top:8px}.price{font-size:18px}.price small{font-size:11px}.k .go{width:34px;height:34px}.k .bottom{padding-top:12px}}
+.note{font-size:13px;color:var(--mute);margin-top:22px;max-width:640px}
+
+/* calc */
+.calc{background:var(--ink);color:#efeae2;border-radius:32px;padding:30px 22px;display:grid;gap:30px;position:relative;overflow:hidden}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr;padding:56px;gap:56px}}
+.calc::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,108,.22),transparent 65%)}
+.calc h2{color:#f6f2ea}
+.calc h2 .serif{color:var(--oak)}
+.calc p.d{color:rgba(239,234,226,.68);margin-top:14px;max-width:440px}
+.calc label,.calc .lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,226,.55);font-weight:600;margin:26px 0 12px}
+.mchips{display:flex;flex-wrap:wrap;gap:8px}
+.mc{border:0;cursor:pointer;height:38px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#efeae2;font-size:13.5px;transition:all .6s var(--ease)}
+.mc:hover{background:rgba(255,255,255,.12)}
+.mc.on{background:var(--oak);box-shadow:none;color:#1e211f;font-weight:600}
+.range-row{display:flex;align-items:center;gap:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--oak) var(--p,40%),rgba(255,255,255,.16) var(--p,40%));outline:none;min-width:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#f6f2ea;box-shadow:0 0 0 6px rgba(196,154,108,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#f6f2ea;box-shadow:0 0 0 6px rgba(196,154,108,.25);cursor:pointer}
+.len{font-size:22px;font-weight:500;min-width:84px;text-align:right;letter-spacing:-.02em}
+.res{position:relative;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+@media(min-width:900px){.res{padding:36px}}
+.res .k1{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,226,.55);font-weight:600}
+.res .sum{font-size:clamp(44px,12vw,72px);font-weight:300;letter-spacing:-.05em;line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
+.res .sum span{font-size:.5em;letter-spacing:0;margin-left:6px;color:rgba(239,234,226,.6)}
+.res .f1{font-size:14px;color:rgba(239,234,226,.7);margin-top:12px}
+.res .f2{font-size:12.5px;color:rgba(239,234,226,.48);line-height:1.5}
+.plan{display:flex;height:46px;gap:2px;align-items:flex-end}
+.plan i{flex:1;background:linear-gradient(180deg,#d9b894,#b48759);border-radius:3px 3px 0 0;height:100%;transition:all .9s var(--ease)}
+.plan i:nth-child(3n){height:100%;}
+.plan-wrap{border-bottom:2px solid rgba(255,255,255,.2);padding-bottom:0}
+
+/* more */
+.more{display:grid;gap:14px}
+@media(min-width:900px){.more{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--birch);min-height:240px;display:flex;align-items:flex-end}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.tile:hover img{transform:scale(1.035)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,20,0) 38%,rgba(20,22,20,.28) 62%,rgba(20,22,20,.74))}
+.tile .cap{position:relative;z-index:1;color:#fff;padding:22px;text-shadow:0 1px 14px rgba(0,0,0,.28);display:flex;justify-content:space-between;align-items:flex-end;width:100%;gap:10px}
+.tile .cap b{font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.1;display:block}
+.tile .cap small{display:block;margin-top:4px;font-size:13px;opacity:.88}
+@media(min-width:900px){.tile.big{grid-row:span 2;min-height:560px}.tile{min-height:271px}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cats span{font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);background:var(--paper)}
+
+@media(max-width:899px){.more{grid-template-columns:1fr 1fr;gap:10px}.tile.big{grid-column:span 2;min-height:260px}.tile{min-height:200px;border-radius:18px}.tile .cap{padding:14px}.tile .cap b{font-size:17px}.tile .cap small{font-size:12px}}
+
+/* why */
+.why{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;gap:0;grid-template-columns:1fr}
+.why-grid{grid-template-columns:1fr 1fr;column-gap:18px}
+@media(min-width:1000px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+.w{padding:28px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+@media(min-width:700px){.w{padding:34px 28px 34px 0}}
+.w .n{font-size:clamp(40px,7vw,56px);font-weight:300;letter-spacing:-.05em;line-height:1}
+.w .n .serif{color:var(--oak-d);font-size:1.05em}
+.w h3{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.w p{color:var(--ink-2);font-size:15px;max-width:340px}
+@media(max-width:699px){.w{padding:22px 0}.w h3{font-size:15px}.w p{font-size:13.5px}.w .n{font-size:36px}}
+.w a.u{font-size:14px;color:var(--oak-d);text-decoration:underline;text-underline-offset:3px}
+
+/* steps */
+.steps-grid{display:grid;gap:40px}
+@media(min-width:1000px){.steps-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--oak-d);padding-top:5px}
+.steps h3{font-weight:500;font-size:21px;letter-spacing:-.025em;line-height:1.25}
+.steps p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.form{background:var(--paper);border-radius:28px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+@media(min-width:900px){.form{padding:40px;position:sticky;top:130px}}
+.form h3{font-weight:400;font-size:30px;letter-spacing:-.035em;line-height:1.1}
+.form > p{color:var(--ink-2);font-size:15px;margin-top:10px}
+.fld{display:block;margin-top:16px}
+.fld span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:6px;font-weight:500}
+.fld input,.fld select{width:100%;height:52px;border-radius:14px;border:0;background:var(--linen);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font-size:16px;outline:none;transition:box-shadow .5s var(--ease);-webkit-appearance:none;appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a4d49' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.fld input:focus,.fld select:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.form .btn{width:100%;margin-top:20px}
+.form .small{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}
+.ok{display:none;margin-top:16px;padding:14px 16px;border-radius:14px;background:#e3e7e1;color:#33463a;font-size:14.5px;line-height:1.45}
+.ok.show{display:block;animation:fade .9s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* contacts */
+.contact{display:grid;gap:14px}
+@media(min-width:960px){.contact{grid-template-columns:1fr 1.1fr;gap:18px}}
+.c-card{background:var(--ink);color:#efeae2;border-radius:28px;padding:30px 22px;display:flex;flex-direction:column;gap:26px}
+@media(min-width:900px){.c-card{padding:44px}}
+.c-card h2{color:#f6f2ea}
+.c-card h2 .serif{color:var(--oak)}
+.c-row{display:grid;gap:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.c-row .k1{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,226,.5);font-weight:600}
+.c-row .v{font-size:18px;letter-spacing:-.015em}
+.c-row .v a{text-decoration:underline;text-decoration-color:rgba(239,234,226,.3);text-underline-offset:4px}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px}
+.c-btns .btn{flex:1 1 180px}
+.c-card .btn-ghost{color:#efeae2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.c-card .btn-ghost:hover{box-shadow:inset 0 0 0 1px #fff}
+.mapart{position:relative;border-radius:28px;overflow:hidden;min-height:340px;background:#ebe4d8}
+.mapart svg{position:absolute;inset:0;width:100%;height:100%}
+.mapart .pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.mapart .pin .lbl{background:var(--paper);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 18px 36px -18px rgba(30,33,31,.5);white-space:nowrap}
+.mapart .pin .lbl b{display:block;font-size:14px}
+.mapart .pin .stem{width:2px;height:22px;background:var(--ink)}
+.mapart .pin .p{width:14px;height:14px;border-radius:50%;background:var(--oak-d);box-shadow:0 0 0 6px rgba(156,113,70,.22)}
+.mapart .open{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(251,249,245,.92);backdrop-filter:blur(8px);border-radius:16px;padding:12px 12px 12px 16px;font-size:13.5px}
+.mapart .open .btn{height:40px;padding:0 16px;font-size:13.5px}
+
+footer{padding:40px 0 120px;font-size:13px;color:var(--mute)}
+@media(min-width:900px){footer{padding:48px 0}}
+footer .wrap{display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){footer .wrap{flex-direction:row;justify-content:space-between;align-items:center}}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* sticky mobile */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:flex;gap:8px;padding:8px;border-radius:22px;background:rgba(30,33,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -18px rgba(0,0,0,.5);transform:translateY(140%);transition:transform 1s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{height:48px}
+.mbar .wa{flex:1;background:var(--oak);color:#1e211f}
+.mbar .ph{width:48px;padding:0;background:rgba(255,255,255,.1);color:#fff}
+@media(min-width:900px){.mbar{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero-img img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="tw" role="note">
+  <p>Концепт главной страницы для «Это кухни» от агентства <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a> · не официальный сайт<span class="full"> · <a class="l" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></span></p>
+  <a class="b" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="mark" aria-label="Это кухни — на главную">это<i></i>кухни<small>мебель на заказ</small></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#models">Коллекция</a>
+      <a href="#calc">Расчёт</a>
+      <a href="#more">Не только кухни</a>
+      <a href="#steps">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="top-cta">
+      <a class="tel" href="tel:+79169146742">+7 916 914-67-42</a>
+      <a class="btn btn-dark btn-sm wa-link" data-msg="Здравствуйте! Хочу записаться на бесплатный замер кухни." href="https://wa.me/79169146742" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.2Z"/></svg>
+        <span>Замер</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv">Кухни и мебель на заказ · Лефортово</span>
+      <h1 class="rv d1">Кухня по&nbsp;вашим размерам&nbsp;— <span class="serif">за&nbsp;месяц</span></h1>
+      <p class="lead rv d2">Корпус из&nbsp;Австрии, фурнитура из&nbsp;Германии, фасады из&nbsp;МДФ, эмали, экошпона или&nbsp;ЛДСП. Десять моделей в&nbsp;коллекции — <b>от&nbsp;35&nbsp;000&nbsp;₽ за&nbsp;погонный метр</b>. Замер бесплатно.</p>
+      <div class="hero-cta rv d3">
+        <a class="btn btn-dark wa-link" data-msg="Здравствуйте! Хочу записаться на бесплатный замер кухни." href="https://wa.me/79169146742" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.2Z"/></svg>
+          Записаться на замер
+        </a>
+        <a class="btn btn-ghost" href="#calc">Рассчитать стоимость</a>
+      </div>
+      <div class="proof rv d3">
+        <div class="proof-i">
+          <div class="big">5,0</div>
+          <div class="sm">
+            <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg></div>
+            <b>Яндекс Карты</b> · 122 оценки,<br>101 отзыв
+          </div>
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#efe6d8"/><path d="M16 7.5l2.4 5 5.5.6-4.1 3.7 1.2 5.4L16 19.4l-5 2.8 1.2-5.4-4.1-3.7 5.5-.6z" fill="#9c7146"/></svg>
+          <span><b>«Хорошее место 2026»</b><br>награда Яндекс Карт</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media rv d2">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=70&auto=format" alt="Светлая кухня с фасадами под дуб и белым островом" fetchpriority="high">
+      </div>
+      <div class="tag tag-a"><span class="dot"></span><div><b>Шоу-рум открыт ежедневно</b>11:00–21:00 · ТЦ «Лефортово», 4 этаж</div></div>
+      <div class="tag tag-b"><div><b>Профиль GOLA</b>кухни без ручек</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-i rv"><span class="sk">Срок</span><span class="v">около месяца</span></div>
+    <div class="strip-i rv d1"><span class="sk">Замер</span><span class="v">бесплатно</span></div>
+    <div class="strip-i rv d2"><span class="sk">Оплата</span><span class="v">рассрочка и кредит</span></div>
+    <div class="strip-i rv d3"><span class="sk">Шоу-рум</span><span class="v">ш. Энтузиастов, 12к2</span></div>
+  </div>
+</div>
+
+<section class="sec" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Коллекция<br>с <span class="serif">северными</span> именами</h2>
+      <p class="rv d1">Ивар, Лагерта, Рагнар — у&nbsp;каждой кухни своё имя и&nbsp;свой характер фасадов. Цена указана за&nbsp;погонный метр, кухню собираем под размеры вашего помещения.</p>
+    </div>
+
+    <div class="filters rv" role="group" aria-label="Фильтр по фасадам">
+      <button class="f on" data-f="all">Все <span>10</span></button>
+      <button class="f" data-f="mdf">МДФ <span>4</span></button>
+      <button class="f" data-f="enamel">Эмаль <span>3</span></button>
+      <button class="f" data-f="eco">Экошпон <span>2</span></button>
+      <button class="f" data-f="ldsp">ЛДСП <span>1</span></button>
+      <button class="f" data-f="gola">С профилем GOLA <span>4</span></button>
+    </div>
+
+    <div class="grid-k" id="grid"></div>
+    <p class="note rv">Размеры — примеры проектов из&nbsp;каталога компании. Итоговая стоимость зависит от&nbsp;длины, конфигурации и&nbsp;наполнения — точный расчёт после бесплатного замера.</p>
+  </div>
+</section>
+
+<section class="sec" id="calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc rv">
+      <div style="position:relative">
+        <h2>Сколько стоит <span class="serif">ваша</span> кухня</h2>
+        <p class="d">Выберите модель и&nbsp;длину гарнитура — покажем ориентир по&nbsp;ценам каталога. Точную смету подготовим после замера.</p>
+        <span class="lbl" id="mlbl">Модель</span>
+        <div class="mchips" id="mchips" role="group" aria-labelledby="mlbl"></div>
+        <label for="len">Длина кухни, погонных метров</label>
+        <div class="range-row">
+          <input type="range" id="len" min="1.2" max="6" step="0.1" value="3" aria-label="Длина кухни в метрах">
+          <div class="len" id="lenv">3,0 м</div>
+        </div>
+      </div>
+      <div class="res">
+        <div>
+          <div class="k1">Ориентировочно</div>
+          <div class="sum" id="sum">105 000<span>₽</span></div>
+          <div class="f1" id="sumf">«Ивар» · 35 000 ₽ × 3,0 м</div>
+        </div>
+        <div class="plan-wrap"><div class="plan" id="plan"></div></div>
+        <div>
+          <a class="btn btn-oak wa-link" id="calcwa" style="width:100%" href="https://wa.me/79169146742" target="_blank" rel="noopener">Обсудить расчёт в WhatsApp</a>
+          <p class="f2" style="margin-top:12px">Не является офертой. Цена за погонный метр — по&nbsp;каталогу компании на Яндекс Картах.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Не только <span class="serif">кухни</span></h2>
+      <p class="rv d1">По&nbsp;тем же&nbsp;принципам делаем корпусную мебель для всей квартиры: шкафы и&nbsp;гардеробные, прихожие, спальни, гостиные и&nbsp;мебель для ванной.</p>
+    </div>
+    <div class="more">
+      <div class="tile big rv">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=1600&q=70&auto=format" alt="Кухня с открытыми деревянными полками">
+        <div class="cap"><div><b>Кухни на заказ</b><small>10 моделей, от 35 000 ₽/м</small></div></div>
+      </div>
+      <div class="tile rv d1">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=1200&q=70&auto=format" alt="Шкаф-стеллаж с фасадами под дерево">
+        <div class="cap"><div><b>Шкафы и гардеробные</b><small>по размерам ниши</small></div></div>
+      </div>
+      <div class="tile rv d2">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=1200&q=70&auto=format" alt="Ванная комната с деревянной тумбой">
+        <div class="cap"><div><b>Мебель для ванной</b><small>по размерам помещения</small></div></div>
+      </div>
+      <div class="tile rv d1">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=1200&q=70&auto=format" alt="Светлая спальня с комодом">
+        <div class="cap"><div><b>Спальни</b><small>кровати, комоды, тумбы</small></div></div>
+      </div>
+      <div class="tile rv d2">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=1200&q=70&auto=format" alt="Гостиная с подвесными полками">
+        <div class="cap"><div><b>Гостиные и прихожие</b><small>системы хранения</small></div></div>
+      </div>
+    </div>
+    <div class="cats rv"><span>Кухни</span><span>Шкафы</span><span>Гардеробные</span><span>Прихожие</span><span>Гостиные</span><span>Спальни</span><span>Мебель для ванной</span><span>Столы и стулья</span><span>Фасады</span></div>
+  </div>
+</section>
+
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Почему <span class="serif">выбирают</span> нас</h2>
+      <p class="rv d1">Без громких обещаний — только то, что можно проверить: оценки покупателей, материалы и&nbsp;условия.</p>
+    </div>
+    <div class="why-grid">
+      <div class="w rv"><div class="n">5,0</div><h3>Рейтинг на Яндекс Картах</h3><p>122 оценки и&nbsp;101 отзыв от&nbsp;покупателей.</p><a class="u" href="https://yandex.ru/maps/org/eto_kukhni/66428201457/reviews/" target="_blank" rel="noopener">Читать отзывы</a></div>
+      <div class="w rv d1"><div class="n"><span class="serif">2026</span></div><h3>«Хорошее место»</h3><p>Награда Яндекс Карт по&nbsp;оценкам пользователей.</p></div>
+      <div class="w rv d2"><div class="n">AT&nbsp;/&nbsp;DE</div><h3>Австрийский корпус, немецкая фурнитура</h3><p>Одинаковая основа во&nbsp;всех моделях коллекции — меняется только характер фасадов.</p></div>
+      <div class="w rv"><div class="n">≈&nbsp;1&nbsp;<span class="serif">мес.</span></div><h3>Срок изготовления</h3><p>Кухня под заказ — примерно за&nbsp;месяц.</p></div>
+      <div class="w rv d1"><div class="n">GOLA</div><h3>Кухни без ручек</h3><p>Профиль GOLA в&nbsp;моделях Ивар, Локи, Убба и&nbsp;Лагерта — чистые линии фасадов.</p></div>
+      <div class="w rv d2"><div class="n">0&nbsp;₽</div><h3>Замер и&nbsp;шоу-рум</h3><p>Бесплатный замер, а&nbsp;фасады и&nbsp;материалы можно посмотреть вживую. Есть рассрочка.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="wrap steps-grid">
+    <div>
+      <h2 class="rv" style="margin-bottom:34px">Как <span class="serif">заказать</span> кухню</h2>
+      <ol class="steps">
+        <li class="rv"><div><h3>Пишете в&nbsp;WhatsApp или&nbsp;приезжаете в&nbsp;шоу-рум</h3><p>ТЦ «Лефортово», 4 этаж — ежедневно с&nbsp;11:00 до&nbsp;21:00.</p></div></li>
+        <li class="rv"><div><h3>Бесплатный замер</h3><p>Договариваемся об&nbsp;удобном времени и&nbsp;снимаем точные размеры помещения.</p></div></li>
+        <li class="rv"><div><h3>Проект и&nbsp;смета</h3><p>Подбираем модель, фасады и&nbsp;наполнение, фиксируем стоимость. Можно оформить рассрочку.</p></div></li>
+        <li class="rv"><div><h3>Изготовление — около месяца</h3><p>Корпус из&nbsp;Австрии, фурнитура из&nbsp;Германии.</p></div></li>
+        <li class="rv"><div><h3>Доставка и&nbsp;сборка</h3><p>Согласуем удобный день доставки и&nbsp;сборки кухни у&nbsp;вас дома.</p></div></li>
+      </ol>
+    </div>
+    <form class="form rv d1" id="form" novalidate>
+      <h3>Записаться на&nbsp;<span class="serif" style="color:var(--oak-d)">бесплатный</span> замер</h3>
+      <p>Оставьте телефон — перезвоним и&nbsp;подберём время.</p>
+      <label class="fld"><span>Имя</span><input type="text" name="n" autocomplete="off" placeholder="Как к вам обращаться"></label>
+      <label class="fld"><span>Телефон</span><input type="tel" name="p" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+      <label class="fld"><span>Что планируете</span>
+        <select name="w"><option>Кухню</option><option>Шкаф или гардеробную</option><option>Прихожую</option><option>Мебель для ванной</option><option>Другое</option></select>
+      </label>
+      <button class="btn btn-dark" type="submit">Записаться на замер</button>
+      <div class="ok" id="ok" role="status">Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</div>
+      <p class="small">Замер бесплатный · шоу-рум ежедневно 11:00–21:00</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="contacts" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="c-card rv">
+      <h2>Ждём в&nbsp;<span class="serif">шоу-руме</span></h2>
+      <div style="display:grid;gap:18px">
+        <div class="c-row"><span class="k1">Адрес</span><span class="v">Москва, ш. Энтузиастов, 12, корп.&nbsp;2, 4&nbsp;этаж<br><span style="font-size:14px;opacity:.6">ТЦ «Лефортово» · м. Авиамоторная, ~1 км</span></span></div>
+        <div class="c-row"><span class="k1">Часы работы</span><span class="v">Ежедневно, 11:00–21:00</span></div>
+        <div class="c-row"><span class="k1">Телефон</span><span class="v"><a href="tel:+79169146742">+7 (916) 914-67-42</a></span></div>
+      </div>
+      <div class="c-btns">
+        <a class="btn btn-oak wa-link" data-msg="Здравствуйте! Хочу записаться на бесплатный замер кухни." href="https://wa.me/79169146742" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.2Z"/></svg>
+          Написать в WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="tel:+79169146742">Позвонить</a>
+      </div>
+    </div>
+    <div class="mapart rv d1" aria-label="Схема расположения">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="420" fill="#ebe4d8"/>
+        <g fill="#e2d9ca">
+          <rect x="20" y="20" width="150" height="110" rx="10"/><rect x="190" y="20" width="120" height="70" rx="10"/><rect x="420" y="10" width="170" height="120" rx="10"/>
+          <rect x="30" y="250" width="120" height="150" rx="10"/><rect x="170" y="290" width="140" height="110" rx="10"/><rect x="440" y="270" width="150" height="140" rx="10"/>
+          <rect x="350" y="110" width="50" height="60" rx="8"/>
+        </g>
+        <rect x="240" y="150" width="150" height="88" rx="12" fill="#d8c7ad"/>
+        <path d="M-10 205 C150 190 300 205 620 160" stroke="#fbf9f5" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M-10 205 C150 190 300 205 620 160" stroke="#d9cfbf" stroke-width="1" fill="none" stroke-dasharray="6 8"/>
+        <path d="M330 -10 C340 120 360 260 335 430" stroke="#fbf9f5" stroke-width="14" fill="none"/>
+        <path d="M110 -10 C120 100 100 300 130 430" stroke="#f3eee5" stroke-width="10" fill="none"/>
+        <circle cx="470" cy="70" r="40" fill="#cfd6c8"/><circle cx="90" cy="320" r="30" fill="#cfd6c8"/>
+        <text x="104" y="180" font-family="Manrope, sans-serif" font-size="12" fill="#8a8478" letter-spacing="1.5">Ш. ЭНТУЗИАСТОВ</text>
+      </svg>
+      <div class="pin"><div class="lbl"><b>Это кухни</b>ТЦ «Лефортово», 4 этаж</div><div class="stem"></div><div class="p"></div></div>
+      <div class="open"><span>Схема условная</span><a class="btn btn-dark" href="https://yandex.ru/maps/org/eto_kukhni/66428201457/" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="mark" style="font-size:18px;display:inline-flex">это<i></i>кухни</span></div>
+    <div>Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn wa wa-link" data-msg="Здравствуйте! Хочу записаться на бесплатный замер кухни." href="https://wa.me/79169146742" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.2Z"/></svg>
+    Бесплатный замер
+  </a>
+  <a class="btn ph" href="tel:+79169146742" aria-label="Позвонить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var WA='https://wa.me/79169146742';
+  var models=[
+    {n:'Ивар',p:35000,fac:'Фасады экошпон',size:'3600×1800',g:1,t:['eco'],sw:'t-eco'},
+    {n:'Локи',p:35000,fac:'Фасады ЛДСП (Австрия)',size:'3300×1600',g:1,t:['ldsp'],sw:'t-ldsp'},
+    {n:'Убба',p:35000,fac:'Фасады экошпон',size:'2350×1400',g:1,t:['eco'],sw:'t-eco2'},
+    {n:'Астрид',p:40000,fac:'Фасады МДФ',size:'2900×1800',g:0,t:['mdf'],sw:'t-mdf'},
+    {n:'Бьерн',p:45000,fac:'Фасады МДФ',size:'2100',g:0,t:['mdf'],sw:'t-mdf2'},
+    {n:'Сигурд',p:45000,fac:'Фасады МДФ',size:'3000',g:0,t:['mdf'],sw:'t-mdf3'},
+    {n:'Лагерта',p:48000,fac:'Фасады МДФ',size:'1800',g:1,t:['mdf'],sw:'t-mdf'},
+    {n:'Рагнар',p:60000,fac:'Пластик с тиснением и эмаль',size:'3300×3000',g:0,t:['enamel'],sw:'t-enamel2'},
+    {n:'Фридлейв',p:60000,fac:'МДФ эмаль и пластик с тиснением под дерево',size:'2000×3100',g:0,t:['enamel'],sw:'t-wood'},
+    {n:'Эрих Бьёрнсон',p:60000,fac:'Фасады МДФ эмаль',size:'4200',g:0,t:['enamel'],sw:'t-enamel'}
+  ];
+  function fmt(n){return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')}
+  function wa(msg){return WA+'?text='+encodeURIComponent(msg)}
+  document.querySelectorAll('.wa-link[data-msg]').forEach(function(a){a.href=wa(a.getAttribute('data-msg'))});
+
+  var grid=document.getElementById('grid'),html='';
+  models.forEach(function(m,i){
+    var tags=m.t.slice(); if(m.g) tags.push('gola');
+    html+='<article class="k rv'+(i%4?' d'+(i%4):'')+'" data-t="'+tags.join(' ')+'">'+
+      '<div class="sw '+m.sw+'"><span class="num">'+(i<9?'0':'')+(i+1)+'</span>'+
+      '<span class="seam" style="left:38%"></span><span class="seam" style="left:69%"></span>'+(m.g?'<span class="gola"></span>':'')+'</div>'+
+      '<h3>'+m.n+'</h3><p class="fac">'+m.fac+'</p>'+
+      '<div class="meta"><span class="pill">пример: '+m.size+' мм</span>'+(m.g?'<span class="pill g">GOLA</span>':'')+'</div>'+
+      '<div class="bottom"><div class="price">'+fmt(m.p)+' ₽<small>за погонный метр</small></div>'+
+      '<a class="go" href="'+wa('Здравствуйте! Интересует кухня «'+m.n+'». Подскажите по замеру и срокам.')+'" target="_blank" rel="noopener" aria-label="Обсудить модель '+m.n+' в WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>'+
+      '</article>';
+  });
+  grid.innerHTML=html;
+
+  document.querySelectorAll('.f').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var f=b.getAttribute('data-f');
+      grid.querySelectorAll('.k').forEach(function(k){
+        var show=f==='all'||(' '+k.getAttribute('data-t')+' ').indexOf(' '+f+' ')>-1;
+        k.classList.toggle('hide',!show); if(show) k.classList.add('in');
+      });
+    });
+  });
+
+  // calculator
+  var chips=document.getElementById('mchips'),cur=0,len=document.getElementById('len');
+  models.forEach(function(m,i){
+    var b=document.createElement('button');b.type='button';b.className='mc'+(i===0?' on':'');b.textContent=m.n;
+    b.addEventListener('click',function(){cur=i;chips.querySelectorAll('.mc').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc()});
+    chips.appendChild(b);
+  });
+  var plan=document.getElementById('plan');
+  for(var i=0;i<20;i++){plan.appendChild(document.createElement('i'))}
+  function calc(){
+    var L=parseFloat(len.value),m=models[cur],s=m.p*L,ls=L.toFixed(1).replace('.',',');
+    document.getElementById('lenv').textContent=ls+' м';
+    document.getElementById('sum').innerHTML=fmt(s)+'<span>₽</span>';
+    document.getElementById('sumf').textContent='«'+m.n+'» · '+fmt(m.p)+' ₽ × '+ls+' м';
+    len.style.setProperty('--p',((L-1.2)/(6-1.2)*100)+'%');
+    var cells=Math.max(3,Math.round(L/0.3));
+    plan.querySelectorAll('i').forEach(function(c,j){c.style.opacity=j<cells?1:.08;c.style.height='100%'});
+    document.getElementById('calcwa').href=wa('Здравствуйте! Расчёт с сайта: кухня «'+m.n+'», длина '+ls+' м, ориентир '+fmt(s)+' ₽. Хочу записаться на замер.');
+  }
+  len.addEventListener('input',calc);calc();
+
+  // form (concept)
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+
+  // header + mobile bar
+  var hdr=document.getElementById('top'),mbar=document.getElementById('mbar');
+  function onS(){var y=window.scrollY;hdr.classList.toggle('sc',y>10);mbar.classList.toggle('show',y>420)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+
+  // reveals
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+  requestAnimationFrame(function(){document.body.classList.add('loaded')});
+})();
+</script>
+</body>
+</html>

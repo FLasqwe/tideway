@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stretching Space (студия растяжки в мини-группах) — концепт сайта · TIDEWAY</title>
+<meta name="description" content="Концепт главной страницы студии растяжки Stretching Space у метро Белорусская. Подготовлен агентством TIDEWAY, не официальный сайт.">
+<meta name="theme-color" content="#f4eee3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f4eee3;
+  --paper:#faf7f0;
+  --sand:#e9dfcd;
+  --line:#d9ccb5;
+  --ink:#1b2a23;
+  --ink-2:#4d5a52;
+  --green:#1f3d31;
+  --green-2:#2c5243;
+  --green-deep:#152b22;
+  --sage:#8fa08a;
+  --brass:#a8834d;
+  --ribbon:34px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1240px;
+  --gut:clamp(16px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--ribbon);background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.wrap>*{min-width:0}
+.serif{font-family:var(--serif)}
+::selection{background:var(--green);color:var(--ivory)}
+
+/* ---------- TIDEWAY ribbon ---------- */
+.tw{position:fixed;top:0;left:0;right:0;height:var(--ribbon);z-index:100;background:#06101c;color:#c9d6e0;font:500 12px/1 var(--sans);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;letter-spacing:.01em}
+.tw .dot{width:6px;height:6px;border-radius:50%;background:#22e0c8;flex:none;box-shadow:0 0 0 3px rgba(34,224,200,.18)}
+.tw .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tw .short{display:none}
+.tw a.site{color:#22e0c8;text-decoration:none;white-space:nowrap}
+.tw a.site:hover{text-decoration:underline}
+.tw a.btn{flex:none;background:#22e0c8;color:#06101c;text-decoration:none;font-weight:700;padding:6px 11px;border-radius:999px;font-size:11.5px}
+.tw a.btn:hover{background:#5ff0dc}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:var(--ribbon);z-index:50;background:rgba(244,238,227,.86);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .6s var(--ease)}
+.hdr.scrolled{border-bottom-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.mark{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.mark b{font:italic 500 27px/1 var(--serif);letter-spacing:-.01em;color:var(--green)}
+.mark b span{font-style:normal;font-weight:600;font-size:13px;letter-spacing:.32em;margin-left:6px;vertical-align:4px;color:var(--brass)}
+.mark small{font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.nav{display:flex;gap:30px;font-size:14px;font-weight:500}
+.nav a{text-decoration:none;color:var(--ink-2);position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-cta{display:flex;align-items:center;gap:18px}
+.hdr-tel{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;padding:17px 26px;border:1px solid transparent;cursor:pointer;transition:background .8s var(--ease),color .8s var(--ease),transform .8s var(--ease),border-color .8s var(--ease);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-g{background:var(--green);color:var(--ivory)}
+.btn-g:hover{background:var(--green-deep);transform:translateY(-1px)}
+.btn-o{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-o:hover{border-color:var(--green);background:var(--paper)}
+.btn-sm{padding:12px 18px;font-size:14px}
+.btn-l{background:var(--ivory);color:var(--green)}
+.btn-l:hover{background:#fff}
+.btn-lo{border-color:rgba(244,238,227,.35);color:var(--ivory)}
+.btn-lo:hover{border-color:var(--ivory)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(28px,3.6vw,52px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,80px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1{font:400 clamp(46px,6.4vw,92px)/.98 var(--serif);letter-spacing:-.022em;margin:22px 0 0;color:var(--green-deep)}
+h1 em{font-style:italic;color:var(--green-2)}
+.lede{font-size:clamp(16px,1.35vw,18.5px);color:var(--ink-2);max-width:31em;margin:26px 0 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.proof{display:flex;align-items:center;gap:18px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.proof .score{font:500 46px/1 var(--serif);color:var(--green)}
+.proof .stars{color:var(--brass);letter-spacing:3px;font-size:14px}
+.proof .meta{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.proof .meta b{color:var(--ink);font-weight:600}
+.proof .badge{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.3;color:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--paper)}
+.proof .badge svg{width:26px;height:26px;color:var(--brass);flex:none}
+
+.hero-art{position:relative;justify-self:end;width:100%;max-width:500px}
+.arch{position:relative;aspect-ratio:4/5.2;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--sand);box-shadow:0 40px 80px -40px rgba(21,43,34,.35)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.07);transition:transform 1.4s var(--ease)}
+.loaded .arch img{transform:scale(1)}
+.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.arch-line{position:absolute;inset:-14px -14px 40px -14px;border:1px solid var(--line);border-radius:999px 999px 24px 24px;pointer-events:none;z-index:-1}
+.seal{position:absolute;left:-46px;bottom:64px;width:132px;height:132px;border-radius:50%;background:var(--green);color:var(--ivory);display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(21,43,34,.55)}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 48s linear infinite}
+.seal svg text{font:600 9.4px var(--sans);letter-spacing:.16em;text-transform:uppercase;fill:rgba(244,238,227,.82)}
+.seal .c{text-align:center;line-height:1}
+.seal .c b{display:block;font:italic 500 38px/1 var(--serif)}
+.seal .c small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note-card{position:absolute;right:-18px;top:46px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:12.5px;line-height:1.4;max-width:190px;box-shadow:0 18px 40px -24px rgba(21,43,34,.35)}
+.note-card b{display:block;font:500 22px/1.1 var(--serif);color:var(--green);margin-bottom:2px}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;padding:20px 0}
+.ticker .row{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker span{font:italic 400 26px/1 var(--serif);color:var(--green);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.ticker span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+h2{font:400 clamp(38px,4.6vw,66px)/1.02 var(--serif);letter-spacing:-.018em;margin:18px 0 0;color:var(--green-deep)}
+h2 em{font-style:italic;color:var(--green-2)}
+.sec-head p{color:var(--ink-2);margin:0;max-width:30em;justify-self:end}
+
+/* format */
+.format .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.photo-frame{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/4.6;background:var(--sand)}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(250,247,240,.92);backdrop-filter:blur(6px);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.photo-frame figcaption b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:40px}
+.fact{padding:26px 18px 0 0}
+.fact+.fact{padding-left:22px;border-left:1px solid var(--line)}
+.fact b{display:block;font:400 clamp(44px,4.4vw,62px)/1 var(--serif);color:var(--green)}
+.fact span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+.format p.big{font:400 clamp(22px,2.1vw,28px)/1.35 var(--serif);color:var(--ink);margin:24px 0 0}
+.format p.big em{color:var(--green-2)}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-size:15px;color:var(--ink-2)}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23f4eee3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* directions */
+.dirs{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dir{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 30px 30px;display:flex;flex-direction:column;min-height:280px;position:relative;transition:background .9s var(--ease)}
+.dir:hover{background:var(--ivory)}
+.dir .n{font:italic 400 18px/1 var(--serif);color:var(--brass)}
+.dir h3{font:500 30px/1.08 var(--serif);margin:26px 0 12px;color:var(--green-deep);letter-spacing:-.01em}
+.dir p{font-size:14.5px;color:var(--ink-2);margin:0}
+.dir .from{margin-top:auto;padding-top:26px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2)}
+.dir .from b{font:500 24px/1 var(--serif);color:var(--green)}
+.dir .tag{position:absolute;top:30px;right:28px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);border:1px solid var(--line);padding:6px 9px;border-radius:999px;background:var(--ivory)}
+
+/* prices */
+.prices .wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(36px,6vw,96px);align-items:start}
+.prices aside{position:sticky;top:140px}
+.prices aside p{color:var(--ink-2);margin:22px 0 0}
+.prices aside .src{font-size:12.5px;color:var(--ink-2);margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-2);font:600 13.5px/1 var(--sans);padding:12px 16px;border-radius:999px;cursor:pointer;transition:all .7s var(--ease)}
+.tab:hover{border-color:var(--green-2);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .9s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel .intro{font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pl .t{font:500 23px/1.2 var(--serif);color:var(--ink)}
+.pl .d{grid-column:1/2;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.pl .p{grid-row:1/3;grid-column:2;text-align:right;font:500 30px/1 var(--serif);color:var(--green);white-space:nowrap;align-self:center}
+.pl .p small{display:block;font:500 12px/1.3 var(--sans);color:var(--brass);margin-top:6px;letter-spacing:.02em}
+.pl li.hl .t::after{content:"выгоднее всего";font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);background:var(--brass);padding:5px 8px;border-radius:999px;margin-left:10px;vertical-align:4px}
+
+/* proof */
+.proofsec{background:var(--green);color:var(--ivory);overflow:hidden}
+.proofsec h2{color:var(--ivory)}
+.proofsec h2 em{color:#c9d8c3}
+.proofsec .eyebrow{color:#d3b582}
+.proofsec .sec-head p{color:rgba(244,238,227,.72)}
+.big-rating{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:56px;border-bottom:1px solid rgba(244,238,227,.16)}
+.big-rating .num{font:400 clamp(110px,15vw,210px)/.8 var(--serif);letter-spacing:-.04em}
+.big-rating .num sup{font-size:.28em;color:#d3b582;letter-spacing:0;vertical-align:top;margin-left:6px}
+.big-rating .txt{font:400 clamp(22px,2.3vw,32px)/1.3 var(--serif);max-width:20em;color:rgba(244,238,227,.92)}
+.big-rating .txt small{display:block;font:500 13px/1.5 var(--sans);color:rgba(244,238,227,.6);margin-top:16px;letter-spacing:.01em}
+.aspects{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+.asp{padding:34px 26px 6px 0}
+.asp+.asp{padding-left:26px;border-left:1px solid rgba(244,238,227,.16)}
+.asp .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d3b582;line-height:1.45}
+.asp .v{font:400 44px/1 var(--serif);margin-top:14px}
+.asp .v span{font:400 15px/1 var(--sans);color:rgba(244,238,227,.6);margin-left:4px}
+.asp .bar{height:2px;background:rgba(244,238,227,.16);margin-top:16px;position:relative;overflow:hidden}
+.asp .bar i{position:absolute;inset:0;background:#c9d8c3;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
+.asp.in .bar i{transform:scaleX(var(--w))}
+.asp p{font-size:13.5px;color:rgba(244,238,227,.7);margin:14px 0 0}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.perk{border:1px solid rgba(244,238,227,.16);border-radius:18px;padding:28px 26px;background:rgba(255,255,255,.03)}
+.perk svg{width:34px;height:34px;color:#d3b582}
+.perk h3{font:500 25px/1.15 var(--serif);margin:18px 0 10px}
+.perk p{font-size:14.5px;color:rgba(244,238,227,.72);margin:0}
+
+/* booking */
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.steps{list-style:none;margin:40px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:italic 400 30px/1 var(--serif);color:var(--brass)}
+.steps h3{font:500 23px/1.2 var(--serif);margin:0 0 6px;color:var(--ink)}
+.steps p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.4vw,40px);position:relative;box-shadow:0 40px 80px -60px rgba(21,43,34,.4)}
+.form h3{font:500 32px/1.1 var(--serif);margin:0;color:var(--green-deep)}
+.form .sub{font-size:14px;color:var(--ink-2);margin:8px 0 24px}
+.fl{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 14px 13px;cursor:pointer;transition:all .7s var(--ease);background:var(--ivory);height:100%}
+.opt label b{display:block;font:500 19px/1.15 var(--serif);color:var(--ink)}
+.opt label span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.opt input:checked+label{border-color:var(--green);background:#fff;box-shadow:inset 0 0 0 1px var(--green)}
+.opt input:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13.5px;cursor:pointer;background:var(--ivory);transition:all .7s var(--ease)}
+.chip input:checked+label{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.chip input:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inputs input{width:100%;font:500 15px/1 var(--sans);color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:15px 14px;outline:none;transition:border-color .6s var(--ease)}
+.inputs input:focus{border-color:var(--green)}
+.form .btn{width:100%;margin-top:16px}
+.form .fine{font-size:12px;color:var(--ink-2);margin:12px 0 0;text-align:center}
+.done{position:absolute;inset:0;border-radius:inherit;background:var(--green);color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;opacity:0;pointer-events:none;transition:opacity .9s var(--ease)}
+.done.on{opacity:1;pointer-events:auto}
+.done b{font:italic 500 34px/1.1 var(--serif);margin-bottom:12px}
+.done p{max-width:22em;margin:0 0 22px;color:rgba(244,238,227,.82)}
+
+/* contacts */
+.contacts{background:var(--paper);border-top:1px solid var(--line)}
+.contacts .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:stretch}
+.cl{list-style:none;padding:0;margin:36px 0 0}
+.cl li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line);font-size:15.5px}
+.cl li:last-child{border-bottom:1px solid var(--line)}
+.cl .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-top:3px}
+.cl a{text-decoration:none;border-bottom:1px solid var(--line)}
+.cl a:hover{border-color:var(--green)}
+.cl .hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.map{position:relative;border-radius:24px;overflow:hidden;background:var(--sand);min-height:420px;border:1px solid var(--line);display:block;text-decoration:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin .lbl{background:var(--green);color:var(--ivory);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(21,43,34,.6)}
+.map .pin .lbl b{display:block;font:italic 500 18px/1.1 var(--serif)}
+.map .pin::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--brass);margin-top:10px;box-shadow:0 0 0 8px rgba(168,131,77,.2)}
+.map .open{position:absolute;right:16px;bottom:16px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.map:hover .open{background:#fff}
+.map .schema{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);opacity:.7}
+
+/* final + footer */
+.final{background:var(--green-deep);color:var(--ivory);text-align:center;padding:clamp(80px,10vw,130px) 0}
+.final h2{color:var(--ivory);max-width:14em;margin:18px auto 0}
+.final h2 em{color:#c9d8c3}
+.final .eyebrow{color:#d3b582}
+.final p{color:rgba(244,238,227,.72);max-width:32em;margin:22px auto 0}
+.final .hero-cta{justify-content:center}
+footer{background:#0f2019;color:rgba(244,238,227,.6);padding:34px 0 40px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .mark b{color:var(--ivory)}
+footer .mark small{color:rgba(244,238,227,.5)}
+footer a{color:#22e0c8;text-decoration:none}
+
+/* mobile sticky CTA */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.no-js .rv{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .seal{left:-20px}
+  .note-card{right:-8px}
+}
+@media (max-width:900px){
+  .hero .wrap,.format .wrap,.prices .wrap,.book .wrap,.contacts .wrap{grid-template-columns:1fr}
+  .hero-art{justify-self:center;max-width:440px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .dir-grid{grid-template-columns:1fr 1fr}
+  .prices aside{position:static}
+  .aspects{grid-template-columns:1fr 1fr}
+  .asp:nth-child(3){padding-left:0;border-left:0}
+  .perks{grid-template-columns:1fr}
+  .format .photo-frame{order:2}
+}
+@media (max-width:640px){
+  :root{--ribbon:44px}
+  body{font-size:15.5px}
+  footer{padding-bottom:110px}
+  .tw{font-size:10.5px;gap:10px;justify-content:space-between;padding:0 12px 0 14px;line-height:1.35}
+  .tw .dot{display:none}
+  .tw .txt{white-space:normal;overflow:visible}
+  .tw .short a{color:#22e0c8;text-decoration:none}
+  .tw .long,.tw a.site{display:none}
+  .tw .short{display:inline}
+  .tw a.btn{padding:5px 10px;font-size:11px}
+  .hdr .wrap{height:62px}
+  .mark b{font-size:23px}
+  .mark b span{font-size:11px;letter-spacing:.28em}
+  .mark small{font-size:9.5px;letter-spacing:.18em}
+  .hdr-tel{display:none}
+  .hdr-cta .btn{padding:11px 15px;font-size:13px}
+  .hero{padding-top:28px}
+  h1{font-size:clamp(42px,11.6vw,54px);margin-top:16px}
+  .lede{margin-top:18px}
+  .hero-cta{margin-top:24px}
+  .hero-cta .btn{flex:1 1 100%}
+  .proof{margin-top:26px;padding-top:20px;gap:14px}
+  .proof .score{font-size:40px}
+  .proof{flex-wrap:wrap}
+  .proof .badge{margin-left:0;flex-basis:100%;border-radius:12px;padding:10px 12px;font-size:12px;gap:10px}
+  .proof .badge br{display:none}
+  .proof .badge span b{margin-left:4px}
+  .proof .badge svg{width:22px;height:22px}
+  .proof .meta{font-size:12.5px}
+  .lede{font-size:15px}
+  .hero-art{max-width:100%;margin-top:6px}
+  .arch{aspect-ratio:4/4.6}
+  .seal{width:104px;height:104px;left:-4px;bottom:28px}
+  .seal svg text{font-size:9.4px}
+  .seal .c b{font-size:30px}
+  .note-card{right:0;top:22px;max-width:160px;padding:11px 13px;font-size:11.5px}
+  .note-card b{font-size:19px}
+  .arch-line{inset:-8px -8px 30px -8px}
+  .ticker{padding:15px 0}
+  .ticker span{font-size:21px;padding:0 18px;gap:36px}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .fact{padding:20px 8px 0 0}
+  .fact+.fact{padding-left:12px}
+  .fact b{font-size:40px}
+  .fact span{font-size:12px}
+  .dir-grid{grid-template-columns:1fr}
+  .dir{min-height:0;padding:28px 22px 24px}
+  .dir h3{font-size:27px;margin-top:20px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut) * -1) 22px;padding:0 var(--gut) 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .pl li{gap:4px 14px;padding:18px 0}
+  .pl .t{font-size:20px}
+  .pl .p{font-size:25px}
+  .pl li.hl .t::after{display:inline-block;margin:6px 0 0;vertical-align:0}
+  .big-rating{grid-template-columns:1fr;gap:18px;padding-bottom:40px}
+  .aspects{grid-template-columns:1fr 1fr}
+  .asp{padding:26px 14px 4px 0}
+  .asp+.asp{padding-left:14px}
+  .asp:nth-child(odd){padding-left:0;border-left:0}
+  .asp .v{font-size:38px}
+  .asp .k{min-height:2.9em}
+  .opts,.inputs{grid-template-columns:1fr}
+  .cl li{grid-template-columns:1fr;gap:6px}
+  .map{min-height:300px}
+  .cbtns .btn{flex:1 1 100%}
+  .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(244,238,227,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .9s var(--ease)}
+  .mcta.on{transform:none}
+  .mcta .btn{padding:15px 16px}
+  .mcta .btn-g{flex:1}
+  .mcta .btn-o{flex:none;width:52px;padding:0;background:var(--paper)}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .arch img{transform:none}
+  .asp .bar i{transform:scaleX(var(--w))}
+}
+</style>
+</head>
+<body class="no-js">
+
+<div class="tw" role="note">
+  <i class="dot" aria-hidden="true"></i>
+  <span class="txt"><span class="long">Концепт главной страницы для «Stretching Space (студия растяжки в мини-группах)» от агентства TIDEWAY · не официальный сайт</span><span class="short">Концепт главной страницы для «Stretching Space» от агентства <a href="https://tideway.agency" target="_blank" rel="noopener">TIDEWAY</a> · не официальный сайт</span></span>
+  <a class="site" href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a>
+  <a class="btn" href="https://t.me/TideWayCEO" target="_blank" rel="noopener">Обсудить</a>
+</div>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Stretching Space — на главную">
+      <b>stretching<span>SPACE</span></b>
+      <small>студия растяжки · Белорусская</small>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#format">Формат</a>
+      <a href="#directions">Направления</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="hdr-tel" href="tel:+79169162530">+7 (916) 916-25-30</a>
+      <a class="btn btn-g btn-sm" href="#book">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Студия растяжки у «Белорусской»</span>
+      <h1 class="rv d1">Растяжка <em style="white-space:nowrap">в&nbsp;мини-группах</em> <span style="white-space:nowrap">до&nbsp;двух человек</span></h1>
+      <p class="lede rv d2">Тренер видит каждое движение и&nbsp;ведёт вас по&nbsp;персональной программе: шпагат, здоровая спина, красивая осанка. Работаем с&nbsp;тренажёрами BMS и&nbsp;перкуссионными массажёрами — мышцы раскрываются мягче.</p>
+      <div class="hero-cta rv d3">
+        <a class="btn btn-g wa" href="https://wa.me/79169162530?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .8.8-2.95-.2-.3a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.19-.54.06a6.7 6.7 0 0 1-3.33-2.9c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63.49-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+          Пробное занятие — от 2 000 ₽
+        </a>
+        <a class="btn btn-o" href="tel:+79169162530">+7 (916) 916-25-30</a>
+      </div>
+      <div class="proof rv d3">
+        <div class="score">5,0</div>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <div class="meta"><b>157 оценок, 136 отзывов</b><br>на Яндекс Картах</div>
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M11 18.5 9 29l7-3.5 7 3.5-2-10.5"/><path d="m16 7.6 1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4Z"/></svg>
+          <span>Яндекс Карты<br><b style="color:var(--ink)">«Хорошее место 2026»</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art rv d2">
+      <div class="arch-line" aria-hidden="true"></div>
+      <div class="arch">
+        <img src="https://images.unsplash.com/photo-1603988363607-e1e4a66962c6?w=1600&q=70&auto=format" alt="Девушка выполняет растяжку в светлом зале" width="1000" height="1300" fetchpriority="high">
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#circ" textLength="324" lengthAdjust="spacing">мини-группа · персональная программа ·</textPath></text></svg>
+        <div class="c"><b>1–2</b><small>человека</small></div>
+      </div>
+      <div class="note-card">
+        <b>55 минут</b>
+        каждое занятие — с&nbsp;тренером рядом, а&nbsp;не&nbsp;в&nbsp;другом конце зала
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="row">
+    <span>Шпагат</span><span>Здоровая спина</span><span>Красивая осанка</span><span>Гибкая спина</span><span>Гимнастические элементы</span><span>Растяжка для беременных</span><span>Мужская растяжка</span>
+    <span>Шпагат</span><span>Здоровая спина</span><span>Красивая осанка</span><span>Гибкая спина</span><span>Гимнастические элементы</span><span>Растяжка для беременных</span><span>Мужская растяжка</span>
+  </div>
+</div>
+
+<!-- FORMAT -->
+<section class="sec format" id="format">
+  <div class="wrap">
+    <figure class="photo-frame rv" style="margin:0">
+      <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=1600&q=70&auto=format" alt="Растяжка на коврике в тёплом светлом зале" loading="lazy" width="1000" height="1150">
+      <figcaption><b>Тренажёры BMS и перкуссионные массажёры</b> — для расслабления мышц и более глубокой растяжки.</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow rv">Формат студии</span>
+      <h2 class="rv d1">Не зал на двадцать человек, <em>а&nbsp;ваше время</em> с&nbsp;тренером</h2>
+      <p class="big rv d2">В&nbsp;группе максимум двое, поэтому тренер полностью сосредоточен на&nbsp;<em>технике и&nbsp;прогрессе каждого</em>. Программу составляем под вашу цель и&nbsp;уровень подготовки.</p>
+      <ul class="ticks rv d2">
+        <li>Персональная программа тренировок с&nbsp;первого занятия</li>
+        <li>Есть направления для мужчин и&nbsp;для будущих&nbsp;мам</li>
+        <li>Абонементы с&nbsp;заморозкой от&nbsp;5 до&nbsp;10&nbsp;дней</li>
+      </ul>
+      <div class="facts rv d3">
+        <div class="fact"><b>1–2</b><span>человека в&nbsp;группе</span></div>
+        <div class="fact"><b>55</b><span>минут длится занятие</span></div>
+        <div class="fact"><b>7</b><span>дней в&nbsp;неделю, с&nbsp;9:00 в&nbsp;будни</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="sec dirs" id="directions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Направления</span>
+        <h2 class="rv d1">Растяжка <em style="white-space:nowrap">под вашу цель</em></h2>
+      </div>
+      <p class="rv d2">От&nbsp;первого шпагата до&nbsp;здоровой спины и&nbsp;осанки. Начать можно с&nbsp;пробного занятия в&nbsp;мини-группе или индивидуально.</p>
+    </div>
+    <div class="dir-grid">
+      <article class="dir rv">
+        <span class="n">I</span>
+        <h3>Комплексная растяжка с&nbsp;тренажёрами</h3>
+        <p>Растяжка и&nbsp;расслабление всего тела с&nbsp;тренажёром BMS и&nbsp;перкуссионными массажёрами.</p>
+        <div class="from">пробное, мини-группа <b>2 000 ₽</b></div>
+      </article>
+      <article class="dir rv d1">
+        <span class="n">II</span>
+        <h3>Шпагат и гибкая спина</h3>
+        <p>Работа над шпагатом, прогибами и&nbsp;гимнастическими элементами — в&nbsp;своём темпе и&nbsp;под контролем тренера.</p>
+        <div class="from">разовое, мини-группа <b>2 800 ₽</b></div>
+      </article>
+      <article class="dir rv d2">
+        <span class="n">III</span>
+        <h3>Здоровая спина и осанка</h3>
+        <p>Занятия на&nbsp;укрепление спины и&nbsp;улучшение осанки — в&nbsp;мини-группе или индивидуально.</p>
+        <div class="from">пробное, мини-группа <b>2 000 ₽</b></div>
+      </article>
+      <article class="dir rv">
+        <span class="n">IV</span>
+        <span class="tag">с основателем</span>
+        <h3>Растяжка для беременных</h3>
+        <p>Комплекс упражнений на&nbsp;растяжку с&nbsp;основателем студии — вдвоём или индивидуально.</p>
+        <div class="from">мини-группа <b>3 300 ₽</b></div>
+      </article>
+      <article class="dir rv d1">
+        <span class="n">V</span>
+        <h3>Мужская растяжка</h3>
+        <p>Растяжка для мужчин на&nbsp;тренажёре — в&nbsp;мини-группе или один на&nbsp;один с&nbsp;тренером.</p>
+        <div class="from">пробное, мини-группа <b>2 000 ₽</b></div>
+      </article>
+      <article class="dir rv d2">
+        <span class="n">VI</span>
+        <span class="tag">один на один</span>
+        <h3>Индивидуальные тренировки</h3>
+        <p>Занятие один на&nbsp;один с&nbsp;тренером и&nbsp;персональная программа под вашу задачу.</p>
+        <div class="from">пробное <b>3 000 ₽</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="sec prices" id="prices">
+  <div class="wrap">
+    <aside>
+      <span class="eyebrow rv">Цены</span>
+      <h2 class="rv d1">Прозрачно, <em>без звёздочек</em></h2>
+      <p class="rv d2">Все занятия длятся 55&nbsp;минут. Начните с&nbsp;пробного — тренер оценит подготовку и&nbsp;предложит формат, который подойдёт именно&nbsp;вам.</p>
+      <a class="btn btn-g rv d3" style="margin-top:28px" href="#book">Подобрать формат</a>
+      <div class="src rv d3">Цены — по данным студии в карточке на Яндекс Картах (обновлено 30 сентября). В рабочей версии сайта студия редактирует их сама.</div>
+    </aside>
+
+    <div class="rv d1">
+      <div class="tabs" role="tablist" aria-label="Категории цен">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Разовые</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Мини-группа</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Индивидуально</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">С основателем</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">Дневные</button>
+      </div>
+
+      <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
+        <ul class="pl">
+          <li><span class="t">Пробное в мини-группе</span><span class="d">2 человека · комплексная растяжка, здоровая спина или мужская растяжка</span><span class="p">2 000 ₽</span></li>
+          <li><span class="t">Пробное индивидуальное</span><span class="d">Один на один с тренером, составление персональной программы</span><span class="p">3 000 ₽</span></li>
+          <li><span class="t">Разовое в мини-группе</span><span class="d">2 человека · шпагат, спина, осанка, гимнастические элементы</span><span class="p">2 800 ₽</span></li>
+          <li><span class="t">Разовое индивидуальное</span><span class="d">Для мужчин и девушек, персональная программа</span><span class="p">4 300 ₽</span></li>
+          <li><span class="t">Растяжка для беременных</span><span class="d">С основателем студии · вдвоём / индивидуально</span><span class="p">3 300 ₽<small>5 000 ₽ индивидуально</small></span></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <p class="intro">Полный абонемент — в любое время работы студии, 2 человека в группе.</p>
+        <ul class="pl">
+          <li><span class="t">4 занятия</span><span class="d">Действует 1 месяц + 5 дней заморозки</span><span class="p">10 000 ₽<small>2 500 ₽ за занятие</small></span></li>
+          <li><span class="t">8 занятий</span><span class="d">Действует 1,5 месяца + 7 дней заморозки</span><span class="p">18 800 ₽<small>2 350 ₽ за занятие</small></span></li>
+          <li class="hl"><span class="t">12 занятий</span><span class="d">Действует 2 месяца + 10 дней заморозки</span><span class="p">25 800 ₽<small>2 150 ₽ за занятие</small></span></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+        <p class="intro">Тренировки один на один с тренером.</p>
+        <ul class="pl">
+          <li><span class="t">4 занятия</span><span class="d">Действует 1 месяц + 5 дней заморозки</span><span class="p">16 800 ₽<small>4 200 ₽ за занятие</small></span></li>
+          <li><span class="t">8 занятий</span><span class="d">Действует 1,5 месяца + 7 дней заморозки</span><span class="p">32 800 ₽<small>4 100 ₽ за занятие</small></span></li>
+          <li class="hl"><span class="t">12 занятий</span><span class="d">Действует 2 месяца + 10 дней заморозки</span><span class="p">48 000 ₽<small>4 000 ₽ за занятие</small></span></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+        <p class="intro">Индивидуально с основателем студии Дианой Шиманской: шпагат, здоровая спина, комплексная растяжка всего тела, гимнастические элементы, подкачка.</p>
+        <ul class="pl">
+          <li><span class="t">Разовая тренировка</span><span class="d">55 минут один на один</span><span class="p">5 000 ₽</span></li>
+          <li><span class="t">Абонемент на 4 занятия</span><span class="d">Индивидуальные тренировки с основателем</span><span class="p">19 200 ₽<small>4 800 ₽ за занятие</small></span></li>
+          <li class="hl"><span class="t">Абонемент на 8 занятий</span><span class="d">Индивидуальные тренировки с основателем</span><span class="p">37 600 ₽<small>4 700 ₽ за занятие</small></span></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+        <p class="intro">Только в будни с 9:00 до 16:00, 2 человека в группе. Самый выгодный способ заниматься.</p>
+        <ul class="pl">
+          <li><span class="t">4 занятия</span><span class="d">Действует 1 месяц + 5 дней заморозки</span><span class="p">8 500 ₽<small>2 125 ₽ за занятие</small></span></li>
+          <li><span class="t">8 занятий</span><span class="d">Действует 1,5 месяца + 7 дней заморозки</span><span class="p">16 000 ₽<small>2 000 ₽ за занятие</small></span></li>
+          <li class="hl"><span class="t">12 занятий</span><span class="d">Действует 2 месяца + 10 дней заморозки</span><span class="p">22 800 ₽<small>1 900 ₽ за занятие</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="sec proofsec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Отзывы на Яндекс Картах</span>
+        <h2 class="rv d1">Пять звёзд <em>от&nbsp;тех, кто уже занимается</em></h2>
+      </div>
+      <p class="rv d2">Только цифры из&nbsp;карточки студии на&nbsp;Яндекс Картах — без отбора и&nbsp;редактуры.</p>
+    </div>
+
+    <div class="big-rating rv">
+      <div class="num">5,0<sup>/5</sup></div>
+      <div class="txt">Средняя оценка студии по&nbsp;157&nbsp;оценкам и&nbsp;136&nbsp;отзывам. Награда Яндекс Карт <span style="white-space:nowrap">«Хорошее место 2026»</span>.
+        <small>Источник: карточка Stretching Space на Яндекс Картах, октябрь 2026</small>
+      </div>
+    </div>
+
+    <div class="aspects">
+      <div class="asp rv"><div class="k">Персонал</div><div class="v">114<span> отзывов</span></div><div class="bar"><i style="--w:1"></i></div><p>100% положительных</p></div>
+      <div class="asp rv d1"><div class="k">Персональные тренировки</div><div class="v">50<span> отзывов</span></div><div class="bar"><i style="--w:1"></i></div><p>100% положительных</p></div>
+      <div class="asp rv d2"><div class="k">Групповые тренировки</div><div class="v">36<span> отзывов</span></div><div class="bar"><i style="--w:1"></i></div><p>100% положительных</p></div>
+      <div class="asp rv d3"><div class="k">Оборудование</div><div class="v">27<span> отзывов</span></div><div class="bar"><i style="--w:1"></i></div><p>100% положительных</p></div>
+    </div>
+
+    <div class="perks">
+      <div class="perk rv">
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="9" r="4"/><circle cx="23" cy="9" r="4"/><path d="M4 28c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M17 21c1.4-1 3.2-1.5 6-1.5 4.4 0 8 3.5 8 8.5"/></svg>
+        <h3>Максимум двое в группе</h3>
+        <p>Тренер не&nbsp;распыляется на&nbsp;зал: поправляет каждое положение и&nbsp;следит за&nbsp;вашим прогрессом.</p>
+      </div>
+      <div class="perk rv d1">
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="13" width="26" height="8" rx="4"/><path d="M9 13V9M25 13V9M9 21v4M25 21v4"/><circle cx="17" cy="17" r="1.6"/></svg>
+        <h3>BMS и перкуссионный массаж</h3>
+        <p>Тренажёр BMS и&nbsp;перкуссионные массажёры помогают расслабить мышцы перед растяжкой.</p>
+      </div>
+      <div class="perk rv d2">
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M17 4c4 3 6 7 6 11a6 6 0 0 1-12 0c0-4 2-8 6-11Z"/><path d="M8 30h18M17 21v9"/></svg>
+        <h3>Основатель ведёт занятия сам</h3>
+        <p>Диана Шиманская проводит индивидуальные тренировки и&nbsp;растяжку для беременных.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec book" id="book">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Как записаться</span>
+      <h2 class="rv d1">Четыре шага <em style="white-space:nowrap">до&nbsp;первого занятия</em></h2>
+      <ol class="steps">
+        <li class="rv"><div><h3>Оставьте заявку или напишите</h3><p>Через форму, в&nbsp;WhatsApp или Telegram — как вам удобнее.</p></div></li>
+        <li class="rv d1"><div><h3>Подберём время и направление</h3><p>Расскажите о&nbsp;цели: шпагат, спина, осанка или просто снять напряжение.</p></div></li>
+        <li class="rv d2"><div><h3>Пробное занятие 55 минут</h3><p>Тренер оценит подготовку и&nbsp;составит персональную программу.</p></div></li>
+        <li class="rv d3"><div><h3>Выберите абонемент</h3><p>В&nbsp;каждом абонементе есть дни заморозки — от&nbsp;5 до&nbsp;10, в&nbsp;зависимости от&nbsp;числа занятий.</p></div></li>
+      </ol>
+    </div>
+
+    <form class="form rv d1" id="bookForm" novalidate>
+      <h3>Запись на пробное</h3>
+      <p class="sub">Займёт минуту — перезвоним или напишем, чтобы подтвердить время.</p>
+
+      <span class="fl">Формат</span>
+      <div class="opts">
+        <div class="opt"><input type="radio" name="fmt" id="f1" checked><label for="f1"><b>Мини-группа</b><span>2 человека · 2 000 ₽</span></label></div>
+        <div class="opt"><input type="radio" name="fmt" id="f2"><label for="f2"><b>Индивидуально</b><span>один на один · 3 000 ₽</span></label></div>
+      </div>
+
+      <span class="fl">Цель</span>
+      <div class="chips">
+        <span class="chip"><input type="radio" name="goal" id="g1" checked><label for="g1">Комплексная растяжка</label></span>
+        <span class="chip"><input type="radio" name="goal" id="g2"><label for="g2">Шпагат</label></span>
+        <span class="chip"><input type="radio" name="goal" id="g3"><label for="g3">Здоровая спина</label></span>
+        <span class="chip"><input type="radio" name="goal" id="g4"><label for="g4">Мужская растяжка</label></span>
+        <span class="chip"><input type="radio" name="goal" id="g5"><label for="g5">Для беременных</label></span>
+      </div>
+
+      <span class="fl">Когда удобно</span>
+      <div class="chips">
+        <span class="chip"><input type="radio" name="time" id="w1" checked><label for="w1">Утро</label></span>
+        <span class="chip"><input type="radio" name="time" id="w2"><label for="w2">День</label></span>
+        <span class="chip"><input type="radio" name="time" id="w3"><label for="w3">Вечер</label></span>
+        <span class="chip"><input type="radio" name="time" id="w4"><label for="w4">Выходные</label></span>
+      </div>
+
+      <div class="inputs">
+        <input type="text" name="name" placeholder="Ваше имя" autocomplete="off" aria-label="Ваше имя">
+        <input type="tel" name="phone" placeholder="Телефон" autocomplete="off" aria-label="Телефон">
+      </div>
+      <button class="btn btn-g" type="submit">Отправить заявку</button>
+      <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+
+      <div class="done" id="done" role="status" aria-live="polite">
+        <b>Спасибо!</b>
+        <p>Это концепт — в рабочей версии заявка придёт вам в WhatsApp.</p>
+        <button class="btn btn-lo btn-sm" type="button" id="again">Вернуться к форме</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec contacts" id="contacts">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Контакты</span>
+      <h2 class="rv d1">Рядом <em>с&nbsp;«Белорусской»</em></h2>
+      <ul class="cl rv d2">
+        <li><span class="k">Адрес</span><span>Москва, 1-я Тверская-Ямская ул., 29, стр.&nbsp;1, 2&nbsp;этаж<br><span style="color:var(--ink-2);font-size:14px">рядом с метро «Белорусская»</span></span></li>
+        <li><span class="k">Часы</span><span class="hrs"><span>пн–пт</span><span>9:00–22:00</span><span>сб–вс</span><span>10:00–20:00</span></span></li>
+        <li><span class="k">Телефон</span><span><a href="tel:+79169162530">+7 (916) 916-25-30</a></span></li>
+      </ul>
+      <div class="cbtns rv d3">
+        <a class="btn btn-g" href="https://wa.me/79169162530" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-o" href="https://t.me/Stretching_space" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-o" href="tel:+79169162530">Позвонить</a>
+      </div>
+    </div>
+
+    <a class="map rv d1" href="https://yandex.ru/maps/?text=Stretching%20Space%2C%201-%D1%8F%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F-%D0%AF%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%2C%2029%D1%811" target="_blank" rel="noopener" aria-label="Открыть Stretching Space на Яндекс Картах">
+      <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="460" fill="#e9dfcd"/>
+        <g fill="#e2d6c1">
+          <rect x="30" y="30" width="150" height="110" rx="6"/><rect x="210" y="30" width="120" height="70" rx="6"/><rect x="360" y="20" width="210" height="120" rx="6"/>
+          <rect x="30" y="300" width="170" height="130" rx="6"/><rect x="380" y="290" width="190" height="140" rx="6"/><rect x="230" y="330" width="120" height="100" rx="6"/>
+          <rect x="30" y="170" width="120" height="100" rx="6"/><rect x="430" y="170" width="140" height="90" rx="6"/>
+        </g>
+        <path d="M-10 160 C 160 150, 300 210, 610 270" stroke="#faf7f0" stroke-width="26" fill="none"/>
+        <path d="M-10 160 C 160 150, 300 210, 610 270" stroke="#d9ccb5" stroke-width="1" fill="none" stroke-dasharray="6 8"/>
+        <path d="M200 -10 C 230 120, 260 300, 300 470" stroke="#faf7f0" stroke-width="16" fill="none"/>
+        <path d="M370 -10 C 360 140, 380 300, 360 470" stroke="#faf7f0" stroke-width="10" fill="none"/>
+        <rect x="200" y="220" width="160" height="90" rx="8" fill="#cfdacb"/>
+        <g transform="translate(132 74)"><circle r="14" fill="#1f3d31"/><text y="5" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#f4eee3">М</text></g>
+        <text x="153" y="66" font-family="Manrope, sans-serif" font-size="12" fill="#4d5a52">Белорусская</text>
+        <text x="392" y="250" font-family="Manrope, sans-serif" font-size="11" fill="#4d5a52" transform="rotate(10 392 250)">1-я Тверская-Ямская</text>
+      </svg>
+      <div class="pin"><div class="lbl"><b>Stretching Space</b>29, стр. 1 · 2 этаж</div></div>
+      <span class="open">Открыть в Яндекс Картах →</span>
+      <span class="schema">схема условная</span>
+    </a>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow rv">Первый шаг</span>
+    <h2 class="rv d1">Почувствуйте разницу <em style="white-space:nowrap">за&nbsp;одно занятие</em></h2>
+    <p class="rv d2">Пробное в&nbsp;мини-группе — 2&nbsp;000&nbsp;₽, индивидуальное — 3&nbsp;000&nbsp;₽. Напишите, и&nbsp;мы подберём удобное время.</p>
+    <div class="hero-cta rv d3">
+      <a class="btn btn-l" href="https://wa.me/79169162530?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+      <a class="btn btn-lo" href="https://t.me/Stretching_space" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark"><b>stretching<span>SPACE</span></b><small>студия растяжки в мини-группах</small></div>
+    <div>Концепт подготовлен агентством TIDEWAY бесплатно и без обязательств · <a href="https://tideway.agency" target="_blank" rel="noopener">tideway.agency</a></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta">
+  <a class="btn btn-g" href="https://wa.me/79169162530?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener">Пробное от 2 000 ₽ в WhatsApp</a>
+  <a class="btn btn-o" href="tel:+79169162530" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var b=document.body; b.classList.remove('no-js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('load',function(){b.classList.add('loaded')});
+  setTimeout(function(){b.classList.add('loaded')},60);
+
+  // reveals
+  var els=document.querySelectorAll('.rv,.asp');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  // header + mobile CTA
+  var hdr=document.querySelector('.hdr'),m=document.getElementById('mcta'),hero=document.querySelector('.hero-cta');
+  function onS(){var y=window.scrollY;hdr.classList.toggle('scrolled',y>8);
+    var r=hero.getBoundingClientRect();m.classList.toggle('on',r.bottom<0);}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+
+  // tabs
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.setAttribute('aria-selected','false');document.getElementById(o.getAttribute('aria-controls')).classList.remove('on')});
+    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
+    t.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});
+  })});
+
+  // concept form: never sends anything
+  var f=document.getElementById('bookForm'),d=document.getElementById('done');
+  f.addEventListener('submit',function(e){e.preventDefault();d.classList.add('on')});
+  document.getElementById('again').addEventListener('click',function(){d.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
